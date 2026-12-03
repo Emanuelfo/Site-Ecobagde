@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ranking | EcoBadge</title>
+  <meta name="description" content="Veja quem mais acumulou XP no EcoBadge.">
+  <meta name="theme-color" content="#835646">
+  <link rel="icon" type="image/png" href="../assets/icones/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/icones/icon-192.png">
+  <link rel="stylesheet" href="../css/fontes.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/app.css">
+  <link rel="stylesheet" href="../css/gamificacao.css">
+</head>
+<body data-page="ranking" data-root="../" data-protected="0">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div class="app">
+    <nav data-component="nav" aria-label="Principal"></nav>
+    <div class="app__corpo">
+      <header class="topo" data-component="topo"></header>
+      <main id="conteudo" class="conteudo" tabindex="-1">
+        <div class="pagina-cabeca"><div><h1>Ranking</h1><p>Os 20 maiores acúmulos de XP. Nomes aparecem abreviados.</p></div><p class="saldo" id="minha-posicao" hidden><strong id="posicao-valor"></strong><span>sua posição</span></p></div>
+        <div id="ranking"></div>
+      </main>
+      <footer class="rodape" data-component="footer"></footer>
+    </div>
+  </div>
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+  <script src="../js/functions.js" defer></script>
+  <script src="../js/shell.js" defer></script>
+  <script src="../js/ranking.js" defer></script>
+</body>
+</html>

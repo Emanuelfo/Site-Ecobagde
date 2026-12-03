@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Jogos | EcoBadge</title>
+  <meta name="description" content="Quiz educativo e missões sustentáveis para ganhar XP.">
+  <meta name="theme-color" content="#835646">
+  <link rel="icon" type="image/png" href="../assets/icones/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/icones/icon-192.png">
+  <link rel="stylesheet" href="../css/fontes.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/app.css">
+  <link rel="stylesheet" href="../css/gamificacao.css">
+</head>
+<body data-page="jogos" data-root="../" data-protected="0">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div class="app">
+    <nav data-component="nav" aria-label="Principal"></nav>
+    <div class="app__corpo">
+      <header class="topo" data-component="topo"></header>
+      <main id="conteudo" class="conteudo" tabindex="-1">
+        <div class="pagina-cabeca"><div><h1>Jogos</h1><p>Aprenda sobre meio ambiente e ganhe XP.</p></div></div>
+        <div id="faixa-nivel"></div>
+        <div class="abas" role="tablist" aria-label="Jogos">
+          <button id="aba-quiz" role="tab" type="button" aria-selected="true" aria-controls="painel-quiz"><span data-icone="quiz"></span>Quiz</button>
+          <button id="aba-missoes" role="tab" type="button" aria-selected="false" aria-controls="painel-missoes" tabindex="-1"><span data-icone="bandeira"></span>Missões</button>
+        </div>
+        <section id="painel-quiz" role="tabpanel" aria-labelledby="aba-quiz" class="painel"></section>
+        <section id="painel-missoes" role="tabpanel" aria-labelledby="aba-missoes" class="painel" hidden></section>
+      </main>
+      <footer class="rodape" data-component="footer"></footer>
+    </div>
+  </div>
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+  <script src="../js/functions.js" defer></script>
+  <script src="../js/shell.js" defer></script>
+  <script src="../js/jogos.js" defer></script>
+</body>
+</html>

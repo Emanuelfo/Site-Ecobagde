@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Comunidade | EcoBadge</title>
+  <meta name="description" content="Dicas, novidades, curiosidades e experiências de quem quer consumir melhor.">
+  <meta name="theme-color" content="#835646">
+  <link rel="icon" type="image/png" href="../assets/icones/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/icones/icon-192.png">
+  <link rel="stylesheet" href="../css/fontes.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/app.css">
+  <link rel="stylesheet" href="../css/comunidade.css">
+</head>
+<body data-page="comunidade" data-root="../" data-protected="0">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div class="app">
+    <nav data-component="nav" aria-label="Principal"></nav>
+    <div class="app__corpo">
+      <header class="topo" data-component="topo"></header>
+      <main id="conteudo" class="conteudo" tabindex="-1">
+        <div class="pagina-cabeca com-cabeca">
+          <div>
+            <h1>Comunidade</h1>
+            <p>Compartilhe ideias e inspire quem está ao seu redor.</p>
+            <dl class="mini-dados" id="resumo" hidden>
+              <div><dd id="resumo-membros">0</dd><dt>membros</dt></div>
+              <div><dd id="resumo-posts">0</dd><dt>posts hoje</dt></div>
+            </dl>
+          </div>
+          <button id="btn-publicar" class="botao" type="button"><span data-icone="editar"></span>Publicar</button>
+        </div>
+        <div id="filtros" class="filtros" role="group" aria-label="Filtrar por categoria"></div>
+        <div id="aviso-unica" class="aviso" hidden><span data-icone="info"></span><p>Mostrando uma publicação. <a href="comunidade.html">Ver todas</a></p></div>
+        <div id="feed" aria-live="polite"></div>
+        <div class="feed__mais"><button id="btn-mais" class="botao botao--claro" type="button" hidden>Carregar mais publicações</button></div>
+      </main>
+      <footer class="rodape" data-component="footer"></footer>
+    </div>
+  </div>
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+  <script src="../js/functions.js" defer></script>
+  <script src="../js/shell.js" defer></script>
+  <script src="../js/comunidade.js" defer></script>
+</body>
+</html>

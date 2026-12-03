@@ -1,0 +1,46 @@
+/* Perfil. */
+
+#perfil-raiz { display: grid; gap: var(--espaco-7); max-width: 52rem; }
+.conta { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--espaco-4); align-items: center; }
+.conta h2 { overflow-wrap: anywhere; }
+#perfil-raiz .faixa-nivel { margin-top: var(--espaco-2); }
+#perfil-raiz .dados { margin-top: var(--espaco-3); }
+#perfil-raiz .dado dd { font-family: var(--fonte-titulo); font-size: var(--t-26); }
+
+.conquistas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--espaco-6); }
+.conquista { display: grid; grid-template-columns: auto 1fr; gap: 0.9rem; padding: var(--espaco-3) 0; border-top: 1px solid var(--linha-forte); color: var(--cinza); }
+.conquista h3 { font-size: var(--t-16); font-family: var(--fonte-texto); }
+.conquista p { font-size: var(--t-14); }
+.conquista small { font-size: var(--t-12); }
+.conquista__icone { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--linha); color: var(--cinza); }
+.conquista--ativa { color: var(--grafite); }
+.conquista--ativa h3 { color: var(--tinta); }
+.conquista--ativa .conquista__icone { background: var(--verde-tinta); color: #fff; }
+
+.historico { display: grid; }
+.leitura-item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--espaco-3); align-items: center; padding: 0.7rem 0; border-top: 1px solid var(--linha); }
+.leitura-item a { font-weight: 600; color: var(--tinta); }
+.leitura-item small { display: block; color: var(--cinza); }
+.leitura-item__xp { font-weight: 700; color: var(--verde-tinta); font-size: var(--t-14); }
+.nota { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 6px; color: #fff; font-family: var(--fonte-titulo); font-weight: 800; }
+.nota--a { background: var(--nota-a); } .nota--b { background: var(--nota-b); } .nota--c { background: var(--nota-c); }
+.nota--d { background: var(--nota-d); } .nota--e { background: var(--nota-e); }
+
+.config { display: grid; }
+.config li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--espaco-4); align-items: center; padding: var(--espaco-4) 0; border-top: 1px solid var(--linha-forte); }
+.config li > .ico { color: var(--marrom); }
+.config p { font-size: var(--t-14); color: var(--cinza); }
+.config__perigo > .ico, .config__perigo strong { color: var(--alerta); }
+
+.chave { position: relative; width: 3rem; height: 1.75rem; border: 0; border-radius: 99px; background: var(--linha-forte); padding: 0; transition: background-color 0.2s; }
+.chave__bola { position: absolute; top: 0.2rem; left: 0.2rem; width: 1.35rem; height: 1.35rem; border-radius: 50%; background: #fff; transition: transform 0.2s; }
+.chave[aria-checked="true"] { background: var(--verde-tinta); }
+.chave[aria-checked="true"] .chave__bola { transform: translateX(1.25rem); }
+
+@media (max-width: 640px) {
+  .conta { grid-template-columns: auto minmax(0, 1fr); }
+  .conta .botao { grid-column: 1 / -1; justify-self: start; }
+  .conquistas { grid-template-columns: minmax(0, 1fr); }
+}
+
+#perfil-raiz .dados--triplos { grid-template-columns: repeat(3, minmax(0, 1fr)); }

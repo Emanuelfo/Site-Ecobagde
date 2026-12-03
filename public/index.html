@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>EcoBadge | Escaneie, avalie e escolha produtos mais sustentáveis</title>
+  <meta name="description" content="Escaneie o código de barras de um produto e veja a pontuação de sustentabilidade, o impacto ambiental e como descartar a embalagem. Ganhe pontos, suba de nível e troque por cupons.">
+  <meta name="theme-color" content="#f7f3ec">
+  <meta property="og:title" content="EcoBadge">
+  <meta property="og:description" content="Escaneie. Avalie. Sustente.">
+  <meta property="og:image" content="assets/imagens/icone-app.jpg">
+  <link rel="icon" type="image/png" href="assets/icones/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/icones/icon-192.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/fontes.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/publico.css">
+</head>
+<body data-page="inicio" data-root="" data-protected="0">
+  <a class="pular" href="#principal">Pular para o conteúdo</a>
+  <div class="publico">
+    <header class="pub-topo">
+      <a class="pub-marca" href="index.html"><img src="assets/imagens/logo-ecobadge-p.png" alt="" width="42" height="42">EcoBadge</a>
+      <nav class="pub-nav" aria-label="Principal">
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#recursos">Recursos</a>
+        <a href="#sobre">Sobre</a>
+        <a class="botao botao--contorno botao--pequeno" href="paginas/login.html" data-somente-visitante>Entrar</a>
+        <a class="botao botao--pequeno" href="paginas/scanner.html">Abrir o scanner</a>
+      </nav>
+    </header>
+
+    <main id="principal" class="pub-miolo">
+      <section class="abertura" aria-labelledby="titulo-abertura">
+        <div>
+          <h1 id="titulo-abertura">Escaneie. Avalie. Sustente.</h1>
+          <p class="abertura__lead">Aponte a câmera para o código de barras de um produto e veja a nota de sustentabilidade, o impacto ambiental e como descartar a embalagem do jeito certo.</p>
+          <div class="abertura__acoes">
+            <a class="botao" href="paginas/scanner.html"><span data-icone="scanner"></span>Escanear um produto</a>
+            <a class="botao botao--contorno" href="paginas/criar-conta.html" data-somente-visitante>Criar conta</a>
+          </div>
+        </div>
+        <div class="amostra" aria-hidden="true">
+          <div class="amostra__quadro">
+            <img class="amostra__mascote" src="assets/imagens/eco-mascote.png" alt="" width="136" height="136">
+            <div class="amostra__barras"><span class="amostra__linha"></span></div>
+            <p class="amostra__numero">7 891910 000197</p>
+            <span class="amostra__selo selo selo--a">A</span>
+          </div>
+          <p class="amostra__legenda">Exemplo ilustrativo de leitura.</p>
+        </div>
+      </section>
+
+      <section id="como-funciona" class="pub-secao" aria-labelledby="t-como">
+        <h2 id="t-como">Como funciona</h2>
+        <ol class="passos-lista">
+          <li><div><h3>Escaneie o código de barras</h3><p>Use a câmera do celular ou do computador. Se preferir, digite os números do código.</p></div></li>
+          <li><div><h3>Veja a análise do produto</h3><p>Nota de A a E, impacto ambiental, o que pode ser reciclado e o contêiner certo para cada parte da embalagem.</p></div></li>
+          <li><div><h3>Ganhe pontos e suba de nível</h3><p>Cada produto analisado, quiz e missão rende XP e Ecopontos, que você troca por cupons.</p></div></li>
+        </ol>
+      </section>
+
+      <section id="recursos" class="pub-secao" aria-labelledby="t-recursos">
+        <h2 id="t-recursos">O que você encontra</h2>
+        <ul class="recursos">
+          <li><span data-icone="scanner"></span><div><h3>Scanner de produtos</h3><p>Consulta a base colaborativa Open Food Facts e explica de onde vem cada pontuação.</p></div></li>
+          <li><span data-icone="jogos"></span><div><h3>Quiz e missões</h3><p>Perguntas sobre meio ambiente e desafios de três níveis de dificuldade.</p></div></li>
+          <li><span data-icone="ingresso"></span><div><h3>Cupons</h3><p>Troque Ecopontos por recompensas de parceiros ilustrativos.</p></div></li>
+          <li><span data-icone="usuarios"></span><div><h3>Comunidade</h3><p>Dicas, curiosidades e experiências de quem também quer consumir melhor.</p></div></li>
+          <li><span data-icone="ranking"></span><div><h3>Ranking</h3><p>Veja quem mais acumulou XP e em que posição você está.</p></div></li>
+          <li><span data-icone="mapa"></span><div><h3>Pontos de coleta</h3><p>Encontre locais de reciclagem perto de você, a partir dos dados do OpenStreetMap.</p></div></li>
+        </ul>
+      </section>
+
+      <section id="sobre" class="pub-secao" aria-labelledby="t-sobre">
+        <h2 id="t-sobre">Sobre o EcoBadge</h2>
+        <div class="sobre">
+          <p>O EcoBadge nasceu como um aplicativo para incentivar o consumo consciente por meio da análise de produtos e de recursos gamificados. Esta é a versão web, feita como projeto para as olimpíadas ONDA e OBT.</p>
+          <p>Os dados ambientais vêm de fontes abertas. Elas podem estar incompletas, e o EcoBadge avisa quando uma pontuação é estimada.</p>
+          <ul class="sobre__fontes">
+            <li><strong>Produtos:</strong> Open Food Facts, base colaborativa sob licença ODbL.</li>
+            <li><strong>Pontos de coleta:</strong> © colaboradores do OpenStreetMap, via Overpass API e Nominatim.</li>
+            <li><strong>Cupons:</strong> parceiros ilustrativos, sem desconto real.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pub-rodape">
+      <span>EcoBadge · versão web 6.0 · feito com consciência</span>
+      <span><a href="paginas/privacidade.html">Política de privacidade</a></span>
+    </footer>
+  </div>
+  <script src="js/functions.js" defer></script>
+  <script src="js/publico.js" defer></script>
+</body>
+</html>

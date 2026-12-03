@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cupons | EcoBadge</title>
+  <meta name="description" content="Troque seus Ecopontos por recompensas de parceiros ilustrativos.">
+  <meta name="theme-color" content="#835646">
+  <link rel="icon" type="image/png" href="../assets/icones/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/icones/icon-192.png">
+  <link rel="stylesheet" href="../css/fontes.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/app.css">
+  <link rel="stylesheet" href="../css/gamificacao.css">
+</head>
+<body data-page="cupons" data-root="../" data-protected="0">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div class="app">
+    <nav data-component="nav" aria-label="Principal"></nav>
+    <div class="app__corpo">
+      <header class="topo" data-component="topo"></header>
+      <main id="conteudo" class="conteudo" tabindex="-1">
+        <div class="pagina-cabeca">
+          <div><h1>Cupons</h1><p>Troque Ecopontos por recompensas. Você ganha XP e Ecopontos juntos; resgatar gasta só Ecopontos.</p></div>
+          <p class="saldo" id="saldo" hidden><strong id="saldo-valor">0</strong><span>Ecopontos</span></p>
+        </div>
+        <div class="aviso aviso--atencao"><span data-icone="info"></span><p>Os parceiros são ilustrativos. O resgate demonstra a troca de pontos e não gera desconto real.</p></div>
+        <div id="lista-cupons" class="secao"></div>
+        <section id="meus-cupons" class="secao" hidden>
+          <div class="secao__titulo"><h2>Meus cupons</h2></div>
+          <ul id="lista-meus" class="linhas"></ul>
+        </section>
+      </main>
+      <footer class="rodape" data-component="footer"></footer>
+    </div>
+  </div>
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+  <script src="../js/functions.js" defer></script>
+  <script src="../js/shell.js" defer></script>
+  <script src="../js/cupons.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+/* Pontos de coleta e dicas. */
+
+.busca { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--espaco-4); align-items: end; max-width: 52rem; }
+.busca__acoes { grid-column: 1 / -1; display: flex; gap: 0.6rem; flex-wrap: wrap; }
+#resultado-coleta { margin-top: var(--espaco-5); max-width: 52rem; }
+.fonte-osm { margin-top: var(--espaco-6); max-width: 52rem; }
+
+.pontos { display: grid; }
+.ponto { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) auto; gap: var(--espaco-4); align-items: start; padding: var(--espaco-4) 0; border-top: 1px solid var(--linha-forte); }
+.ponto__km { padding-top: 0.2rem; }
+.ponto__km strong { font-family: var(--fonte-titulo); font-size: var(--t-16); color: var(--verde-tinta); }
+.ponto__texto { display: grid; gap: 0.3rem; }
+.ponto__texto h3 { font-size: var(--t-16); font-family: var(--fonte-texto); }
+.ponto__texto p { font-size: var(--t-14); display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+.ponto__horario { color: var(--cinza); }
+
+.conteineres { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.5rem var(--espaco-5); }
+.conteiner { display: grid; grid-template-columns: 2.75rem 1fr; gap: 0.8rem; align-items: center; padding: 0.6rem 0; border-bottom: 1px solid var(--linha); }
+.conteiner strong { display: block; }
+.conteiner span:last-child { font-size: var(--t-14); color: var(--grafite); }
+.conteiner__cor { width: 2.75rem; height: 2.75rem; border-radius: 6px; background: var(--c); border: 1px solid rgba(0, 0, 0, 0.15); }
+.conteiner--azul { --c: #1f6fb5; } .conteiner--vermelho { --c: #c43a31; } .conteiner--verde { --c: #2f8f46; }
+.conteiner--amarelo { --c: #f0c419; } .conteiner--marrom { --c: #7a4a2b; } .conteiner--cinza { --c: #8a8a8a; } .conteiner--laranja { --c: #e8812a; }
+
+.dicas { display: grid; gap: 0; max-width: 52rem; }
+.dica { display: grid; grid-template-columns: auto 1fr; gap: 0.9rem; padding: var(--espaco-4) 0; border-top: 1px solid var(--linha-forte); }
+.dica > .ico { width: 1.5rem; height: 1.5rem; color: var(--marrom); margin-top: 0.15rem; }
+.dica h3 { font-size: var(--t-16); font-family: var(--fonte-texto); margin-bottom: 0.2rem; }
+.dica p { font-size: var(--t-14); }
+.dica .etiqueta { margin-top: 0.5rem; }
+.dicas--sabia .dica p { font-size: var(--t-16); }
+
+@media (max-width: 640px) {
+  .busca { grid-template-columns: minmax(0, 1fr); }
+  .ponto { grid-template-columns: minmax(0, 1fr); gap: 0.4rem; }
+  .ponto .botao { justify-self: start; }
+}

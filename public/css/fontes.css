@@ -1,0 +1,16 @@
+/* Fontes locais (subconjunto latino com acentos do português). */
+@font-face {
+  font-family: "Bitter";
+  src: url("../assets/fontes/bitter-latin.woff") format("woff");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("../assets/fontes/dm-sans-latin.woff") format("woff");
+  font-weight: 100 1000;
+  font-style: normal;
+  font-display: swap;
+}

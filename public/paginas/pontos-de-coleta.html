@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pontos de coleta | EcoBadge</title>
+  <meta name="description" content="Encontre locais de reciclagem perto de você com dados do OpenStreetMap.">
+  <meta name="theme-color" content="#835646">
+  <link rel="icon" type="image/png" href="../assets/icones/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/icones/icon-192.png">
+  <link rel="stylesheet" href="../css/fontes.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/app.css">
+  <link rel="stylesheet" href="../css/conteudo.css">
+</head>
+<body data-page="pontos-de-coleta" data-root="../" data-protected="0">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div class="app">
+    <nav data-component="nav" aria-label="Principal"></nav>
+    <div class="app__corpo">
+      <header class="topo" data-component="topo"></header>
+      <main id="conteudo" class="conteudo" tabindex="-1">
+        <div class="pagina-cabeca"><div><h1>Pontos de coleta</h1><p>Encontre locais de reciclagem perto de você.</p></div></div>
+        <form id="form-busca" class="busca" novalidate>
+          <div class="campo busca__local">
+            <label for="local">Cidade ou bairro</label>
+            <div class="entrada"><span data-icone="busca"></span><input id="local" name="local" type="text" autocomplete="off" placeholder="Ex.: Maracanã, Rio de Janeiro"></div>
+          </div>
+          <div class="campo">
+            <label for="material">Material</label>
+            <div class="entrada"><select id="material" name="material"></select></div>
+          </div>
+          <div class="busca__acoes">
+            <button class="botao" type="submit">Buscar</button>
+            <button id="btn-local" class="botao botao--contorno" type="button"><span data-icone="local"></span>Usar minha localização</button>
+          </div>
+        </form>
+        <div id="resultado-coleta" aria-live="polite"></div>
+        <p class="rotulo__fonte fonte-osm">Dados © colaboradores do <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>, via Overpass API. A cobertura varia: confirme o horário e o que cada ponto aceita antes de ir.</p>
+      </main>
+      <footer class="rodape" data-component="footer"></footer>
+    </div>
+  </div>
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+  <script src="../js/functions.js" defer></script>
+  <script src="../js/shell.js" defer></script>
+  <script src="../js/coleta.js" defer></script>
+</body>
+</html>

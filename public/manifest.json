@@ -1,0 +1,15 @@
+{
+  "name": "EcoBadge",
+  "short_name": "EcoBadge",
+  "description": "Escaneie. Avalie. Sustente.",
+  "lang": "pt-BR",
+  "start_url": "paginas/scanner.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f3ec",
+  "theme_color": "#835646",
+  "icons": [
+    { "src": "assets/icones/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icones/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

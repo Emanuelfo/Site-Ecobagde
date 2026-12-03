@@ -1,0 +1,82 @@
+/* Jogos, cupons e ranking. */
+
+.painel { padding-top: var(--espaco-5); display: grid; gap: var(--espaco-4); }
+#faixa-nivel { margin-bottom: var(--espaco-5); }
+
+/* Quiz */
+.quiz { display: grid; gap: var(--espaco-4); max-width: 44rem; }
+.quiz__topo { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: var(--t-14); color: var(--cinza); font-weight: 600; }
+.quiz__pergunta { font-size: var(--t-26); }
+.opcoes { display: grid; gap: 0.6rem; }
+.opcao { display: grid; grid-template-columns: 2.1rem 1fr auto; gap: 0.8rem; align-items: center; text-align: left; padding: 0.8rem 1rem; background: var(--superficie); border: 1.5px solid var(--linha-forte); border-radius: var(--raio); font-size: var(--t-16); }
+.opcao:hover:not(:disabled) { border-color: var(--verde-tinta); background: var(--ok-fundo); }
+.opcao:disabled { cursor: default; color: var(--grafite); }
+.opcao__letra { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--linha); font-weight: 700; color: var(--tinta); }
+.opcao__marca { display: inline-flex; align-items: center; gap: 0.3rem; font-size: var(--t-12); font-weight: 700; }
+.opcao--certa { border-color: var(--nota-a); background: var(--ok-fundo); }
+.opcao--certa .opcao__letra { background: var(--nota-a); color: #fff; }
+.opcao--certa .opcao__marca { color: #34602a; }
+.opcao--errada { border-color: var(--nota-e); background: var(--alerta-fundo); }
+.opcao--errada .opcao__letra { background: var(--nota-e); color: #fff; }
+.opcao--errada .opcao__marca { color: #8a2c1f; }
+.retorno { display: grid; gap: var(--espaco-3); justify-items: start; }
+.retorno:empty { display: none; }
+.retorno__titulo { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; font-size: var(--t-20); font-family: var(--fonte-titulo); }
+.retorno__titulo--ok { color: #34602a; }
+.retorno__titulo--erro { color: #8a2c1f; }
+.retorno__xp { font-weight: 700; color: var(--verde-tinta); }
+
+/* Missões */
+.missoes { display: grid; max-width: 52rem; }
+.missao { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--espaco-4); align-items: center; padding: var(--espaco-4) 0; border-top: 1px solid var(--linha-forte); }
+.missao__icone { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--verde-claro); color: var(--verde-tinta); }
+.missao--pronta .missao__icone { background: var(--verde-tinta); color: #fff; }
+.missao--feita { opacity: 0.7; }
+.missao__texto h3 { font-size: var(--t-16); font-family: var(--fonte-texto); }
+.missao__texto p { font-size: var(--t-14); color: var(--cinza); }
+.missao__progresso { display: flex; align-items: center; gap: 0.7rem; margin-top: 0.5rem; }
+.missao__progresso .progresso { flex: 1; max-width: 18rem; }
+.missao__progresso small { color: var(--cinza); font-weight: 600; }
+.missao__lado { display: grid; gap: 0.5rem; justify-items: end; }
+
+/* Cupons */
+.saldo { display: grid; justify-items: end; line-height: 1.1; }
+.saldo strong { font-family: var(--fonte-titulo); font-size: var(--t-36); color: var(--verde-tinta); }
+.saldo span { font-size: var(--t-12); color: var(--cinza); }
+#lista-cupons { margin-top: var(--espaco-5); }
+.linhas { display: grid; max-width: 52rem; }
+.cupom { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--espaco-4); align-items: center; padding: var(--espaco-4) 0; border-top: 1px solid var(--linha-forte); }
+.cupom__icone { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: var(--raio); color: #fff; }
+.cupom__icone--verde { background: var(--verde-tinta); }
+.cupom__icone--marrom { background: var(--marrom); }
+.cupom__icone--terracota { background: #94563f; }
+.cupom__icone--ambar { background: #8a6410; }
+.cupom__icone--mata { background: #3f5a2b; }
+.cupom__texto h3 { font-size: var(--t-16); font-family: var(--fonte-texto); }
+.cupom__texto p { font-size: var(--t-14); }
+.cupom__texto small { color: var(--cinza); }
+.cupom__lado { display: grid; gap: 0.4rem; justify-items: end; }
+.cupom__custo { font-size: var(--t-16); color: var(--tinta); }
+.cupom--expirado { opacity: 0.6; }
+.falta { font-size: var(--t-12); color: var(--cinza); font-weight: 600; }
+.cupom__codigo { font-size: var(--t-14); font-weight: 700; letter-spacing: 0.05em; }
+.codigo-cupom { font-family: var(--fonte-titulo); font-size: var(--t-26); font-weight: 800; letter-spacing: 0.08em; text-align: center; padding: var(--espaco-4); border: 2px dashed var(--marrom); }
+
+/* Ranking */
+.tabela-ranking { width: 100%; max-width: 52rem; border-collapse: collapse; margin-top: var(--espaco-4); }
+.tabela-ranking th { text-align: left; font-size: var(--t-12); color: var(--cinza); font-weight: 600; padding: 0.5rem 0.6rem; border-bottom: 2px solid var(--tinta); }
+.tabela-ranking td { padding: 0.7rem 0.6rem; border-bottom: 1px solid var(--linha); font-size: var(--t-14); }
+.tabela-ranking .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+.tabela-ranking .pos { font-family: var(--fonte-titulo); font-weight: 800; font-size: var(--t-16); width: 4rem; }
+.pos--1 { color: #8a6410; } .pos--2 { color: #52606b; } .pos--3 { color: #94563f; }
+.tabela-ranking .voce { background: var(--verde-claro); }
+.part { display: inline-flex; align-items: center; gap: 0.7rem; }
+.part .avatar { width: 2.1rem; height: 2.1rem; font-size: var(--t-12); }
+
+@media (max-width: 640px) {
+  .missao { grid-template-columns: auto minmax(0, 1fr); }
+  .missao__lado { grid-column: 2; justify-items: start; grid-auto-flow: column; justify-content: start; align-items: center; }
+  .cupom { grid-template-columns: auto minmax(0, 1fr); }
+  .cupom__lado { grid-column: 2; justify-items: start; grid-auto-flow: column; justify-content: start; align-items: center; gap: 0.8rem; }
+  .col-nivel { display: none; }
+}

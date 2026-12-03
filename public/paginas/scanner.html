@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Scanner | EcoBadge</title>
+  <meta name="description" content="Escaneie o código de barras de um produto e veja a pontuação de sustentabilidade, o impacto ambiental e como descartar a embalagem.">
+  <meta name="theme-color" content="#835646">
+  <link rel="icon" type="image/png" href="../assets/icones/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/icones/icon-192.png">
+  <link rel="stylesheet" href="../css/fontes.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/app.css">
+  <link rel="stylesheet" href="../css/scanner.css">
+</head>
+<body data-page="scanner" data-root="../" data-protected="0">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div class="app">
+    <nav data-component="nav" aria-label="Principal"></nav>
+    <div class="app__corpo">
+      <header class="topo" data-component="topo"></header>
+      <main id="conteudo" class="conteudo" tabindex="-1">
+        <div id="tela-inicial" class="leitura" hidden>
+          <div class="leitura__chamada">
+            <h1>Scanner</h1>
+            <p class="leitura__lead">Analise produtos em segundos. Escaneie o código de barras ou digite os números.</p>
+            <div class="leitura__moldura">
+              <span class="moldura"><img src="../assets/imagens/eco-mascote.png" alt="Eco, o mascote do EcoBadge" width="220" height="220"><span class="moldura__base"></span></span>
+            </div>
+            <button id="btn-ativar" class="botao botao--cheio" type="button"><span data-icone="camera"></span>Ativar scanner</button>
+          </div>
+          <div class="leitura__manual">
+            <form id="form-manual" class="formulario" novalidate>
+              <div class="campo">
+                <label for="codigo">Código de barras</label>
+                <div class="entrada">
+                  <span data-icone="numero"></span>
+                  <input id="codigo" name="codigo" type="text" inputmode="numeric" autocomplete="off" maxlength="20" placeholder="Ex.: 7891910000197" aria-describedby="codigo-erro">
+                </div>
+                <span id="codigo-erro" class="campo__erro" role="alert"></span>
+              </div>
+              <button class="botao botao--claro" type="submit">Buscar produto</button>
+            </form>
+            <ol class="passos">
+              <li>Ative a câmera ou digite o código acima.</li>
+              <li>Aponte para o código de barras do produto.</li>
+              <li>Receba a análise de sustentabilidade completa.</li>
+            </ol>
+            <div class="leitura__demo">
+              <button id="btn-demo" class="botao botao--contorno" type="button"><span data-icone="frasco"></span>Usar produto de demonstração</button>
+              <p class="campo__ajuda">Os produtos de demonstração têm dados ilustrativos e não geram pontos.</p>
+            </div>
+            <div id="aviso-visitante" class="aviso aviso--atencao" hidden>
+              <span data-icone="info"></span>
+              <p>Você está sem conta. Os produtos aparecem normalmente, mas os pontos só são guardados para quem <a href="criar-conta.html?voltar=scanner.html">cria uma conta</a>.</p>
+            </div>
+          </div>
+        </div>
+
+        <section id="tela-camera" class="camera" hidden aria-label="Leitura pela câmera">
+          <div class="camera__palco">
+            <video id="video" muted playsinline></video>
+            <div class="camera__recorte" aria-hidden="true"><span class="camera__linha"></span></div>
+            <div class="camera__topo">
+              <button id="btn-fechar" class="botao-icone botao-icone--vidro" type="button" aria-label="Fechar câmera"><span data-icone="x"></span></button>
+              <span class="camera__marca">EcoBadge</span>
+              <button id="btn-lanterna" class="botao-icone botao-icone--vidro" type="button" aria-label="Ligar lanterna" aria-pressed="false"><span data-icone="raio"></span></button>
+              <button id="btn-girar" class="botao-icone botao-icone--vidro" type="button" aria-label="Alternar câmera"><span data-icone="girar"></span></button>
+            </div>
+          </div>
+          <div class="camera__rodape">
+            <p id="camera-dica" role="status">Aponte a câmera para o código de barras.</p>
+            <div class="camera__acoes">
+              <button id="btn-parar" class="botao botao--claro" type="button">Parar câmera</button>
+              <button id="btn-demo-camera" class="botao botao--contorno" type="button">Demonstração</button>
+            </div>
+          </div>
+        </section>
+
+        <div id="tela-carregando" hidden></div>
+        <div id="tela-resultado" hidden></div>
+        <div id="tela-feedback" hidden></div>
+      </main>
+      <footer class="rodape" data-component="footer"></footer>
+    </div>
+  </div>
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+  <script src="../js/functions.js" defer></script>
+  <script src="../js/shell.js" defer></script>
+  <script src="../js/leitor-camera.js" defer></script>
+  <script src="../js/produto-view.js" defer></script>
+  <script src="../js/scanner.js" defer></script>
+</body>
+</html>

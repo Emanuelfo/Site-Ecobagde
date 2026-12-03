@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Criar conta | EcoBadge</title>
+  <meta name="theme-color" content="#835646">
+  <link rel="icon" type="image/png" href="../assets/icones/favicon-32.png">
+  <link rel="stylesheet" href="../css/fontes.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/publico.css">
+  <link rel="stylesheet" href="../css/auth.css">
+</head>
+<body data-page="criar-conta" data-root="../" data-protected="0">
+  <a class="pular" href="#formulario">Pular para o formulário</a>
+  <div class="auth">
+    <aside class="auth__lado">
+      <a class="pub-marca" href="../index.html"><img src="../assets/imagens/logo-ecobadge-p.png" alt="" width="42" height="42">EcoBadge</a>
+      <div>
+        <h2>Escaneie. Avalie. Sustente.</h2>
+        <p>Entre para guardar seus pontos, conquistas e cupons.</p>
+      </div>
+      <img class="auth__arvore" src="../assets/imagens/eco-arvore.png" alt="" width="352" height="352">
+    </aside>
+    <main class="auth__forma">
+      <div class="auth__caixa" id="formulario">
+        <nav class="auth__alternar" aria-label="Entrar ou criar conta">
+          <a href="login.html" data-mantem-destino>Entrar</a>
+          <a href="criar-conta.html" data-mantem-destino aria-current="page">Cadastrar</a>
+        </nav>
+        <h1>Crie sua conta</h1>
+        <form id="form-auth" class="formulario" novalidate>
+          <div class="campo">
+            <label for="nome">Nome completo</label>
+            <div class="entrada"><span data-icone="perfil"></span><input id="nome" name="nome" type="text" autocomplete="name" placeholder="Seu nome" required></div>
+            <span class="campo__erro" role="alert"></span>
+          </div>
+          <div class="campo">
+            <label for="email">E-mail</label>
+            <div class="entrada"><span data-icone="email"></span><input id="email" name="email" type="email" autocomplete="email" placeholder="seu@email.com" required></div>
+            <span class="campo__erro" role="alert"></span>
+          </div>
+          <div class="campo">
+            <label for="senha">Senha</label>
+            <div class="entrada"><span data-icone="cadeado"></span><input id="senha" name="senha" type="password" autocomplete="new-password" placeholder="Mínimo 6 caracteres" required><button class="botao-ver" type="button" aria-label="Mostrar senha"><span data-icone="olho"></span></button></div>
+            <span class="campo__erro" role="alert"></span>
+          </div>
+          <div class="campo">
+            <label for="confirmarSenha">Confirmar senha</label>
+            <div class="entrada"><span data-icone="cadeado"></span><input id="confirmarSenha" name="confirmarSenha" type="password" autocomplete="new-password" placeholder="Repita a senha" required><button class="botao-ver" type="button" aria-label="Mostrar senha"><span data-icone="olho"></span></button></div>
+            <span class="campo__erro" role="alert"></span>
+          </div>
+          <div data-acoes><button class="botao botao--cheio" type="submit">Criar conta</button></div>
+          <p class="campo__ajuda">Ao criar a conta, você concorda com a <a href="privacidade.html">política de privacidade</a>.</p>
+        </form>
+        <p class="auth__ou">ou</p>
+        <a class="botao botao--contorno botao--cheio" href="scanner.html"><span data-icone="perfil"></span>Continuar sem cadastro</a>
+      </div>
+    </main>
+  </div>
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+  <script src="../js/functions.js" defer></script>
+  <script src="../js/auth.js" defer></script>
+</body>
+</html>
