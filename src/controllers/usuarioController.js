@@ -4,9 +4,10 @@ const bcrypt = require('bcrypt');
 const { consultar } = require('../config/database');
 const { gerarToken, definirCookie, limparCookie, revogarToken } = require('../services/session');
 const { apresentarUsuario } = require('../services/progresso');
-const { normalizarEmail, normalizarTexto, emailValido, nomeValido, senhaValida } = require('../utils/validacao');
+const { normalizarEmail, normalizarTexto, emailValido, nomeValido, senhaValida, camposPermitidos } = require('../utils/validacao');
 
 async function cadastrar(req, res) {
+  if (!camposPermitidos(req.body, ['nome', 'email', 'senha', 'confirmarSenha'])) return res.status(400).json({ mensagem: 'Dados de cadastro inválidos.', codigo: 'dados_invalidos' });
   const nome = normalizarTexto(req.body.nome);
   const email = normalizarEmail(req.body.email);
   const senha = req.body.senha;
@@ -14,7 +15,7 @@ async function cadastrar(req, res) {
 
   if (!nomeValido(nome)) return erro('nome', 'Informe seu nome (2 a 80 caracteres).');
   if (!emailValido(email)) return erro('email', 'E-mail inválido.');
-  if (!senhaValida(senha)) return erro('senha', 'A senha deve ter de 6 a 72 caracteres.');
+  if (!senhaValida(senha)) return erro('senha', 'Use pelo menos 15 caracteres e no máximo 72 bytes na senha.');
   if (req.body.confirmarSenha !== undefined && req.body.confirmarSenha !== senha) {
     return erro('confirmarSenha', 'As senhas não coincidem.');
   }
@@ -49,6 +50,7 @@ function me(req, res) {
 }
 
 async function atualizarPerfil(req, res) {
+  if (!camposPermitidos(req.body, ['nome', 'notificacoes'])) return res.status(400).json({ mensagem: 'Campos de perfil inválidos.', codigo: 'dados_invalidos' });
   const campos = [];
   const valores = { id: req.usuario.id };
   if (req.body.nome !== undefined) {
@@ -73,9 +75,10 @@ async function atualizarPerfil(req, res) {
 
 // Exclusão da conta (LGPD): confirma a senha e apaga o usuário; as demais tabelas caem em cascata.
 async function excluirConta(req, res) {
+  if (!camposPermitidos(req.body, ['senha'])) return res.status(400).json({ mensagem: 'Dados inválidos.', codigo: 'dados_invalidos' });
   const senha = typeof req.body.senha === 'string' ? req.body.senha : '';
   const [linha] = await consultar('SELECT senha_hash FROM usuarios WHERE id = :id', { id: req.usuario.id });
-  if (!senha || !linha || !(await bcrypt.compare(senha, linha.senha_hash))) {
+  if (!senha || Buffer.byteLength(senha, 'utf8') > 72 || !linha || !(await bcrypt.compare(senha, linha.senha_hash))) {
     return res.status(403).json({ mensagem: 'Senha incorreta.', campo: 'senha', codigo: 'credenciais_invalidas' });
   }
   await consultar('DELETE FROM usuarios WHERE id = :id RETURNING id', { id: req.usuario.id });

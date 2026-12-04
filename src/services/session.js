@@ -42,7 +42,7 @@ function lerCookie(req, nome) {
 
 function opcoesDoCookie(req) {
   const partes = ['HttpOnly', 'SameSite=Lax', 'Path=/api'];
-  if (process.env.NODE_ENV === 'production' || req.secure) partes.push('Secure');
+  if (process.env.NODE_ENV === 'production' || process.env.VERCEL === '1' || req.secure) partes.push('Secure');
   return partes;
 }
 

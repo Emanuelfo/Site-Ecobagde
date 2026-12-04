@@ -74,9 +74,11 @@ CREATE TABLE IF NOT EXISTS cupons_resgatados (
   cupom_id    varchar(40) NOT NULL,
   custo       integer     NOT NULL CHECK (custo > 0),
   codigo      varchar(24) NOT NULL,
+  requisicao_id uuid,
   criado_em   timestamptz NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS cupons_resgatados_usuario_idx ON cupons_resgatados (usuario_id, criado_em DESC);
+CREATE UNIQUE INDEX IF NOT EXISTS cupons_resgatados_requisicao_uq ON cupons_resgatados (usuario_id, requisicao_id);
 
 CREATE TABLE IF NOT EXISTS usuario_conquistas (
   usuario_id    bigint      NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,

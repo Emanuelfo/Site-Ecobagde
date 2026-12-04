@@ -132,7 +132,7 @@ async function api(req, res, url) {
     const erro = (campo, mensagem) => responder(res, 400, { mensagem, campo, codigo: 'dados_invalidos' });
     if (!v.nomeValido(nome)) return erro('nome', 'Informe seu nome (2 a 80 caracteres).');
     if (!v.emailValido(email)) return erro('email', 'E-mail inválido.');
-    if (!v.senhaValida(body.senha)) return erro('senha', 'A senha deve ter de 6 a 72 caracteres.');
+    if (!v.senhaValida(body.senha)) return erro('senha', 'Use pelo menos 15 caracteres e no máximo 72 bytes.');
     if (body.confirmarSenha !== undefined && body.confirmarSenha !== body.senha) return erro('confirmarSenha', 'As senhas não coincidem.');
     if (db.usuarios.some((u) => u.email === email)) return responder(res, 409, { mensagem: 'Este e-mail já está cadastrado.', campo: 'email', codigo: 'email_em_uso' });
     const u = { id: id(), nome, email, senha: body.senha, xp: 0, ecopontos: 0, notificacoes: true, editor: email === 'editor@ecobadge.test', criadoEm: new Date().toISOString() };
@@ -179,8 +179,8 @@ async function api(req, res, url) {
     return responder(res, 200, { resgates: r });
   }
 
-  if ((m = /^GET \/api\/produtos\/(\d+)$/.exec(rota))) {
-    const codigo = m[1];
+  if ((m = /^(?:GET \/api\/produtos\/(\d+)|POST \/api\/produtos\/(\d+)\/registrar)$/.exec(rota))) {
+    const codigo = m[1] || m[2];
     if (!v.codigoBarrasValido(codigo)) return responder(res, 400, { mensagem: 'Use apenas números (4 a 20 dígitos).', codigo: 'codigo_invalido' });
     let produto = null;
     if (url.searchParams.get('demo') === '1') produto = produtoDemonstracao(codigo);
@@ -189,6 +189,7 @@ async function api(req, res, url) {
     if (!produto) return responder(res, 404, { mensagem: 'Este código não está na base de dados.', codigo: 'nao_encontrado' });
     if (!eu) return responder(res, 200, { produto, pontos: null, conquistas: [] });
     if (produto.fonte === 'demonstracao') return responder(res, 200, { produto, pontos: { xp: 0, ecopontos: 0, pontuou: false, motivo: 'demonstracao' }, usuario: apresentarUsuario(eu), conquistas: [] });
+    if (req.method !== 'POST' && produto.fonte !== 'demonstracao') return responder(res, 200, { produto, pontos: null, conquistas: [] });
     const repetido = db.leituras.some((x) => x.usuarioId === eu.id && x.codigo === codigo && x.pontuou && Date.parse(x.criadoEm) > ha24h());
     const pontuou = !repetido; const ganho = pontuou ? xpDoScan(produto.ecoScore) : 0;
     db.leituras.push({ id: id(), usuarioId: eu.id, codigo, nome: produto.nome, marca: produto.marca || '', ecoScore: produto.ecoScore, origem: produto.origemPontuacao, xp: ganho, pontuou, criadoEm: new Date().toISOString() });

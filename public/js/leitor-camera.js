@@ -5,10 +5,10 @@
   'use strict';
 
   const FORMATOS = ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128', 'code_39', 'itf'];
-  const ZXING_URL = 'https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js';
+  const ZXING_URL = `${document.body.dataset.root || ''}js/vendor/zxing-0.21.3.min.js`;
   const INTERVALO_MS = 220;
 
-  const estado = { stream: null, video: null, timer: null, ultimo: null, repeticoes: 0, lanterna: false, facing: 'environment', aoLer: null, leitura: null };
+  const estado = { geracao: 0, stream: null, video: null, timer: null, ultimo: null, repeticoes: 0, lanterna: false, facing: 'environment', aoLer: null, leitura: null };
 
   function falha(codigo, mensagem) {
     const e = new Error(mensagem || codigo);
@@ -80,11 +80,12 @@
     }
   }
 
-  function ciclo() {
+  function ciclo(geracao) {
     estado.timer = setTimeout(async () => {
-      if (!estado.stream) return;
+      if (!estado.stream || estado.geracao !== geracao) return;
       try {
         const bruto = estado.video.readyState >= 2 ? await estado.leitura(estado.video) : null;
+        if (estado.geracao !== geracao) return;
         const codigo = bruto && /^\d{4,20}$/.test(bruto) ? bruto : null;
         if (codigo && codigo === estado.ultimo) estado.repeticoes += 1;
         else { estado.ultimo = codigo; estado.repeticoes = codigo ? 1 : 0; }
@@ -96,30 +97,39 @@
           return;
         }
       } catch (_) { /* quadro ruim: tenta o próximo */ }
-      ciclo();
+      if (estado.geracao === geracao) ciclo(geracao);
     }, INTERVALO_MS);
   }
 
   async function iniciar(video, aoLer) {
     parar();
+    const geracao = estado.geracao;
     estado.video = video;
     estado.aoLer = aoLer;
     estado.ultimo = null;
     estado.repeticoes = 0;
     estado.lanterna = false;
-    estado.stream = await abrirCamera();
-    video.srcObject = estado.stream;
-    await video.play();
+    const stream = await abrirCamera();
+    if (geracao !== estado.geracao) {
+      stream.getTracks().forEach((t) => t.stop());
+      throw falha('cancelada');
+    }
+    estado.stream = stream;
+    video.srcObject = stream;
     try {
+      await video.play();
       if (!estado.leitura) estado.leitura = await criarLeitura();
+      if (geracao !== estado.geracao) throw falha('cancelada');
     } catch (e) {
-      parar();
+      stream.getTracks().forEach((t) => t.stop());
+      if (geracao === estado.geracao) parar();
       throw e;
     }
-    ciclo();
+    ciclo(geracao);
   }
 
   function parar() {
+    estado.geracao += 1;
     clearTimeout(estado.timer);
     estado.timer = null;
     if (estado.stream) estado.stream.getTracks().forEach((t) => t.stop());

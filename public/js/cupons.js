@@ -4,6 +4,7 @@ EB.ready(function () {
   const { el, qs, limpar, icone } = EB;
   const raiz = qs('#lista-cupons');
   let cupons = [];
+  const resgatesPendentes = new Map();
 
   function mostrarSaldo() {
     const saldo = qs('#saldo');
@@ -31,9 +32,15 @@ EB.ready(function () {
     const ok = await EB.confirmar({ titulo: 'Resgatar cupom', texto: `Trocar ${c.custo} Ecopontos por "${c.titulo}"?`, rotuloOk: 'Resgatar' });
     if (!ok) return;
     EB.setBusy(botao, true, 'Resgatando...');
-    const r = await EB.post(`/api/cupons/${c.id}/resgatar`);
+    if (!resgatesPendentes.has(c.id)) resgatesPendentes.set(c.id, crypto.randomUUID());
+    const r = await EB.post(`/api/cupons/${c.id}/resgatar`, { requisicaoId: resgatesPendentes.get(c.id) });
     EB.setBusy(botao, false);
-    if (!r.ok) { EB.toast(r.data.mensagem || 'Não foi possível resgatar.', 'erro'); return; }
+    if (!r.ok) {
+      // Em falha de rede/servidor, uma nova tentativa reutiliza o identificador.
+      if (r.status >= 400 && r.status < 500) resgatesPendentes.delete(c.id);
+      EB.toast(r.data.mensagem || 'Não foi possível resgatar.', 'erro'); return;
+    }
+    resgatesPendentes.delete(c.id);
     EB.aplicarResposta(r.data);
     mostrarCodigo(r.data);
     carregarMeus();

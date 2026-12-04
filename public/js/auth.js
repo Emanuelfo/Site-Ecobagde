@@ -27,7 +27,7 @@ EB.ready(function (usuario) {
     const campos = {
       nome: (v) => (modo === 'cadastro' && v.trim().length < 2 ? 'Informe seu nome.' : ''),
       email: (v) => (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? 'E-mail inválido.' : ''),
-      senha: (v) => (modo === 'cadastro' && v.length < 6 ? 'A senha deve ter ao menos 6 caracteres.' : !v ? 'Informe sua senha.' : ''),
+      senha: (v) => (modo === 'cadastro' && v.length < 15 ? 'A senha deve ter ao menos 15 caracteres.' : !v ? 'Informe sua senha.' : ''),
       confirmarSenha: (v) => (modo === 'cadastro' && v !== form.senha.value ? 'As senhas não coincidem.' : ''),
     };
     let primeiro = null;

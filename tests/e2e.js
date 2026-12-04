@@ -31,7 +31,7 @@ async function semOverflow(p, nome) {
   if (PASTA) fs.mkdirSync(PASTA, { recursive: true });
   const srv = criarServidor();
   await new Promise((r) => srv.listen(PORTA, r));
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL || undefined });
 
   /* --- Visitante --- */
   let p = await novaPagina(browser);
@@ -55,9 +55,9 @@ async function semOverflow(p, nome) {
   /* --- Cadastro --- */
   await p.goto(`${BASE}/paginas/criar-conta.html?voltar=jogos.html`);
   await p.click('button[type=submit]'); assert.ok((await p.textContent('#formulario')).includes('Informe seu nome'));
-  await p.fill('#nome', 'Emanuel Luiz Fontes'); await p.fill('#email', 'emanuel@exemplo.com'); await p.fill('#senha', 'segredo1'); await p.fill('#confirmarSenha', 'diferente');
+  await p.fill('#nome', 'Emanuel Luiz Fontes'); await p.fill('#email', 'emanuel@exemplo.com'); await p.fill('#senha', 'segredo-teste-2026'); await p.fill('#confirmarSenha', 'diferente');
   await p.click('button[type=submit]'); assert.ok((await p.textContent('#formulario')).includes('não coincidem'));
-  await p.fill('#confirmarSenha', 'segredo1'); await p.click('button[type=submit]');
+  await p.fill('#confirmarSenha', 'segredo-teste-2026'); await p.click('button[type=submit]');
   await p.waitForURL(/jogos\.html/); await p.waitForSelector('.faixa-nivel');
 
   /* --- Quiz com pontos --- */
@@ -105,17 +105,17 @@ async function semOverflow(p, nome) {
   // sair e entrar
   await p.goto(`${BASE}/paginas/perfil.html`); await p.click('.config button:has-text("Sair")'); await p.click('dialog .botao--perigo'); await p.waitForURL(/login\.html/);
   await p.fill('#email', 'emanuel@exemplo.com'); await p.fill('#senha', 'errada'); await p.click('button[type=submit]'); await p.waitForSelector('.formulario__erro');
-  await p.fill('#senha', 'segredo1'); await p.click('button[type=submit]'); await p.waitForURL(/scanner\.html/);
+  await p.fill('#senha', 'segredo-teste-2026'); await p.click('button[type=submit]'); await p.waitForURL(/scanner\.html/);
   // excluir conta
   await p.goto(`${BASE}/paginas/perfil.html`); await p.click('.config button:has-text("Excluir")'); await p.fill('#senha-exclusao', 'errada'); await p.click('dialog button[type=submit]');
   await p.waitForFunction(() => document.querySelector('dialog .campo__erro').textContent.includes('incorreta'));
-  await p.fill('#senha-exclusao', 'segredo1'); await p.click('dialog button[type=submit]'); await p.waitForURL(/index\.html/);
+  await p.fill('#senha-exclusao', 'segredo-teste-2026'); await p.click('dialog button[type=submit]'); await p.waitForURL(/index\.html/);
   await p.context().close();
 
   /* --- Celular --- */
   const m = await novaPagina(browser, true);
   await m.goto(`${BASE}/paginas/criar-conta.html`);
-  await m.fill('#nome', 'Ana Clara Souza'); await m.fill('#email', 'ana@exemplo.com'); await m.fill('#senha', 'abcdef'); await m.fill('#confirmarSenha', 'abcdef'); await m.click('button[type=submit]');
+  await m.fill('#nome', 'Ana Clara Souza'); await m.fill('#email', 'ana@exemplo.com'); await m.fill('#senha', 'frase-teste-ana-2026'); await m.fill('#confirmarSenha', 'frase-teste-ana-2026'); await m.click('button[type=submit]');
   await m.waitForURL(/scanner\.html/); await m.waitForSelector('.nav__inferior');
   await m.goto(`${BASE}/index.html`); await m.waitForTimeout(3400); await shot(m, 'm-landing', true); await semOverflow(m, 'landing');
   for (const pg of ['scanner', 'comunidade', 'jogos', 'cupons', 'ranking', 'dicas', 'pontos-de-coleta', 'perfil', 'login']) {

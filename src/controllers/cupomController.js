@@ -4,6 +4,7 @@ const crypto = require('crypto');
 const { sequelize, consultar } = require('../config/database');
 const { CUPONS } = require('../services/catalogo');
 const { bloquearUsuario, avaliarConquistas, apresentarUsuario } = require('../services/progresso');
+const { requisicaoValida, camposPermitidos } = require('../utils/validacao');
 
 const ALFABETO_CODIGO = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
@@ -27,12 +28,24 @@ async function listar(req, res) {
 }
 
 async function resgatar(req, res) {
+  const requisicaoId = req.body.requisicaoId;
+  if (!camposPermitidos(req.body, ['requisicaoId']) || !requisicaoValida(requisicaoId)) {
+    return res.status(400).json({ mensagem: 'Identificador de resgate inválido.', codigo: 'dados_invalidos' });
+  }
   const cupom = CUPONS.find((c) => c.id === req.params.id);
   if (!cupom) return res.status(404).json({ mensagem: 'Cupom não encontrado.', codigo: 'nao_encontrado' });
   if (expirou(cupom)) return res.status(409).json({ mensagem: 'Este cupom expirou.', codigo: 'cupom_expirado' });
 
   const resultado = await sequelize.transaction(async (t) => {
-    await bloquearUsuario(req.usuario.id, t);
+    const usuario = await bloquearUsuario(req.usuario.id, t);
+    const [anterior] = await consultar(
+      'SELECT cupom_id, codigo FROM cupons_resgatados WHERE usuario_id = :id AND requisicao_id = :requisicao',
+      { id: req.usuario.id, requisicao: requisicaoId }, t,
+    );
+    if (anterior) {
+      if (anterior.cupom_id !== cupom.id) return { erro: 'requisicao' };
+      return { linha: usuario, codigo: anterior.codigo, conquistas: [], repetido: true };
+    }
     const atualizados = await consultar(
       `UPDATE usuarios SET ecopontos = ecopontos - :custo WHERE id = :id AND ecopontos >= :custo
        RETURNING id, nome, email, xp, ecopontos, notificacoes, editor, criado_em`,
@@ -42,14 +55,15 @@ async function resgatar(req, res) {
     if (!atualizados.length) return { erro: 'saldo' };
     const codigo = gerarCodigo();
     await consultar(
-      'INSERT INTO cupons_resgatados (usuario_id, cupom_id, custo, codigo) VALUES (:id, :cupom, :custo, :codigo) RETURNING id',
-      { id: req.usuario.id, cupom: cupom.id, custo: cupom.custo, codigo },
+      'INSERT INTO cupons_resgatados (usuario_id, cupom_id, custo, codigo, requisicao_id) VALUES (:id, :cupom, :custo, :codigo, :requisicao) RETURNING id',
+      { id: req.usuario.id, cupom: cupom.id, custo: cupom.custo, codigo, requisicao: requisicaoId },
       t,
     );
     const conquistas = await avaliarConquistas(atualizados[0], t);
     return { linha: atualizados[0], codigo, conquistas };
   });
 
+  if (resultado.erro === 'requisicao') return res.status(409).json({ mensagem: 'Esse identificador já foi usado em outro resgate.', codigo: 'resgate_incompativel' });
   if (resultado.erro === 'saldo') {
     return res.status(409).json({ mensagem: `Pontos insuficientes. Você precisa de ${cupom.custo} pts.`, codigo: 'saldo_insuficiente' });
   }

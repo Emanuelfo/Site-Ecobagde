@@ -1,4 +1,5 @@
 'use strict';
+const { lerJsonLimitado } = require('../utils/jsonLimitado');
 
 // Consulta e interpretação de produtos. Portado de ProductService e ProductData (lib/main.dart).
 // A consulta é feita no servidor porque a Open Food Facts pede um User-Agent identificável,
@@ -150,7 +151,7 @@ function montarMotivos({ eco, embalagem, certificacoes, organico }) {
 
 // --- Interpretação da resposta da Open Food Facts ----------------------------------------------
 
-const texto = (v) => (v == null ? '' : String(v).trim());
+const texto = (v) => typeof v === 'string' ? v.trim().slice(0, 4096) : '';
 const semPrefixoDeIdioma = (s) => s.replace(/^[a-z]{2}:/, '');
 
 function imagemSegura(url) {
@@ -185,7 +186,8 @@ function parsearProduto(codigo, p) {
   const { ecoScore, origemPontuacao } = pontuacaoDe(p);
   const categoria = categoriaDe(p);
   const certificacoes = (Array.isArray(p.labels_tags) ? p.labels_tags : [])
-    .map((l) => semPrefixoDeIdioma(String(l)).replace(/-/g, ' ').trim())
+    .slice(0, 100).filter((l) => typeof l === 'string')
+    .map((l) => semPrefixoDeIdioma(l).replace(/-/g, ' ').trim())
     .filter((l) => l && l.length < 40)
     .slice(0, 3);
   const embalagem = texto(p.packaging);
@@ -235,6 +237,7 @@ async function consultarOpenFoodFacts(codigo) {
     resposta = await fetch(url, {
       headers: { 'User-Agent': USER_AGENT, Accept: 'application/json' },
       signal: AbortSignal.timeout(TEMPO_LIMITE_MS),
+      redirect: 'error',
     });
   } catch (_) {
     return { estado: 'indisponivel' };
@@ -242,7 +245,7 @@ async function consultarOpenFoodFacts(codigo) {
   if (resposta.status === 404) return { estado: 'nao-encontrado' };
   if (!resposta.ok) return { estado: 'indisponivel' };
   let json;
-  try { json = await resposta.json(); } catch (_) { return { estado: 'indisponivel' }; }
+  try { json = await lerJsonLimitado(resposta); } catch (_) { return { estado: 'indisponivel' }; }
   const encontrado = json && (json.status === 1 || json.status === 'success') && json.product;
   const p = encontrado ? json.product : null;
   if (!p || !(texto(p.product_name) || texto(p.product_name_pt))) return { estado: 'nao-encontrado' };

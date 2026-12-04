@@ -46,7 +46,10 @@ EB.ready(function () {
       el('img', { src: EB.mascote(), alt: '', width: 90, height: 90 }), el('span', { class: 'girando' }), el('p', { text: 'Buscando produto...' })));
     mostrar('carregando');
     if (navigator.vibrate) navigator.vibrate(30);
-    const r = await EB.get(`/api/produtos/${encodeURIComponent(codigo)}${demo ? '?demo=1' : ''}`);
+    const caminho = `/api/produtos/${encodeURIComponent(codigo)}`;
+    // Links compartilhados apenas consultam; pontuar exige uma ação explícita.
+    const registrar = Boolean(EB.user && !demo && !(opcoes && opcoes.consulta));
+    const r = registrar ? await EB.post(`${caminho}/registrar`) : await EB.get(`${caminho}${demo ? '?demo=1' : ''}`);
     ocupado = false;
 
     if (!r.ok) {
@@ -71,6 +74,7 @@ EB.ready(function () {
     try {
       await EB.Leitor.iniciar(video, (codigo) => buscar(codigo));
     } catch (e) {
+      if (e.codigo === 'cancelada') return;
       mostrar('inicial');
       const mensagens = {
         permissao: 'A câmera está bloqueada. Permita o acesso nas configurações do navegador ou digite o código.',
@@ -123,6 +127,6 @@ EB.ready(function () {
   qs('#aviso-visitante').hidden = Boolean(EB.user);
 
   const inicial = new URLSearchParams(window.location.search).get('codigo');
-  if (inicial && /^\d{4,20}$/.test(inicial)) buscar(inicial);
+  if (inicial && /^\d{4,20}$/.test(inicial)) buscar(inicial, { consulta: true });
   else mostrar('inicial');
 });

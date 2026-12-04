@@ -184,7 +184,8 @@
   EB.boot = EB.loadUser();
 
   EB.logout = async function logout() {
-    await EB.post('/api/logout');
+    const r = await EB.post('/api/logout');
+    if (!r.ok) { EB.toast('Não foi possível encerrar a sessão. Tente novamente.', 'erro'); return; }
     EB.user = null;
     if (canal) canal.postMessage('logout');
     window.location.href = EB.pagina('login');

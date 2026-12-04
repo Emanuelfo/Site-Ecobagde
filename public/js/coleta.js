@@ -59,11 +59,11 @@ EB.ready(function () {
       return;
     }
     const vistos = new Set();
-    const pontos = (dados.elements || []).map((e) => {
+    const pontos = (Array.isArray(dados?.elements) ? dados.elements.slice(0, 200) : []).filter((e) => e && typeof e === 'object').map((e) => {
       const lat = e.lat ?? (e.center && e.center.lat);
       const lon = e.lon ?? (e.center && e.center.lon);
       return { id: `${e.type}${e.id}`, lat, lon, tags: e.tags || {} };
-    }).filter((p) => Number.isFinite(p.lat) && Number.isFinite(p.lon) && !vistos.has(p.id) && vistos.add(p.id))
+    }).filter((p) => Number.isFinite(p.lat) && Math.abs(p.lat) <= 90 && Number.isFinite(p.lon) && Math.abs(p.lon) <= 180 && !vistos.has(p.id) && vistos.add(p.id))
       .map((p) => ({ ...p, km: distanciaKm(centro, p) })).sort((a, b) => a.km - b.km).slice(0, 30);
 
     if (!pontos.length) {
@@ -97,7 +97,10 @@ EB.ready(function () {
     const r = await fetch(`${NOMINATIM}?${q}`, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(15000) });
     if (!r.ok) throw new Error(String(r.status));
     const lista = await r.json();
-    return lista.length ? { lat: Number(lista[0].lat), lon: Number(lista[0].lon), nome: lista[0].display_name } : null;
+    if (!Array.isArray(lista) || !lista[0]) return null;
+    const lat = Number(lista[0].lat); const lon = Number(lista[0].lon);
+    if (!Number.isFinite(lat) || Math.abs(lat) > 90 || !Number.isFinite(lon) || Math.abs(lon) > 180) return null;
+    return { lat, lon };
   }
 
   qs('#form-busca').addEventListener('submit', async (e) => {

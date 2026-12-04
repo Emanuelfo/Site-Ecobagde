@@ -50,6 +50,9 @@ async function opcional(req, res, next) {
     }
   } catch (erro) {
     logErro('auth_opcional_falha', erro, req);
+    // Um token válido não pode virar visitante por indisponibilidade do banco,
+    // especialmente no logout, que precisa confirmar a revogação persistida.
+    return res.status(503).json({ mensagem: 'Não foi possível verificar sua sessão agora. Tente novamente.', codigo: 'servico_indisponivel' });
   }
   return next();
 }

@@ -6,7 +6,7 @@ const { xpDoScan } = require('../services/gamificacao');
 const { bloquearUsuario, creditar, avaliarConquistas, apresentarUsuario } = require('../services/progresso');
 const { codigoBarrasValido, limiteDe } = require('../utils/validacao');
 
-// Consulta o produto e, havendo sessão, registra a leitura e credita XP e Ecopontos.
+// GET apenas consulta. POST autenticado registra a leitura e credita pontos.
 // Regras: 1 recompensa por produto a cada 24 h; demonstração e consulta sem sessão não geram pontos.
 async function consultarProduto(req, res) {
   const codigo = String(req.params.codigo);
@@ -25,6 +25,7 @@ async function consultarProduto(req, res) {
   if (produto.fonte === 'demonstracao') {
     return res.json({ produto, pontos: { xp: 0, ecopontos: 0, pontuou: false, motivo: 'demonstracao' }, usuario: apresentarUsuario(req.usuario), conquistas: [] });
   }
+  if (req.method !== 'POST') return res.json({ produto, pontos: null, conquistas: [] });
 
   const resultado = await sequelize.transaction(async (t) => {
     let linha = await bloquearUsuario(req.usuario.id, t);

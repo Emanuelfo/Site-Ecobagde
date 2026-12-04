@@ -3,7 +3,7 @@
 const { consultar } = require('../config/database');
 const { avaliarConquistas } = require('../services/progresso');
 const {
-  TAGS_PUBLICAS, TAGS_FILTRO, normalizarTexto, idValido, limiteDe, nomePublico, iniciais, corDoUsuario,
+  TAGS_PUBLICAS, TAGS_FILTRO, normalizarTexto, idValido, limiteDe, nomePublico, iniciais, corDoUsuario, camposPermitidos,
 } = require('../utils/validacao');
 
 const LIMITE_TEXTO = 280;
@@ -67,8 +67,9 @@ async function listar(req, res) {
 }
 
 async function criar(req, res) {
+  if (!camposPermitidos(req.body, ['corpo', 'tag'])) return res.status(400).json({ mensagem: 'Dados inválidos.', codigo: 'dados_invalidos' });
   const corpo = normalizarTexto(req.body.corpo);
-  const tag = String(req.body.tag || '');
+  const tag = typeof req.body.tag === 'string' ? req.body.tag : '';
   const permitidas = req.usuario.editor ? TAGS_FILTRO : TAGS_PUBLICAS;
   if (!permitidas.includes(tag)) return res.status(400).json({ mensagem: 'Escolha uma categoria válida.', campo: 'tag', codigo: 'dados_invalidos' });
   if (!corpo) return res.status(400).json({ mensagem: 'Escreva algo para publicar.', campo: 'corpo', codigo: 'dados_invalidos' });
@@ -126,6 +127,7 @@ async function listarComentarios(req, res) {
 }
 
 async function comentar(req, res) {
+  if (!camposPermitidos(req.body, ['corpo'])) return res.status(400).json({ mensagem: 'Dados inválidos.', codigo: 'dados_invalidos' });
   if (!(await existe(req.params.id))) return res.status(404).json({ mensagem: 'Publicação não encontrada.', codigo: 'nao_encontrado' });
   const corpo = normalizarTexto(req.body.corpo);
   if (!corpo) return res.status(400).json({ mensagem: 'Escreva um comentário.', campo: 'corpo', codigo: 'dados_invalidos' });

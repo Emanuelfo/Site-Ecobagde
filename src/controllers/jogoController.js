@@ -5,7 +5,7 @@ const { PERGUNTAS, XP_QUIZ, MISSOES } = require('../services/catalogo');
 const { calcularNivel } = require('../services/gamificacao');
 const { bloquearUsuario, creditar, avaliarConquistas, apresentarUsuario, listarMissoes, listarConquistas, obterEstatisticas } = require('../services/progresso');
 const { medirMissao } = require('../services/catalogo');
-const { limiteDe, nomePublico, iniciais, corDoUsuario } = require('../utils/validacao');
+const { limiteDe, nomePublico, iniciais, corDoUsuario, camposPermitidos } = require('../utils/validacao');
 
 // --- Quiz ------------------------------------------------------------------------------------
 
@@ -17,10 +17,9 @@ function listarPerguntas(req, res) {
 }
 
 async function responderPergunta(req, res) {
-  const perguntaId = Number(req.body.perguntaId);
-  const opcao = Number(req.body.opcao);
+  const { perguntaId, opcao } = req.body;
   const pergunta = PERGUNTAS.find((p) => p.id === perguntaId);
-  if (!pergunta || !Number.isInteger(opcao) || opcao < 0 || opcao >= pergunta.opcoes.length) {
+  if (!camposPermitidos(req.body, ['perguntaId', 'opcao']) || !Number.isSafeInteger(perguntaId) || !pergunta || !Number.isInteger(opcao) || opcao < 0 || opcao >= pergunta.opcoes.length) {
     return res.status(400).json({ mensagem: 'Pergunta ou opção inválida.', codigo: 'dados_invalidos' });
   }
   const correta = opcao === pergunta.correta;

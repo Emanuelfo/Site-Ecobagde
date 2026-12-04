@@ -19,7 +19,10 @@ const { agendarManutencao, limparExpirados } = require('./services/manutencao');
 const producao = process.env.NODE_ENV === 'production';
 const app = express();
 
-app.set('trust proxy', 1);
+// A Vercel controla o proxy. Acesso direto local não confia em X-Forwarded-For.
+const saltosProxy = process.env.VERCEL === '1' ? 1 : Number(process.env.TRUST_PROXY_HOPS || 0);
+if (!Number.isInteger(saltosProxy) || saltosProxy < 0 || saltosProxy > 2) throw new Error('TRUST_PROXY_HOPS deve ser 0, 1 ou 2.');
+app.set('trust proxy', saltosProxy || false);
 app.disable('x-powered-by');
 
 app.use((req, res, next) => {
@@ -29,11 +32,12 @@ app.use((req, res, next) => {
 });
 
 app.use(helmet({
+  strictTransportSecurity: producao ? { maxAge: 31536000, includeSubDomains: false } : false,
   contentSecurityPolicy: {
     useDefaults: false,
     directives: {
       defaultSrc: ["'self'"],
-      scriptSrc: ["'self'", 'https://cdn.jsdelivr.net'],
+      scriptSrc: ["'self'"],
       styleSrc: ["'self'"],
       imgSrc: ["'self'", 'data:', 'blob:', 'https://*.openfoodfacts.org'],
       connectSrc: ["'self'", 'https://overpass-api.de', 'https://nominatim.openstreetmap.org'],
@@ -62,7 +66,7 @@ function origemPermitida(req) {
   if (!origem) return true;
   if (origensExtras.includes(origem)) return true;
   try {
-    return new URL(origem).host === req.get('host');
+    return new URL(origem).origin === `${req.protocol}://${req.get('host')}`;
   } catch (_) {
     return false;
   }
@@ -71,6 +75,9 @@ function origemPermitida(req) {
 app.use('/api', (req, res, next) => {
   res.set('Cache-Control', 'private, no-store');
   const escrita = !['GET', 'HEAD', 'OPTIONS'].includes(req.method);
+  if (escrita && req.get('sec-fetch-site') === 'cross-site' && !origensExtras.includes(req.get('origin'))) {
+    return res.status(403).json({ mensagem: 'Origem não permitida.', codigo: 'origem_invalida' });
+  }
   if (!origemPermitida(req)) {
     if (escrita) return res.status(403).json({ mensagem: 'Origem não permitida.', codigo: 'origem_invalida' });
   } else if (req.get('origin') && origensExtras.includes(req.get('origin'))) {

@@ -7,7 +7,8 @@ const v = require('../src/utils/validacao');
 test('e-mail e senha', () => {
   assert.equal(v.emailValido('eco@badge.com'), true);
   assert.equal(v.emailValido('eco@badge'), false);
-  assert.equal(v.senhaValida('123456'), true);
+  assert.equal(v.senhaValida('frase-segura-2026'), true);
+  assert.equal(v.senhaValida('123456'), false);
   assert.equal(v.senhaValida('12345'), false);
   assert.equal(v.senhaValida('a'.repeat(73)), false);
   assert.equal(v.senhaValida('é'.repeat(37)), false); // 74 bytes

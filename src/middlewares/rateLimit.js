@@ -7,16 +7,17 @@ const { logErro } = require('../utils/logErro');
 
 const janelas = new Map();
 
-function limitar({ janelaMs, maximo, chave, mensagem }) {
+function limitar({ janelaMs, maximo, chave, mensagem, identificador }) {
   return async (req, res, next) => {
     const agora = Date.now();
+    const identidade = identificador ? identificador(req) : req.ip || 'desconhecido';
     let item;
     if (process.env.NODE_ENV === 'production' || process.env.VERCEL === '1') {
       try {
         const { consultar } = require('../config/database');
         // Não armazena o IP em texto; a chave secreta evita reverter hashes de IPs.
         const id = crypto.createHmac('sha256', process.env.JWT_SECRET)
-          .update(`${chave || 'geral'}:${req.ip || 'desconhecido'}`).digest('hex');
+          .update(`${chave || 'geral'}:${identidade}`).digest('hex');
         const [linha] = await consultar(
           `INSERT INTO rate_limit_windows (chave, contagem, reinicia_em)
            VALUES (:id, 1, now() + :segundos * interval '1 second')
@@ -32,7 +33,7 @@ function limitar({ janelaMs, maximo, chave, mensagem }) {
         return res.status(503).json({ mensagem: 'Serviço temporariamente indisponível. Tente novamente.', codigo: 'servico_indisponivel' });
       }
     } else {
-      const id = `${chave || 'geral'}:${req.ip}`;
+      const id = `${chave || 'geral'}:${identidade}`;
       item = janelas.get(id);
       if (!item || item.reinicia <= agora) {
         item = { contagem: 0, reinicia: agora + janelaMs };
