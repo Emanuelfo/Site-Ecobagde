@@ -1,6 +1,7 @@
 'use strict';
 
 const { Sequelize, QueryTypes } = require('sequelize');
+const pg = require('pg');
 
 const url = process.env.DATABASE_URL;
 if (!url) {
@@ -29,6 +30,9 @@ for (const parametro of ['ssl', 'sslmode', 'sslcert', 'sslkey', 'sslrootcert']) 
 
 const sequelize = new Sequelize(conexao.href, {
   dialect: 'postgres',
+  // Importação explícita para o empacotador da Vercel incluir o driver.
+  // A resolução dinâmica do Sequelize não é detectada pelo rastreador de arquivos.
+  dialectModule: pg,
   logging: false,
   // Cada instância tem seu próprio pool; o Supavisor compartilha as conexões
   // com o Postgres. Não feche o pool por resposta: Fluid atende chamadas simultâneas.
