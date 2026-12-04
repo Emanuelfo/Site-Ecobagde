@@ -1,6 +1,6 @@
 'use strict';
 
-require('dotenv').config();
+require('dotenv').config({ quiet: true });
 
 const path = require('path');
 const crypto = require('crypto');
@@ -8,14 +8,13 @@ const express = require('express');
 const helmet = require('helmet');
 
 if (!process.env.JWT_SECRET || Buffer.byteLength(process.env.JWT_SECRET, 'utf8') < 32) {
-  console.error('JWT_SECRET ausente ou com menos de 32 bytes. Gere um valor aleatório longo no arquivo .env.');
-  process.exit(1);
+  throw new Error('JWT_SECRET ausente ou com menos de 32 bytes. Configure o segredo no servidor.');
 }
 
 const { sequelize } = require('./config/database');
-const { limparRevogacoesExpiradas } = require('./services/session');
 const { limitar } = require('./middlewares/rateLimit');
 const { logErro } = require('./utils/logErro');
+const { agendarManutencao, limparExpirados } = require('./services/manutencao');
 
 const producao = process.env.NODE_ENV === 'production';
 const app = express();
@@ -90,6 +89,11 @@ app.use('/api', (req, res, next) => {
   }
   return next();
 });
+// Funções podem ser suspensas entre chamadas: manutenção não depende de setInterval.
+app.use('/api', (req, res, next) => {
+  if (process.env.VERCEL === '1') agendarManutencao();
+  next();
+});
 app.use('/api', limitar({ chave: 'api', janelaMs: 10 * 60 * 1000, maximo: 1000 }));
 app.use('/api', express.json({ limit: '64kb' }));
 
@@ -100,7 +104,7 @@ app.use(require('./routes/jogoRoutes'));
 app.use(require('./routes/cupomRoutes'));
 app.use(require('./routes/publicacaoRoutes'));
 
-app.get('/health', (req, res) => res.json({ ok: true }));
+app.get(['/health', '/api/health'], (req, res) => res.json({ ok: true }));
 
 // --- Frontend estático ----------------------------------------------------------------------------
 
@@ -130,9 +134,11 @@ async function iniciar() {
     logErro('banco_indisponivel', erro);
     process.exit(1);
   }
-  setInterval(() => limparRevogacoesExpiradas().catch((e) => logErro('limpeza_revogacoes', e)), 15 * 60 * 1000).unref();
+  setInterval(() => limparExpirados().catch((e) => logErro('limpeza_expirados', e)), 15 * 60 * 1000).unref();
   const porta = Number(process.env.PORT) || 3000;
   app.listen(porta, () => console.log(`EcoBadge em http://localhost:${porta}`));
 }
 
-iniciar();
+// A Vercel importa o Express; npm start continua abrindo a porta localmente.
+module.exports = app;
+if (require.main === module && process.env.VERCEL !== '1') iniciar();

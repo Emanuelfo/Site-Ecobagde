@@ -28,21 +28,48 @@ O Express serve `public/` e a API no mesmo endereço. A câmera exige **HTTPS** 
 
 ### Banco do EcoBadge no Supabase
 
-O projeto **EcoBadge** está na região **South America (São Paulo)**. O esquema de `db/schema.sql` foi aplicado às 10 tabelas da aplicação, todas com RLS habilitado e sem permissão de leitura para a role pública `anon`.
+O projeto **EcoBadge** está na região **South America (São Paulo)**. O esquema de `db/schema.sql` contém as 11 tabelas da aplicação, incluindo `rate_limit_windows` para limites compartilhados entre instâncias. As tabelas têm RLS habilitado; a API Node usa a conexão privada do servidor.
 
 - Painel: https://supabase.com/dashboard/project/darefqdbrecjiwtotnjd
 - A aplicação acessa o PostgreSQL pela API Node existente; não usa Supabase Auth.
 - A configuração local está em `.env`, ignorado pelo Git. Não publique nem copie esse arquivo para `public/`.
-- `DATABASE_URL` usa a conexão **Session pooler**, disponível em **Connect → Direct → Session pooler**. Use a senha do banco na URL, codificando caracteres especiais quando necessário.
+- Para a Vercel, copie **Connect → Direct → Transaction pooler** (porta **6543**) para `DATABASE_URL`. O Session pooler (5432) também pode ser usado localmente. Use a senha do banco na URL, codificando caracteres especiais quando necessário. As consultas usam parâmetros substituídos pelo Sequelize, sem prepared statements nomeados.
 - `DATABASE_SSL_CA` contém o certificado oficial disponível em **Database → Settings → SSL configuration → Download certificate**, com quebras de linha representadas por `\n`. Essa configuração habilita a validação do certificado TLS.
 - Ao hospedar a API, configure `DATABASE_URL`, `DATABASE_SSL_CA`, `JWT_SECRET` e `NODE_ENV=production` nas variáveis do servidor. Use o mesmo `JWT_SECRET` entre instâncias da mesma aplicação.
 
 Após trocar a senha do banco, atualize `DATABASE_URL` e reinicie a API. Para iniciar localmente, execute `npm start` e abra http://localhost:3000.
 
-### Hospedagem
+### Deploy na Vercel (site + API)
 
-- **Render** (API + site): comando de build `npm install`, de start `npm start`, variáveis do `.env.example`.
-- **Vercel** (só frontend): edite o destino do rewrite em `vercel.json` para a URL da API. Como o `/api` passa pelo mesmo domínio, o cookie de sessão funciona sem CORS.
+O `vercel.json` usa o suporte nativo a **Express** com **Fluid compute**, região **gru1 (São Paulo)** e duração máxima de 60 segundos. `src/app.js` exporta a aplicação sem abrir uma porta quando importado. A Vercel publica `public/` pela CDN e atende `/api/*` pela função Express no mesmo domínio. Não é necessário um servidor Render nem uma URL de API no frontend.
+
+1. Importe este repositório na Vercel. Use a raiz do projeto e o preset **Express**. Remova eventuais overrides antigos de Build Command e Output Directory; não configure `public` manualmente como saída de um projeto estático.
+2. Em **Settings → Environment Variables**, configure as variáveis abaixo no ambiente **Production**.
+
+   | Variável | Valor |
+   | --- | --- |
+   | `DATABASE_URL` | URI do Transaction pooler do Supabase, com a senha do banco, porta 6543 |
+   | `DATABASE_SSL_CA` | Conteúdo PEM do certificado oficial do banco; aceita quebras de linha ou `\n` |
+   | `JWT_SECRET` | Segredo aleatório de pelo menos 32 bytes, estável entre deploys/instâncias |
+   | `NODE_ENV` | `production` |
+
+   Mantenha as credenciais como variáveis sensíveis do servidor. Não use prefixos públicos como `NEXT_PUBLIC_`. O arquivo `.env` não é enviado no deploy. A configuração local já possui os valores, mas eles não são copiados automaticamente para o painel da Vercel.
+
+3. Em um banco novo, execute `db/schema.sql` no SQL Editor do Supabase. Em um banco já criado pela versão anterior, execute apenas `db/migrations/001_rate_limit_windows.sql`. **Essa migração já foi aplicada ao projeto EcoBadge desta configuração.** Não execute migrações durante o build ou em cada requisição.
+4. Faça o deploy. A Vercel usa Node.js 24 conforme `package.json`.
+5. Confira `/`, `/paginas/scanner.html`, `/health` e `/api/quiz`. `/health` verifica que o servidor responde; faça também um cadastro e um quiz para confirmar acesso ao banco. Um cadastro deve manter a sessão ao trocar de página.
+
+Para Preview Deployments, use preferencialmente um projeto Supabase de teste e outro `JWT_SECRET`, configurados no ambiente **Preview**. Evite apontar previews de código não confiável para o banco de produção.
+
+O frontend usa `/api` no mesmo domínio; `CORS_ORIGINS` não é necessário nesse deploy. As sessões usam cookies `HttpOnly`, `SameSite=Lax` e `Secure` em produção. O pool local de cada função tem no máximo duas conexões e mantém o processo ativo brevemente após consultas para liberar conexões ociosas. Não é fechado a cada resposta, pois a Vercel pode processar requisições simultâneas na mesma instância.
+
+Os limites de requisição usam contadores atômicos em `rate_limit_windows` em produção. Dados expirados de limites e revogações de sessão são limpos durante o tráfego usando `waitUntil`, sem depender de um processo permanente ou de Cron. Sem tráfego, os registros expirados continuam no banco até a próxima limpeza, mas não bloqueiam novas janelas nem sessões válidas.
+
+Referências: [Express na Vercel](https://vercel.com/docs/frameworks/backend/express), [conexões PostgreSQL no Supabase](https://supabase.com/docs/guides/database/connecting-to-postgres), [trabalho após a resposta com waitUntil](https://vercel.com/docs/functions/functions-api-reference/vercel-functions-package#waituntil).
+
+### Servidor Node permanente (alternativa)
+
+Em Render ou outro servidor Node, use `npm install` e `npm start`, com as mesmas variáveis do `.env.example`. O Express continua servindo tanto o site quanto a API localmente. No desenvolvimento, os limites ficam em memória; em produção, usam o banco.
 
 ## Estrutura
 
@@ -89,14 +116,14 @@ Itens **novos**, pedidos para a web e ausentes no código Flutter: **ranking**, 
 ## Testes
 
 ```bash
-npm test            # 20 testes unitários (nível, XP, parser, reciclagem, validação)
+npm test            # 25 testes: regras de negócio, importação serverless, HTTP, TLS e proteção das rotas
 npm run test:e2e    # navegador (Playwright) contra o servidor simulado, com capturas opcionais
 ```
 
 ## O que não foi verificado
 
-- O backend foi executado contra o PostgreSQL real do Supabase. Foram verificados cadastro, login, sessão, hash da senha, persistência de XP/Ecopontos no quiz e bloqueio de recompensa repetida. A conta temporária foi removida após a verificação. Scan real e resgate de cupom ainda precisam de validação nesse ambiente antes de publicar.
+- O backend foi executado contra o PostgreSQL real do Supabase, inclusive com Transaction pooler (6543), `NODE_ENV=production` e `VERCEL=1`. Foram verificados cadastro, login, cookie seguro, persistência de XP/Ecopontos no quiz, bloqueio de recompensa repetida, limite compartilhado sob concorrência e reinício de janela expirada. As contas temporárias foram removidas após a verificação. Scan real e resgate de cupom ainda precisam de validação nesse ambiente antes de publicar.
 - A consulta à Open Food Facts, o ZXing (carregado do jsDelivr quando o navegador não tem `BarcodeDetector`) e o Overpass/Nominatim dependem de rede e foram testados apenas com respostas simuladas.
 - A leitura real de código de barras pela câmera foi testada só até a abertura da câmera. Teste em um celular.
-- Rate limit é em memória (uma instância). Com várias instâncias, mova para o banco.
+- O deploy real na Vercel ainda precisa ser executado e validado após cadastrar as variáveis no painel. A configuração e os testes locais não substituem essa validação.
 - Revise a política de privacidade antes de abrir a usuários reais.

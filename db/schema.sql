@@ -118,6 +118,14 @@ CREATE TABLE IF NOT EXISTS jwt_revocations (
 );
 CREATE INDEX IF NOT EXISTS jwt_revocations_expira_idx ON jwt_revocations (expira_em);
 
+-- Limites compartilhados entre as funções da Vercel; IPs não são armazenados.
+CREATE TABLE IF NOT EXISTS rate_limit_windows (
+  chave       char(64) PRIMARY KEY,
+  contagem    integer NOT NULL DEFAULT 1 CHECK (contagem > 0),
+  reinicia_em timestamptz NOT NULL
+);
+CREATE INDEX IF NOT EXISTS rate_limit_windows_expira_idx ON rate_limit_windows (reinicia_em);
+
 -- RLS habilitado sem políticas: o acesso acontece apenas pela API, que usa a role do servidor.
 ALTER TABLE usuarios           ENABLE ROW LEVEL SECURITY;
 ALTER TABLE leituras           ENABLE ROW LEVEL SECURITY;
@@ -129,5 +137,6 @@ ALTER TABLE publicacoes        ENABLE ROW LEVEL SECURITY;
 ALTER TABLE curtidas           ENABLE ROW LEVEL SECURITY;
 ALTER TABLE comentarios        ENABLE ROW LEVEL SECURITY;
 ALTER TABLE jwt_revocations    ENABLE ROW LEVEL SECURITY;
+ALTER TABLE rate_limit_windows ENABLE ROW LEVEL SECURITY;
 
 COMMIT;
