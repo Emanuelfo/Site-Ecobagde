@@ -58,7 +58,7 @@ async function semOverflow(p, nome) {
   await p.fill('#nome', 'Emanuel Luiz Fontes'); await p.fill('#email', 'emanuel@exemplo.com'); await p.fill('#senha', 'segredo-teste-2026'); await p.fill('#confirmarSenha', 'diferente');
   await p.click('button[type=submit]'); assert.ok((await p.textContent('#formulario')).includes('não coincidem'));
   await p.fill('#confirmarSenha', 'segredo-teste-2026'); await p.click('button[type=submit]');
-  await p.waitForURL(/jogos\.html/); await p.waitForSelector('.faixa-nivel');
+  await p.waitForURL(/jogos\.html/); await p.waitForSelector('.nivel-card');
 
   /* --- Quiz com pontos --- */
   await p.click('.opcao >> nth=2'); await p.waitForSelector('.retorno__xp');
@@ -76,7 +76,7 @@ async function semOverflow(p, nome) {
   assert.match(await p.textContent('.rotulo__pontos'), /não gera pontos/); await shot(p, 'd-scan-demo', true);
   await p.goto(`${BASE}/paginas/scanner.html?codigo=7891000100103`); await p.waitForSelector('.rotulo'); await shot(p, 'd-scan-logado', true);
   // câmera: sem permissão/dispositivo -> aviso, nunca erro de script
-  await p.goto(`${BASE}/paginas/scanner.html`); await p.click('#btn-ativar'); await p.waitForSelector('#erro-camera, #tela-camera:not([hidden]) video', { timeout: 8000 });
+  await p.goto(`${BASE}/paginas/scanner.html`); await p.click('#btn-ativar'); await p.waitForSelector('#visor[data-estado="erro"], #tela-camera:not([hidden]) video', { timeout: 8000 });
 
   /* --- Comunidade --- */
   await p.goto(`${BASE}/paginas/comunidade.html`); await p.waitForSelector('.vazio');

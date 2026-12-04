@@ -14,7 +14,7 @@ EB.ready(function () {
       raiz.append(EB.estadoVazio({ titulo: 'O ranking ainda está vazio', texto: 'Escaneie um produto ou responda ao quiz para abrir a disputa.', mascote: 'arvore', acaoHref: { href: EB.pagina('scanner'), rotulo: 'Abrir o scanner' } }));
       return;
     }
-    if (!EB.user) raiz.append(el('div', { class: 'aviso aviso--atencao' }, EB.icone('info'), el('p', {}, el('a', { href: `${EB.pagina('login')}?voltar=ranking.html`, text: 'Entre' }), ' para entrar na disputa e ver sua posição.')));
+    if (!EB.user) raiz.append(el('p', { class: 'aviso aviso--discreto' }, EB.icone('info'), el('span', {}, el('a', { href: `${EB.pagina('login')}?voltar=ranking.html`, text: 'Entre' }), ' para entrar na disputa e ver sua posição.')));
     raiz.append(el('table', { class: 'tabela-ranking' },
       el('caption', { class: 'visualmente-oculto', text: 'Ranking por XP' }),
       el('thead', {}, el('tr', {}, el('th', { scope: 'col', text: 'Posição' }), el('th', { scope: 'col', text: 'Participante' }), el('th', { scope: 'col', class: 'col-nivel', text: 'Nível' }), el('th', { scope: 'col', class: 'num', text: 'XP' }))),

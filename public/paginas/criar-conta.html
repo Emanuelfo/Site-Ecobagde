@@ -16,11 +16,13 @@
   <div class="auth">
     <aside class="auth__lado">
       <a class="pub-marca" href="../index.html"><img src="../assets/imagens/logo-ecobadge-p.png" alt="" width="42" height="42">EcoBadge</a>
-      <div>
+      <div class="auth__texto">
         <h2>Escaneie. Avalie. Sustente.</h2>
-        <p>Entre para guardar seus pontos, conquistas e cupons.</p>
+        <p>Crie sua conta para guardar pontos, conquistas e cupons.</p>
       </div>
-      <img class="auth__arvore" src="../assets/imagens/eco-arvore.png" alt="" width="352" height="352">
+      <div class="auth__cena" aria-hidden="true">
+        <img class="auth__arvore" src="../assets/imagens/eco-arvore.png" alt="" width="352" height="352">
+      </div>
     </aside>
     <main class="auth__forma">
       <div class="auth__caixa" id="formulario">
@@ -50,11 +52,11 @@
             <div class="entrada"><span data-icone="cadeado"></span><input id="confirmarSenha" name="confirmarSenha" type="password" autocomplete="new-password" placeholder="Repita a senha" required><button class="botao-ver" type="button" aria-label="Mostrar senha"><span data-icone="olho"></span></button></div>
             <span class="campo__erro" role="alert"></span>
           </div>
-          <div data-acoes><button class="botao botao--cheio" type="submit">Criar conta</button></div>
+          <div data-acoes><button class="botao botao--grande botao--cheio" type="submit">Criar conta</button></div>
           <p class="campo__ajuda">Ao criar a conta, você concorda com a <a href="privacidade.html">política de privacidade</a>.</p>
         </form>
         <p class="auth__ou">ou</p>
-        <a class="botao botao--contorno botao--cheio" href="scanner.html"><span data-icone="perfil"></span>Continuar sem cadastro</a>
+        <a class="botao botao--claro botao--cheio" href="scanner.html"><span data-icone="scanner"></span>Continuar sem cadastro</a>
       </div>
     </main>
   </div>

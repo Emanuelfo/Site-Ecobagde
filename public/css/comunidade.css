@@ -6,9 +6,11 @@
 .mini-dados dd { margin: 0; font-family: var(--fonte-titulo); font-weight: 800; font-size: var(--t-20); color: var(--verde-tinta); }
 .mini-dados dt { font-size: var(--t-12); color: var(--cinza); }
 
-#feed { max-width: 46rem; }
-.post { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.2rem var(--espaco-3); padding: var(--espaco-4) 0; border-top: 1px solid var(--linha-forte); }
-.post:target, .post--destaque { background: color-mix(in srgb, var(--verde-claro) 35%, transparent); padding-inline: var(--espaco-3); margin-inline: calc(var(--espaco-3) * -1); }
+#feed { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espaco-4); align-items: start; }
+#feed > .vazio, #feed > .carregando, #feed > .aviso { grid-column: 1 / -1; }
+.filtros { margin-bottom: var(--espaco-4); }
+.post { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.2rem var(--espaco-3); padding: var(--espaco-4); background: var(--superficie); border: 1px solid var(--linha-forte); border-radius: 6px; }
+.post:target, .post--destaque { background: var(--ok-fundo); border-color: var(--verde-tinta); }
 .post .avatar { grid-row: 1 / span 3; }
 .post__cabeca { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.6rem; }
 .post__autor { font-weight: 700; color: var(--tinta); }
@@ -28,6 +30,8 @@
 .etiqueta--tag-experiencia { background: #f3e5bd; color: #6b4d08; }
 
 .feed__mais { padding-top: var(--espaco-5); }
+
+@media (max-width: 899px) { #feed { grid-template-columns: minmax(0, 1fr); } }
 
 /* Diálogos */
 .contagem { justify-self: end; font-size: var(--t-12); color: var(--cinza); }

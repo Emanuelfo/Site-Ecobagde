@@ -20,14 +20,21 @@
     <div class="app__corpo">
       <header class="topo" data-component="topo"></header>
       <main id="conteudo" class="conteudo" tabindex="-1">
-        <div class="pagina-cabeca"><div><h1>Jogos</h1><p>Aprenda sobre meio ambiente e ganhe XP.</p></div></div>
-        <div id="faixa-nivel"></div>
-        <div class="abas" role="tablist" aria-label="Jogos">
-          <button id="aba-quiz" role="tab" type="button" aria-selected="true" aria-controls="painel-quiz"><span data-icone="quiz"></span>Quiz</button>
-          <button id="aba-missoes" role="tab" type="button" aria-selected="false" aria-controls="painel-missoes" tabindex="-1"><span data-icone="bandeira"></span>Missões</button>
+        <header class="pagina-cabeca pagina-cabeca--arte">
+          <div><h1>Jogos</h1><p>Responda ao quiz e cumpra missões para ganhar XP e subir de nível.</p></div>
+          <img class="pagina-cabeca__arte" src="../assets/imagens/eco-medalha.png" alt="" width="104" height="104">
+        </header>
+        <div class="jogos">
+          <div class="jogos__principal">
+            <div class="abas" role="tablist" aria-label="Jogos">
+              <button id="aba-quiz" role="tab" type="button" aria-selected="true" aria-controls="painel-quiz"><span data-icone="quiz"></span>Quiz</button>
+              <button id="aba-missoes" role="tab" type="button" aria-selected="false" aria-controls="painel-missoes" tabindex="-1"><span data-icone="bandeira"></span>Missões</button>
+            </div>
+            <section id="painel-quiz" role="tabpanel" aria-labelledby="aba-quiz" class="painel"></section>
+            <section id="painel-missoes" role="tabpanel" aria-labelledby="aba-missoes" class="painel" hidden></section>
+          </div>
+          <aside id="faixa-nivel" class="jogos__lateral" aria-label="Seu nível"></aside>
         </div>
-        <section id="painel-quiz" role="tabpanel" aria-labelledby="aba-quiz" class="painel"></section>
-        <section id="painel-missoes" role="tabpanel" aria-labelledby="aba-missoes" class="painel" hidden></section>
       </main>
       <footer class="rodape" data-component="footer"></footer>
     </div>

@@ -22,9 +22,21 @@ EB.ready(function () {
     window.history.replaceState(null, '', url);
   }
 
+  // Estados do visor quando a câmera está fora de uso: desligada, bloqueada ou indisponível.
+  function visor(estado, titulo, texto) {
+    const v = qs('#visor');
+    v.dataset.estado = estado;
+    qs('#visor-titulo').textContent = titulo;
+    qs('#visor-texto').textContent = texto;
+    qs('.visor__icone', v).replaceWith(icone(estado === 'desligada' ? 'camera' : 'alerta', 'visor__icone'));
+    qs('#btn-ativar').lastChild.textContent = estado === 'desligada' ? 'Ativar scanner' : 'Tentar de novo';
+  }
+  const VISOR_PADRAO = ['desligada', 'Câmera desligada', 'O navegador vai pedir permissão para usar a câmera.'];
+
   function voltarAoInicio() {
     atualizarUrl(null);
     campo.value = '';
+    visor(...VISOR_PADRAO);
     mostrar('inicial');
   }
 
@@ -45,7 +57,7 @@ EB.ready(function () {
     limpar(telas.carregando).append(el('div', { class: 'carregando carregando--tela' },
       el('img', { src: EB.mascote(), alt: '', width: 90, height: 90 }), el('span', { class: 'girando' }), el('p', { text: 'Buscando produto...' })));
     mostrar('carregando');
-    if (navigator.vibrate) navigator.vibrate(30);
+    if (navigator.vibrate && navigator.userActivation && navigator.userActivation.hasBeenActive) navigator.vibrate(30);
     const caminho = `/api/produtos/${encodeURIComponent(codigo)}`;
     // Links compartilhados apenas consultam; pontuar exige uma ação explícita.
     const registrar = Boolean(EB.user && !demo && !(opcoes && opcoes.consulta));
@@ -67,8 +79,6 @@ EB.ready(function () {
 
   async function iniciarCamera() {
     atualizarUrl(null);
-    const antigo = qs('#erro-camera');
-    if (antigo) antigo.remove();
     mostrar('camera');
     qs('#camera-dica').textContent = 'Aponte a câmera para o código de barras.';
     try {
@@ -77,12 +87,13 @@ EB.ready(function () {
       if (e.codigo === 'cancelada') return;
       mostrar('inicial');
       const mensagens = {
-        permissao: 'A câmera está bloqueada. Permita o acesso nas configurações do navegador ou digite o código.',
-        'sem-camera': 'Não encontramos uma câmera neste aparelho. Digite o código de barras.',
-        inseguro: 'A câmera só funciona em conexão segura (HTTPS). Digite o código de barras.',
-        'sem-leitor': 'Não foi possível carregar o leitor de códigos neste navegador. Digite o código de barras.',
+        permissao: ['Câmera bloqueada', 'Permita o acesso à câmera nas configurações do navegador ou digite o código ao lado.'],
+        'sem-camera': ['Nenhuma câmera encontrada', 'Este aparelho não tem câmera disponível. Digite o código de barras.'],
+        inseguro: ['Câmera indisponível', 'A câmera só funciona em conexão segura (HTTPS). Digite o código de barras.'],
+        'sem-leitor': ['Leitor indisponível', 'Não foi possível carregar o leitor de códigos neste navegador. Digite o código de barras.'],
       };
-      qs('.leitura__manual').prepend(el('div', { id: 'erro-camera', class: 'aviso aviso--alerta', role: 'alert' }, icone('alerta'), el('p', { text: mensagens[e.codigo] || 'Não foi possível abrir a câmera. Digite o código de barras.' })));
+      const m = mensagens[e.codigo] || ['Câmera indisponível', 'Não foi possível abrir a câmera. Digite o código de barras.'];
+      visor('erro', m[0], m[1]);
       campo.focus();
     }
   }

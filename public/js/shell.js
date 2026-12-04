@@ -41,7 +41,7 @@
     return el('div', { class: 'nav__rodape' },
       el('a', { class: 'nav__usuario', href: EB.pagina('perfil') },
         el('span', { class: 'avatar' }, (u.nome[0] || '?').toUpperCase()),
-        el('span', {}, el('strong', { text: u.nome }), el('span', { text: `Nível ${u.nivel.numero} · ${u.nivel.titulo}` }))),
+        el('span', {}, el('strong', { text: u.nome }), el('span', { text: `Nível ${u.nivel.numero} · ${EB.numero(u.xp)} XP` }))),
       el('button', { class: 'botao botao--contorno botao--cheio botao--pequeno', type: 'button', on: { click: sair } }, icone('sair'), 'Sair'));
   }
 

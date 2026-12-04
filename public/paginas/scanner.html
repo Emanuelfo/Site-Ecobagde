@@ -21,40 +21,58 @@
       <header class="topo" data-component="topo"></header>
       <main id="conteudo" class="conteudo" tabindex="-1">
         <div id="tela-inicial" class="leitura" hidden>
-          <div class="leitura__chamada">
-            <h1>Scanner</h1>
-            <p class="leitura__lead">Analise produtos em segundos. Escaneie o código de barras ou digite os números.</p>
-            <div class="leitura__moldura">
-              <span class="moldura"><img src="../assets/imagens/eco-mascote.png" alt="Eco, o mascote do EcoBadge" width="220" height="220"><span class="moldura__base"></span></span>
+          <header class="pagina-cabeca">
+            <div>
+              <h1>Scanner</h1>
+              <p>Analise um produto em segundos: escaneie o código de barras ou digite os números.</p>
             </div>
-            <button id="btn-ativar" class="botao botao--cheio" type="button"><span data-icone="camera"></span>Ativar scanner</button>
-          </div>
-          <div class="leitura__manual">
-            <form id="form-manual" class="formulario" novalidate>
-              <div class="campo">
-                <label for="codigo">Código de barras</label>
-                <div class="entrada">
-                  <span data-icone="numero"></span>
-                  <input id="codigo" name="codigo" type="text" inputmode="numeric" autocomplete="off" maxlength="20" placeholder="Ex.: 7891910000197" aria-describedby="codigo-erro">
-                </div>
-                <span id="codigo-erro" class="campo__erro" role="alert"></span>
+          </header>
+
+          <div class="leitura__opcoes">
+            <section class="opcao-leitura" aria-labelledby="t-camera">
+              <h2 id="t-camera">Usar a câmera</h2>
+              <div id="visor" class="visor" data-estado="desligada">
+                <span data-icone="camera" data-classe="visor__icone"></span>
+                <p id="visor-titulo" class="visor__titulo">Câmera desligada</p>
+                <p id="visor-texto" class="visor__texto" role="status">O navegador vai pedir permissão para usar a câmera.</p>
               </div>
-              <button class="botao botao--claro" type="submit">Buscar produto</button>
-            </form>
-            <ol class="passos">
-              <li>Ative a câmera ou digite o código acima.</li>
-              <li>Aponte para o código de barras do produto.</li>
-              <li>Receba a análise de sustentabilidade completa.</li>
-            </ol>
-            <div class="leitura__demo">
-              <button id="btn-demo" class="botao botao--contorno" type="button"><span data-icone="frasco"></span>Usar produto de demonstração</button>
-              <p class="campo__ajuda">Os produtos de demonstração têm dados ilustrativos e não geram pontos.</p>
-            </div>
-            <div id="aviso-visitante" class="aviso aviso--atencao" hidden>
-              <span data-icone="info"></span>
-              <p>Você está sem conta. Os produtos aparecem normalmente, mas os pontos só são guardados para quem <a href="criar-conta.html?voltar=scanner.html">cria uma conta</a>.</p>
-            </div>
+              <button id="btn-ativar" class="botao botao--grande botao--cheio" type="button"><span data-icone="camera"></span>Ativar scanner</button>
+            </section>
+
+            <p class="leitura__ou" aria-hidden="true"><span>ou</span></p>
+
+            <section class="opcao-leitura" aria-labelledby="t-manual">
+              <h2 id="t-manual">Digitar o código</h2>
+              <form id="form-manual" class="formulario" novalidate>
+                <div class="campo">
+                  <label for="codigo">Código de barras</label>
+                  <div class="entrada">
+                    <span data-icone="numero"></span>
+                    <input id="codigo" name="codigo" type="text" inputmode="numeric" autocomplete="off" maxlength="20" placeholder="Ex.: 7891910000197" aria-describedby="codigo-ajuda codigo-erro">
+                  </div>
+                  <span id="codigo-ajuda" class="campo__ajuda">Fica abaixo das barras, geralmente com 8 ou 13 números.</span>
+                  <span id="codigo-erro" class="campo__erro" role="alert"></span>
+                </div>
+                <button class="botao botao--grande botao--cheio" type="submit"><span data-icone="busca"></span>Buscar produto</button>
+              </form>
+            </section>
           </div>
+
+          <aside class="guia" aria-label="Como usar o scanner">
+            <img class="guia__mascote" src="../assets/imagens/eco-mascote.png" alt="" width="96" height="96">
+            <div class="guia__corpo">
+              <ol class="guia__passos">
+                <li>Ative a câmera ou digite o código.</li>
+                <li>Aponte para as barras do produto.</li>
+                <li>Veja a análise e o descarte.</li>
+              </ol>
+              <div class="guia__demo">
+                <button id="btn-demo" class="botao botao--link botao--pequeno" type="button"><span data-icone="frasco"></span>Testar com um produto de demonstração</button>
+                <span class="campo__ajuda">Dados ilustrativos; não geram pontos.</span>
+              </div>
+            </div>
+          </aside>
+          <p id="aviso-visitante" class="aviso aviso--discreto" hidden><span data-icone="info"></span><span>Sem conta, os produtos aparecem normalmente, mas os pontos não são guardados. <a href="criar-conta.html?voltar=scanner.html">Criar conta</a></span></p>
         </div>
 
         <section id="tela-camera" class="camera" hidden aria-label="Leitura pela câmera">
