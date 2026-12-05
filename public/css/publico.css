@@ -28,7 +28,6 @@ html { scroll-padding-top: calc(var(--topo-h) + var(--topo-gap) + 1.25rem); }
 .pub-topo--rolado .pub-topo__cap { box-shadow: 0 4px 0 var(--tinta), 0 18px 28px -16px rgb(47 42 38 / 45%); }
 .pub-marca { display: inline-flex; align-items: center; gap: 0.6rem; justify-self: start; color: var(--tinta); text-decoration: none; font-family: var(--fonte-titulo); font-weight: 800; font-size: 1.35rem; letter-spacing: -0.02em; border-radius: 12px; }
 .pub-marca:hover { color: var(--tinta); }
-.pub-marca img { width: 2.6rem; height: 2.6rem; }
 .pub-nav { display: flex; align-items: center; gap: 0.2rem; }
 .pub-nav a {
   display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.05rem; border-radius: 999px;
@@ -292,7 +291,6 @@ html { scroll-padding-top: calc(var(--topo-h) + var(--topo-gap) + 1.25rem); }
 .pub-rodape { padding: var(--espaco-6) var(--pub-margem); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--espaco-5) var(--espaco-7); color: var(--cinza); font-size: var(--t-12); }
 .pub-rodape__marca p { margin-top: 0.4rem; }
 .pub-rodape .pub-marca { font-size: 1.15rem; }
-.pub-rodape .pub-marca img { width: 2.25rem; height: 2.25rem; }
 .pub-rodape__links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.1rem var(--espaco-5); font-size: var(--t-14); }
 .pub-rodape__links a { display: inline-block; padding: 0.4rem 0; }
 .pub-rodape a { color: var(--grafite); }
@@ -334,7 +332,6 @@ html { scroll-padding-top: calc(var(--topo-h) + var(--topo-gap) + 1.25rem); }
   .pub-nav, .pub-acoes__entrar { display: none; }
   .pub-menu { display: block; }
   .pub-marca { font-size: 1.2rem; }
-  .pub-marca img { width: 2.3rem; height: 2.3rem; }
   .pub-acoes { gap: 0.4rem; }
   .hero { border-radius: 0 0 1.75rem 1.75rem; }
   .resumo { margin-top: -4.25rem; }
@@ -358,7 +355,6 @@ html { scroll-padding-top: calc(var(--topo-h) + var(--topo-gap) + 1.25rem); }
   .pub-rodape { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 599px) {
-  .pub-marca span { font-size: 1.1rem; }
   .recurso__cena--dupla { grid-template-columns: minmax(0, 1fr); }
   .rotulo-previa__grade { grid-template-columns: minmax(0, 1fr); }
   .mini-recurso { grid-template-columns: minmax(0, 1fr); }

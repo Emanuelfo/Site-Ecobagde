@@ -68,7 +68,7 @@
     host.append(
       el('div', { class: 'nav__lateral' },
         el('a', { class: 'nav__marca', href: EB.pagina('scanner'), 'aria-label': 'EcoBadge, ir para o scanner' },
-          el('img', { src: EB.imagem('logo-ecobadge-p.png'), alt: '', width: 44, height: 44 }), 'EcoBadge'),
+          el('img', { class: 'marca__logo', src: EB.imagem('logo-ecobadge-horizontal.svg'), alt: 'EcoBadge', width: 204, height: 44 })),
         el('ul', { class: 'nav__lista' }, ITENS.map((i) => el('li', {}, link(i, 'nav__item')))),
         blocoUsuario()),
       el('div', { class: 'nav__inferior' },
@@ -79,7 +79,7 @@
   function montarTopo(host) {
     limpar(host);
     host.append(el('a', { class: 'topo__marca', href: EB.pagina('scanner') },
-      el('img', { src: EB.imagem('logo-ecobadge-p.png'), alt: '', width: 34, height: 34 }), 'EcoBadge'));
+      el('img', { class: 'marca__logo', src: EB.imagem('logo-ecobadge-horizontal.svg'), alt: 'EcoBadge', width: 204, height: 44 })));
     const acoes = el('div', { class: 'topo__acoes' });
     if (EB.user) {
       acoes.append(el('a', { class: 'pontos-pilula', href: EB.pagina('perfil'), 'aria-label': `${EB.user.xp} XP. Abrir perfil`, dataset: { xp: '1' } },

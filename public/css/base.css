@@ -1,6 +1,10 @@
 /* Base compartilhada: tokens, tipografia e componentes usados em todas as páginas.
    As cores vêm da paleta do app Flutter (kGreen, kBrown, kBeige, kLightBrown, kBackground...). */
 
+/* Símbolo e nome compartilham o mesmo SVG e escalam juntos. */
+.pub-marca, .nav__marca, .topo__marca { min-width: 0; max-width: 100%; }
+.marca__logo { display: block; width: 11.5rem; height: auto; aspect-ratio: 204 / 44; object-fit: contain; flex-shrink: 1; }
+
 :root {
   --papel: #f7f3ec;
   --superficie: #ffffff;

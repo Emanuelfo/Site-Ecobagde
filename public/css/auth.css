@@ -8,7 +8,6 @@
   background: var(--verde-tinta) url("../assets/imagens/padrao-folhas.svg") 0 0 / 140px 140px; border-right: 3px solid var(--tinta);
 }
 .auth__lado .pub-marca { color: #fbf8f1; }
-.auth__lado .pub-marca img { padding: 0.2rem; border: 2.5px solid var(--tinta); border-radius: 50%; background: var(--papel-claro); box-sizing: content-box; width: 2rem; height: 2rem; }
 .auth__texto { margin-top: clamp(0rem, 3vh, 2rem); }
 .auth__lado h2 { color: #fbf8f1; font-size: clamp(2.2rem, 4vw, 3.4rem); line-height: 1.02; letter-spacing: -0.025em; max-width: 12ch; }
 .auth__lado p { color: #eef0e0; margin-top: var(--espaco-3); max-width: 26rem; font-size: var(--t-20); }
