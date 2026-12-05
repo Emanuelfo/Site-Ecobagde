@@ -1,9 +1,9 @@
 /* Perfil. */
 
 #perfil-raiz { display: grid; gap: var(--espaco-6); }
-.conta { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--espaco-4); align-items: center; padding: var(--espaco-5); background: var(--faixa-bege); border-radius: 6px; }
+.conta { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--espaco-4); align-items: center; padding: var(--espaco-5); background: var(--faixa-bege); border: 3px solid var(--tinta); border-radius: 22px; box-shadow: 0 6px 0 var(--tinta); }
 .conta h2 { overflow-wrap: anywhere; }
-#perfil-raiz .faixa-nivel { margin-top: var(--espaco-4); background: var(--faixa-verde); border: 0; }
+#perfil-raiz .faixa-nivel { margin-top: var(--espaco-4); background: var(--faixa-verde); }
 #perfil-raiz .dados { margin-top: var(--espaco-3); }
 #perfil-raiz .dado dd { font-family: var(--fonte-titulo); font-size: var(--t-26); }
 

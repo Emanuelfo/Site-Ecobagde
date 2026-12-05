@@ -31,10 +31,14 @@
           <div class="leitura__opcoes">
             <section class="opcao-leitura" aria-labelledby="t-camera">
               <h2 id="t-camera">Usar a câmera</h2>
+              <div class="visor-cena">
+                <img class="visor-cena__mascote" src="../assets/imagens/eco-mascote.png" alt="Macaquinho espiando por cima da câmera" width="720" height="720">
+                <span class="visor-cena__fala" aria-hidden="true">Aponte para as barras</span>
               <div id="visor" class="visor" data-estado="desligada">
                 <span data-icone="camera" data-classe="visor__icone"></span>
                 <p id="visor-titulo" class="visor__titulo">Câmera desligada</p>
                 <p id="visor-texto" class="visor__texto" role="status">O navegador vai pedir permissão para usar a câmera.</p>
+              </div>
               </div>
               <button id="btn-ativar" class="botao botao--grande botao--cheio" type="button"><span data-icone="camera"></span>Ativar scanner</button>
             </section>
@@ -59,7 +63,6 @@
           </div>
 
           <aside class="guia" aria-label="Como usar o scanner">
-            <img class="guia__mascote" src="../assets/imagens/eco-mascote.png" alt="" width="96" height="96">
             <div class="guia__corpo">
               <ol class="guia__passos">
                 <li>Ative a câmera ou digite o código.</li>

@@ -16,10 +16,10 @@
 .ponto__horario { color: var(--cinza); }
 
 .conteineres { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 0.6rem; }
-.conteiner { display: grid; grid-template-columns: 2.5rem 1fr; gap: 0.8rem; align-items: center; padding: 0.6rem 0.8rem; background: var(--superficie); border: 1px solid var(--linha-forte); border-radius: 6px; }
+.conteiner { display: grid; grid-template-columns: 2.5rem 1fr; gap: 0.8rem; align-items: center; padding: 0.6rem 0.8rem; background: var(--superficie); border: 2px solid var(--tinta); border-radius: 14px; box-shadow: 0 3px 0 var(--tinta); }
 .conteiner strong { display: block; }
 .conteiner span:last-child { font-size: var(--t-14); color: var(--grafite); }
-.conteiner__cor { width: 2.5rem; height: 2.5rem; border-radius: 6px; background: var(--c); border: 1px solid rgba(0, 0, 0, 0.15); }
+.conteiner__cor { width: 2.5rem; height: 2.5rem; border-radius: 10px; background: var(--c); border: 2px solid var(--tinta); }
 .conteiner--azul { --c: #1f6fb5; } .conteiner--vermelho { --c: #c43a31; } .conteiner--verde { --c: #2f8f46; }
 .conteiner--amarelo { --c: #f0c419; } .conteiner--marrom { --c: #7a4a2b; } .conteiner--cinza { --c: #8a8a8a; } .conteiner--laranja { --c: #e8812a; }
 
@@ -29,7 +29,7 @@
 .dica h3 { font-size: var(--t-16); font-family: var(--fonte-texto); margin-bottom: 0.2rem; }
 .dica p { font-size: var(--t-14); }
 .dica .etiqueta { margin-top: 0.5rem; }
-.dicas--sabia { background: var(--faixa-verde); padding: var(--espaco-2) var(--espaco-5); border-radius: 6px; }
+.dicas--sabia { background: var(--faixa-verde); padding: var(--espaco-2) var(--espaco-5); border: 3px solid var(--tinta); border-radius: 22px; box-shadow: 0 6px 0 var(--tinta); }
 .dicas--sabia .dica { border-top-color: rgba(85, 99, 42, 0.25); }
 .dicas--sabia .dica > .ico { color: var(--verde-tinta); }
 .dicas--sabia .dica p { font-size: var(--t-16); }

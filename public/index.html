@@ -19,76 +19,95 @@
 <body data-page="inicio" data-root="" data-protected="0">
   <a class="pular" href="#principal">Pular para o conteúdo</a>
   <div class="publico">
-    <header class="pub-topo">
-      <a class="pub-marca" href="index.html"><img src="assets/imagens/logo-ecobadge-p.png" alt="" width="42" height="42">EcoBadge</a>
-      <nav class="pub-nav" aria-label="Principal">
-        <a class="pub-nav__ancora" href="#como-funciona">Como funciona</a>
-        <a class="pub-nav__ancora" href="#recursos">Recursos</a>
-        <a class="pub-nav__ancora" href="#sobre">Dados e fontes</a>
-        <a class="botao botao--contorno botao--pequeno" href="paginas/login.html" data-somente-visitante>Entrar</a>
-        <a class="botao botao--pequeno" href="paginas/scanner.html"><span><span class="so-largo">Abrir o </span>scanner</span></a>
-      </nav>
+    <header class="pub-topo" data-topo>
+      <div class="pub-topo__cap">
+        <a class="pub-marca" href="index.html" aria-label="EcoBadge, página inicial"><img src="assets/imagens/logo-ecobadge-p.png" alt="" width="42" height="42"><span>EcoBadge</span></a>
+        <nav class="pub-nav" aria-label="Principal">
+          <a href="#como-funciona">Como funciona</a>
+          <a href="#nota">A nota</a>
+          <a href="#recursos">Recursos</a>
+          <a href="#sobre">Dados e fontes</a>
+        </nav>
+        <div class="pub-acoes">
+          <a class="botao botao--contorno botao--pequeno pub-acoes__entrar" href="paginas/login.html" data-somente-visitante>Entrar</a>
+          <a class="botao botao--pequeno" href="paginas/scanner.html"><span data-icone="scanner"></span><span>Escanear</span></a>
+          <details class="pub-menu">
+            <summary aria-label="Abrir menu de navegação"><span data-icone="lista"></span></summary>
+            <div class="pub-menu__painel">
+              <nav aria-label="Seções da página">
+                <a href="#como-funciona">Como funciona</a>
+                <a href="#nota">A nota</a>
+                <a href="#recursos">Recursos</a>
+                <a href="#sobre">Dados e fontes</a>
+              </nav>
+              <a class="botao botao--contorno botao--cheio" href="paginas/login.html" data-somente-visitante>Entrar</a>
+            </div>
+          </details>
+        </div>
+      </div>
     </header>
 
-    <main id="principal" class="pub-miolo">
+    <main id="principal" class="pub-main">
 
-      <!-- 1. Entender: o que é o EcoBadge e o que se recebe ao escanear -->
-      <section class="abertura" aria-labelledby="titulo-abertura">
-        <div class="abertura__texto">
-          <p class="sobretitulo">Consumo consciente, produto a produto</p>
-          <h1 id="titulo-abertura">Escaneie. Avalie. Sustente.</h1>
-          <p class="abertura__lead">Aponte a câmera para o código de barras de um produto e veja a nota de sustentabilidade, o impacto ambiental e como descartar a embalagem do jeito certo.</p>
-          <div class="abertura__acoes">
-            <a class="botao" href="paginas/scanner.html"><span data-icone="scanner"></span>Escanear um produto</a>
-            <a class="botao botao--contorno" href="paginas/criar-conta.html" data-somente-visitante>Criar conta</a>
-          </div>
-          <p class="abertura__nota">Escanear não exige conta. Entre para ganhar pontos.</p>
-        </div>
-
-        <figure class="amostra">
-          <img class="amostra__mascote" src="assets/imagens/eco-mascote.png" alt="" width="132" height="132">
-          <div class="ficha" aria-hidden="true">
-            <div class="ficha__cabeca">
-              <span class="etiqueta etiqueta--neutra">Exemplo ilustrativo</span>
-              <span class="ficha__codigo">7 891910 000197</span>
+      <!-- 1. Entender: o que é o EcoBadge. O macaquinho apresenta a análise de um produto -->
+      <section class="hero sobre-oliva" aria-labelledby="titulo-abertura">
+        <div class="hero__miolo">
+          <div class="hero__texto">
+            <h1 id="titulo-abertura"><span>Escaneie.</span> <span>Avalie.</span> <span>Sustente.</span></h1>
+            <p class="hero__lead">Aponte a câmera para o código de barras de um produto e veja a nota de sustentabilidade, o impacto ambiental e como descartar a embalagem do jeito certo.</p>
+            <div class="hero__acoes">
+              <a class="botao botao--folha botao--grande" href="paginas/scanner.html"><span data-icone="scanner"></span>Escanear um produto</a>
+              <a class="botao botao--contorno botao--grande" href="paginas/criar-conta.html" data-somente-visitante>Criar conta</a>
             </div>
-            <div class="ficha__corpo">
-              <div class="pacote">
-                <span class="pacote__topo"></span>
-                <span class="pacote__rotulo"><span data-icone="broto"></span>Arroz integral<small>1 kg</small></span>
-                <span class="barras barras--selo"><span class="barras__linha"></span></span>
-              </div>
-              <div class="ficha__nota">
-                <span class="selo selo--a">A</span>
-                <div><strong>Muito sustentável</strong><span>91 de 100 pontos</span>
-                  <ol class="escala" aria-hidden="true">
-                    <li class="escala__a escala__atual">A</li><li class="escala__b">B</li><li class="escala__c">C</li><li class="escala__d">D</li><li class="escala__e">E</li>
-                  </ol>
+            <p class="hero__nota">Escanear não exige conta. Entre para ganhar pontos.</p>
+          </div>
+
+          <figure class="cena">
+            <div class="cena__palco">
+              <span class="cena__disco" aria-hidden="true"></span>
+              <span class="cena__chip cena__chip--scan" aria-hidden="true"><span data-icone="scanner"></span>Escaneie</span>
+              <span class="cena__chip cena__chip--descarte" aria-hidden="true"><span data-icone="reciclar"></span>Descarte certo</span>
+              <span class="cena__prateleira" aria-hidden="true"></span>
+              <img class="cena__mascote" src="assets/imagens/eco-mascote.png" alt="Macaquinho, mascote do EcoBadge" width="720" height="720" fetchpriority="high">
+            </div>
+            <div class="ficha" aria-hidden="true">
+              <div class="ficha__cabeca"><span class="etiqueta etiqueta--neutra">Exemplo ilustrativo</span></div>
+              <div class="ficha__corpo">
+                <div class="pacote">
+                  <span class="pacote__topo"></span>
+                  <span class="pacote__rotulo"><span data-icone="broto"></span>Arroz integral<small>1 kg</small></span>
+                  <span class="barras barras--selo"><span class="barras__linha"></span></span>
+                </div>
+                <div class="ficha__nota">
+                  <span class="selo selo--a">A</span>
+                  <div><strong>Muito sustentável</strong><span>91 de 100 pontos</span></div>
                 </div>
               </div>
+              <ol class="escala" aria-hidden="true">
+                <li class="escala__a escala__atual">A</li><li class="escala__b">B</li><li class="escala__c">C</li><li class="escala__d">D</li><li class="escala__e">E</li>
+              </ol>
+              <dl class="ficha__dados">
+                <div><dt><span data-icone="caixa"></span>Material</dt><dd>Embalagem biodegradável</dd></div>
+                <div><dt><span data-icone="lixeira"></span>Descarte</dt><dd>Orgânico ou compostagem</dd></div>
+              </dl>
             </div>
-            <dl class="ficha__dados">
-              <div><dt><span data-icone="caixa"></span>Material</dt><dd>Embalagem biodegradável, compostável</dd></div>
-              <div><dt><span data-icone="lixeira"></span>Descarte</dt><dd>Lixo orgânico ou compostagem</dd></div>
-            </dl>
-          </div>
-          <figcaption class="amostra__legenda">Produto de demonstração. Os valores são ilustrativos e não foram verificados.</figcaption>
-        </figure>
+            <figcaption class="cena__legenda">Produto de demonstração. Valores ilustrativos, não verificados.</figcaption>
+          </figure>
+        </div>
       </section>
 
       <!-- Três ideias, como um resumo antes do detalhe -->
-      <section class="resumo" aria-label="Em resumo">
+      <section class="resumo contem" aria-label="Em resumo">
         <ul class="resumo__lista">
-          <li><span data-icone="scanner"></span><p><strong>Escaneie.</strong> Câmera ou digitando o código.</p></li>
-          <li><span data-icone="reciclar"></span><p><strong>Descarte certo.</strong> O que vai em cada contêiner.</p></li>
-          <li><span data-icone="medalha"></span><p><strong>Ganhe pontos.</strong> XP, níveis e cupons ilustrativos.</p></li>
+          <li><span class="resumo__icone"><span data-icone="scanner"></span></span><p><strong>Escaneie.</strong> Com a câmera ou digitando o código.</p></li>
+          <li><span class="resumo__icone"><span data-icone="reciclar"></span></span><p><strong>Descarte certo.</strong> Saiba o que vai em cada contêiner.</p></li>
+          <li><span class="resumo__icone"><span data-icone="medalha"></span></span><p><strong>Ganhe pontos.</strong> XP, níveis e cupons ilustrativos.</p></li>
         </ul>
       </section>
 
       <!-- 2. Visualizar o funcionamento -->
-      <section id="como-funciona" class="bloco" aria-labelledby="t-como">
+      <section id="como-funciona" class="bloco contem" aria-labelledby="t-como">
         <header class="bloco__cabeca">
-          <p class="sobretitulo">Como funciona</p>
           <h2 id="t-como">Do código de barras ao descarte certo, em três passos</h2>
         </header>
         <ol class="passos">
@@ -135,23 +154,23 @@
         </ol>
       </section>
 
-      <!-- Entender a nota: mascote acompanha a explicação -->
-      <section class="nota" aria-labelledby="t-nota">
-        <img class="nota__mascote" src="assets/imagens/eco-medalha.png" alt="" width="150" height="150">
-        <div class="nota__texto">
-          <p class="sobretitulo">Entenda a nota</p>
-          <h2 id="t-nota">De A a E, com a origem de cada pontuação</h2>
-          <p>A nota resume o que a base de dados informa sobre o produto. Quando a pontuação vem de uma estimativa, o EcoBadge avisa e explica de onde ela veio, em vez de apresentá-la como medição.</p>
+      <!-- Entender a nota: o macaquinho com a medalha apoia a explicação -->
+      <section id="nota" class="nota contem" aria-labelledby="t-nota">
+        <div class="nota__painel">
+          <img class="nota__mascote" src="assets/imagens/eco-medalha.png" alt="Macaquinho segurando uma medalha" width="720" height="720" loading="lazy">
+          <div class="nota__texto">
+            <h2 id="t-nota">De A a E, com a origem de cada pontuação</h2>
+            <p>A nota resume o que a base de dados informa sobre o produto. Quando a pontuação vem de uma estimativa, o EcoBadge avisa e explica de onde ela veio, em vez de apresentá-la como medição.</p>
+          </div>
+          <ol class="escala escala--grande" aria-label="Escala de notas: A é a melhor e E é a pior">
+            <li class="escala__a">A<span>Melhor</span></li><li class="escala__b">B</li><li class="escala__c">C</li><li class="escala__d">D</li><li class="escala__e">E<span>Pior</span></li>
+          </ol>
         </div>
-        <ol class="escala escala--grande" aria-label="Escala de notas: A é a melhor e E é a pior">
-          <li class="escala__a">A<span>Melhor</span></li><li class="escala__b">B</li><li class="escala__c">C</li><li class="escala__d">D</li><li class="escala__e">E<span>Pior</span></li>
-        </ol>
       </section>
 
       <!-- 3. Conhecer os recursos, na prática -->
-      <section id="recursos" class="bloco" aria-labelledby="t-recursos">
+      <section id="recursos" class="bloco contem" aria-labelledby="t-recursos">
         <header class="bloco__cabeca">
-          <p class="sobretitulo">Recursos</p>
           <h2 id="t-recursos">O que você encontra dentro do EcoBadge</h2>
         </header>
 
@@ -236,11 +255,21 @@
         </div>
       </section>
 
+      <!-- O que existe hoje no app (números do catálogo, não de usuários) -->
+      <section class="numeros contem" aria-labelledby="t-numeros">
+        <h2 id="t-numeros">Pequenos hábitos viram um jogo</h2>
+        <ul class="numeros__lista">
+          <li><strong>5</strong><span>notas, de A a E</span></li>
+          <li><strong>6</strong><span>missões em três dificuldades</span></li>
+          <li><strong>8</strong><span>conquistas para destravar</span></li>
+          <li><strong>5</strong><span>cupons ilustrativos</span></li>
+        </ul>
+      </section>
+
       <!-- Transparência sobre os dados -->
-      <section id="sobre" class="bloco bloco--duplo" aria-labelledby="t-sobre">
+      <section id="sobre" class="bloco bloco--duplo contem" aria-labelledby="t-sobre">
         <header class="bloco__cabeca">
-          <p class="sobretitulo">Dados e fontes</p>
-          <h2 id="t-sobre">Sobre o EcoBadge</h2>
+          <h2 id="t-sobre">Dados e fontes</h2>
         </header>
         <div class="sobre">
           <p>O EcoBadge nasceu como um aplicativo para incentivar o consumo consciente por meio da análise de produtos e de recursos gamificados. Esta é a versão web, feita como projeto para as olimpíadas ONDA e OBT.</p>
@@ -253,16 +282,18 @@
         </div>
       </section>
 
-      <!-- 4. Começar a usar -->
-      <section class="chamada" aria-labelledby="t-chamada">
-        <img class="chamada__mascote" src="assets/imagens/eco-arvore.png" alt="" width="170" height="170">
-        <div class="chamada__texto">
-          <h2 id="t-chamada">Comece pelo próximo produto que você ia levar</h2>
-          <p>Abra o scanner, leia o código de barras e veja a análise na hora.</p>
-        </div>
-        <div class="abertura__acoes">
-          <a class="botao" href="paginas/scanner.html"><span data-icone="scanner"></span>Escanear um produto</a>
-          <a class="botao botao--contorno" href="paginas/criar-conta.html" data-somente-visitante>Criar conta</a>
+      <!-- 4. Começar a usar: o macaquinho na árvore fecha a página -->
+      <section class="chamada sobre-oliva" aria-labelledby="t-chamada">
+        <div class="chamada__miolo">
+          <div class="chamada__texto">
+            <h2 id="t-chamada">Comece pelo próximo produto que você ia levar</h2>
+            <p>Abra o scanner, leia o código de barras e veja a análise na hora.</p>
+            <div class="hero__acoes">
+              <a class="botao botao--folha botao--grande" href="paginas/scanner.html"><span data-icone="scanner"></span>Escanear um produto</a>
+              <a class="botao botao--contorno botao--grande" href="paginas/criar-conta.html" data-somente-visitante>Criar conta</a>
+            </div>
+          </div>
+          <img class="chamada__mascote" src="assets/imagens/eco-arvore.png" alt="Macaquinho deitado na copa de uma árvore" width="720" height="720" loading="lazy">
         </div>
       </section>
     </main>
@@ -282,7 +313,7 @@
           <li><a href="paginas/privacidade.html">Política de privacidade</a></li>
         </ul>
       </nav>
-      <p class="pub-rodape__fim">EcoBadge · versão web 6.0 · feito com consciência</p>
+      <p class="pub-rodape__fim">EcoBadge, versão web 6.0. Feito com consciência.</p>
     </footer>
   </div>
   <script src="js/functions.js" defer></script>

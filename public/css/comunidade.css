@@ -9,8 +9,8 @@
 #feed { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espaco-4); align-items: start; }
 #feed > .vazio, #feed > .carregando, #feed > .aviso { grid-column: 1 / -1; }
 .filtros { margin-bottom: var(--espaco-4); }
-.post { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.2rem var(--espaco-3); padding: var(--espaco-4); background: var(--superficie); border: 1px solid var(--linha-forte); border-radius: 6px; }
-.post:target, .post--destaque { background: var(--ok-fundo); border-color: var(--verde-tinta); }
+.post { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.2rem var(--espaco-3); padding: var(--espaco-4); background: var(--superficie); border: 2.5px solid var(--tinta); border-radius: 18px; box-shadow: 0 4px 0 var(--tinta); }
+.post:target, .post--destaque { background: var(--ok-fundo); }
 .post .avatar { grid-row: 1 / span 3; }
 .post__cabeca { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.6rem; }
 .post__autor { font-weight: 700; color: var(--tinta); }

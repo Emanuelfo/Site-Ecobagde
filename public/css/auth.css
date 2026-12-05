@@ -1,43 +1,49 @@
-/* Entrar e criar conta: duas colunas equilibradas. À esquerda, uma cena (texto, árvore e chão); à direita, o formulário. */
+/* Entrar e criar conta: duas colunas. À esquerda, o bloco oliva com o macaquinho em pé sobre o chão;
+   à direita, o formulário em um cartão com a mesma borda e base rígida dos botões. */
 
 .auth { min-height: 100vh; min-height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .auth__lado {
   position: relative; isolation: isolate; display: flex; flex-direction: column; gap: var(--espaco-6);
-  padding: var(--espaco-6) clamp(1.5rem, 4vw, 3.5rem) 0; background: var(--faixa-verde, #e9f0d3); color: var(--tinta); overflow: hidden;
+  padding: var(--espaco-6) clamp(1.5rem, 4vw, 3.5rem) 0; color: #f7f3ec; overflow: hidden;
+  background: var(--verde-tinta) url("../assets/imagens/padrao-folhas.svg") 0 0 / 140px 140px; border-right: 3px solid var(--tinta);
 }
-.auth__lado .pub-marca { color: var(--tinta); }
-.auth__texto { margin-top: clamp(0rem, 4vh, 2.5rem); }
-.auth__lado h2 { font-size: clamp(2rem, 3.6vw, 3.1rem); line-height: 1.05; letter-spacing: -0.02em; max-width: 12ch; }
-.auth__lado p { color: var(--grafite); margin-top: var(--espaco-3); max-width: 26rem; font-size: var(--t-18, 1.125rem); }
-/* Chão: a árvore se apoia nele em vez de ficar cortada pela borda da tela */
-.auth__cena { position: relative; flex: 1; min-height: 16rem; display: flex; justify-content: center; align-items: flex-end; margin: 0 calc(clamp(1.5rem, 4vw, 3.5rem) * -1); }
-.auth__cena::before { content: ""; position: absolute; z-index: -1; left: -8%; right: -8%; bottom: 0; height: 5.5rem; background: var(--marrom); border-radius: 50% 50% 0 0 / 2.6rem 2.6rem 0 0; }
-.auth__cena img.auth__arvore { width: min(25rem, 72%); height: auto; margin-bottom: 1.9rem; }
+.auth__lado .pub-marca { color: #fbf8f1; }
+.auth__lado .pub-marca img { padding: 0.2rem; border: 2.5px solid var(--tinta); border-radius: 50%; background: var(--papel-claro); box-sizing: content-box; width: 2rem; height: 2rem; }
+.auth__texto { margin-top: clamp(0rem, 3vh, 2rem); }
+.auth__lado h2 { color: #fbf8f1; font-size: clamp(2.2rem, 4vw, 3.4rem); line-height: 1.02; letter-spacing: -0.025em; max-width: 12ch; }
+.auth__lado p { color: #eef0e0; margin-top: var(--espaco-3); max-width: 26rem; font-size: var(--t-20); }
+
+/* Chão: o macaquinho se apoia nele, então a base reta do desenho some atrás da faixa */
+.auth__cena { position: relative; flex: 1; min-height: 18rem; display: flex; justify-content: center; align-items: flex-end; margin: 0 calc(clamp(1.5rem, 4vw, 3.5rem) * -1); }
+.auth__cena::after { content: ""; position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 4.5rem; border-top: 3px solid var(--tinta); background: repeating-linear-gradient(90deg, transparent 0 46px, rgb(47 42 38 / 14%) 46px 48px), linear-gradient(var(--terracota) 0 22%, var(--marrom) 22%); }
+.auth__disco { position: absolute; left: 50%; bottom: 3.5rem; width: min(24rem, 74%); aspect-ratio: 1; margin-left: calc(min(24rem, 74%) / -2); border-radius: 50%; border: 3px solid var(--tinta); background: var(--papel); box-shadow: 0 0 0 0.8rem rgb(221 232 176 / 24%), 0 0 0 1.6rem rgb(221 232 176 / 11%); }
+.auth__cena img.auth__mascote { position: relative; z-index: 1; width: min(21rem, 66%); max-width: none; height: auto; margin-bottom: 4.05rem; }
 
 .auth__forma { display: grid; align-content: center; justify-items: center; padding: var(--espaco-6) clamp(1.25rem, 4vw, 3rem); background: var(--papel); }
-.auth__caixa { width: min(100%, 27rem); display: grid; gap: var(--espaco-5); }
+.auth__caixa { width: min(100%, 28rem); display: grid; gap: var(--espaco-5); padding: clamp(1.25rem, 3vw, 2rem); background: var(--papel-claro); border: 3px solid var(--tinta); border-radius: 22px; box-shadow: 0 6px 0 var(--tinta); }
 .auth__caixa h1 { font-size: var(--t-36); line-height: 1.1; }
-.auth__alternar { display: grid; grid-template-columns: 1fr 1fr; padding: 0.25rem; border-radius: var(--raio); background: var(--linha); }
-.auth__alternar a { display: grid; place-items: center; min-height: 2.75rem; text-align: center; text-decoration: none; color: var(--grafite); font-weight: 600; font-size: var(--t-14); border-radius: 3px; }
-.auth__alternar a:hover { color: var(--tinta); background: rgba(255, 255, 255, 0.5); }
-.auth__alternar a[aria-current="page"] { background: var(--superficie); color: var(--verde-tinta); font-weight: 700; box-shadow: 0 1px 0 var(--linha-forte), inset 0 -3px 0 var(--verde-escuro); }
+.auth__alternar { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem; padding: 0.25rem; border: 2.5px solid var(--tinta); border-radius: 14px; background: var(--placa); }
+.auth__alternar a { display: grid; place-items: center; min-height: 2.75rem; text-align: center; text-decoration: none; color: var(--grafite); font-weight: 700; font-size: var(--t-14); border-radius: 10px; transition: background-color 0.12s; }
+.auth__alternar a:hover { color: var(--tinta); background: rgba(255, 255, 255, 0.6); }
+.auth__alternar a[aria-current="page"] { background: var(--verde-tinta); color: #fff; box-shadow: 0 2px 0 var(--tinta); }
 .auth .formulario { gap: var(--espaco-4); }
 .auth .campo { gap: 0.4rem; }
 .auth__marcar { display: flex; align-items: center; gap: 0.65rem; min-height: 2.75rem; font-size: var(--t-14); cursor: pointer; }
-.auth__marcar input { width: 1.25rem; height: 1.25rem; accent-color: var(--verde-tinta); }
+.auth__marcar input { width: 1.35rem; height: 1.35rem; accent-color: var(--verde-tinta); }
 .auth__ou { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0.8rem; align-items: center; color: var(--cinza); font-size: var(--t-12); margin: calc(var(--espaco-2) * -1) 0; }
-.auth__ou::before, .auth__ou::after { content: ""; height: 1px; background: var(--linha-forte); }
+.auth__ou::before, .auth__ou::after { content: ""; height: 2px; background: var(--linha); }
 
 @media (max-width: 899px) {
   .auth { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
-  .auth__lado { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "marca cena" "texto cena"; align-items: center; gap: var(--espaco-2) var(--espaco-3); padding: var(--espaco-4) var(--espaco-4) 0; }
+  .auth__lado { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "marca cena" "texto cena"; align-items: center; gap: var(--espaco-2) var(--espaco-3); padding: var(--espaco-5) var(--espaco-4) 0; border-right: 0; border-bottom: 3px solid var(--tinta); }
   .auth__lado .pub-marca { grid-area: marca; align-self: end; }
   .auth__texto { grid-area: texto; margin: 0; padding-bottom: var(--espaco-4); align-self: start; }
-  .auth__lado h2 { font-size: var(--t-20); max-width: none; }
+  .auth__lado h2 { font-size: var(--t-26); max-width: none; }
   .auth__lado p { display: none; }
-  .auth__cena { grid-area: cena; min-height: 0; width: 6.5rem; margin: 0; align-self: end; }
-  .auth__cena::before { left: auto; right: calc(var(--espaco-4) * -1); width: 100vw; max-width: none; height: 1rem; border-radius: 0; }
-  .auth__cena img.auth__arvore { width: 5.25rem; margin: 0 0.5rem 0.55rem 0; }
+  .auth__cena { grid-area: cena; min-height: 0; width: 7.5rem; margin: 0; align-self: end; }
+  .auth__cena::after { left: auto; right: calc(var(--espaco-4) * -1); width: 100vw; height: 0.9rem; background: var(--marrom); }
+  .auth__disco { display: none; }
+  .auth__cena img.auth__mascote { width: 6rem; margin: 0 0.5rem 0.55rem 0; }
   .auth__forma { align-content: start; padding-top: var(--espaco-5); padding-bottom: var(--espaco-7); }
   .auth__caixa h1 { font-size: var(--t-26); }
 }
