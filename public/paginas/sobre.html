@@ -50,12 +50,13 @@
 
     <main id="principal" class="pub-main">
 
-      <section class="hero hero--pagina sobre-oliva" aria-labelledby="titulo-pagina">
+      <!-- 1. Abertura: o que é o projeto e de onde veio -->
+      <section class="hero hero--pagina hero--sobrepor sobre-oliva" aria-labelledby="titulo-pagina">
         <div class="hero__miolo hero__miolo--pagina">
           <div class="hero__texto">
             <span class="hero__rotulo">Sobre</span>
             <h1 id="titulo-pagina">Escolher melhor e descartar certo</h1>
-            <p class="hero__lead">O EcoBadge começou como aplicativo e agora é um site. A ideia continua a mesma: ajudar quem está escolhendo um produto a entender o impacto dele e a descartar a embalagem do jeito certo.</p>
+            <p class="hero__lead">O EcoBadge é uma plataforma para incentivar o consumo consciente. Nasceu da dificuldade de encontrar informações sobre o impacto ambiental dos produtos, começou como aplicativo e agora é um site.</p>
             <div class="hero__acoes">
               <a class="botao botao--folha botao--grande" href="scanner.html"><span data-icone="scanner"></span>Escanear um produto</a>
               <a class="botao botao--contorno botao--grande" href="como-funciona.html">Ver como funciona</a>
@@ -67,59 +68,73 @@
         </div>
       </section>
 
-      <!-- O que é e o que busca enfrentar -->
-      <section class="secao secao--dupla contem" aria-labelledby="t-oque">
-        <header class="secao__cabeca">
+      <section class="resumo contem" aria-labelledby="t-resumo">
+        <h2 id="t-resumo" class="visualmente-oculto">O EcoBadge em três ideias</h2>
+        <ul class="resumo__lista">
+          <li><span class="resumo__icone"><span data-icone="folha"></span></span><p><strong>Consumo consciente.</strong> Entender o impacto de um produto na hora da escolha.</p></li>
+          <li><span class="resumo__icone"><span data-icone="reciclar"></span></span><p><strong>Descarte certo.</strong> Saber para onde vai cada parte da embalagem.</p></li>
+          <li><span class="resumo__icone"><span data-icone="jogos"></span></span><p><strong>Hábito jogando.</strong> Missões, quiz e pontos para voltar sempre.</p></li>
+        </ul>
+      </section>
+
+      <!-- 2. O que é -->
+      <section class="secao contem" aria-labelledby="t-oque">
+        <header class="secao__cabeca secao__cabeca--centro">
           <h2 id="t-oque">O que é o EcoBadge</h2>
         </header>
-        <div class="texto-corrido">
-          <p><strong>O EcoBadge é uma plataforma para incentivar o consumo consciente.</strong> Você escaneia o código de barras de um produto e vê uma nota de sustentabilidade de A a E, o impacto ambiental e como descartar cada parte da embalagem.</p>
+        <div class="apresenta">
+          <p class="apresenta__destaque"><strong>O EcoBadge é uma plataforma para incentivar o consumo consciente.</strong> Você escaneia o código de barras de um produto e vê uma nota de sustentabilidade de A a E, o impacto ambiental e como descartar cada parte da embalagem.</p>
           <p>O que ele tenta resolver é aproximar essa informação de quem está escolhendo um produto, de um jeito que dê para entender em segundos, e transformar a curiosidade em hábito, com missões, quiz e pontos.</p>
-          <!-- PREENCHER (opcional): com as palavras da equipe, qual problema o projeto quer enfrentar. -->
         </div>
       </section>
 
-      <!-- Como surgiu a ideia -->
-      <section class="secao contem" aria-labelledby="t-ideia">
-        <header class="secao__cabeca">
-          <h2 id="t-ideia">Como surgiu o EcoBadge</h2>
-        </header>
-        <div class="texto-corrido">
-          <p>A ideia do EcoBadge surgiu quando percebemos como é difícil encontrar informações sobre o impacto ambiental dos produtos que compramos. Quem quer mudar seus hábitos de consumo nem sempre sabe por onde começar ou o que considerar na hora de escolher um produto.</p>
-          <p>Começamos, então, a pensar em recursos que poderiam ajudar nessa dificuldade. Buscamos referências em aplicativos que já conhecíamos e discutimos o que faria sentido usar no nosso projeto. A leitura de códigos de barras permitiria consultar informações sobre os produtos, mas também queríamos incentivar o aprendizado sobre questões ambientais. Por isso, incluímos na proposta quizzes e missões, com pontos e recompensas para estimular a participação.</p>
-          <p>Essas ideias foram sendo discutidas e ajustadas pela equipe até chegarmos à proposta do EcoBadge. Queríamos criar um aplicativo que as pessoas pudessem usar tanto para tirar uma dúvida durante uma compra quanto para aprender sobre sustentabilidade e experimentar novos hábitos.</p>
+      <!-- 3. Como surgiu: bloco de leitura com o mascote ao lado -->
+      <section class="secao secao--historia contem" aria-labelledby="t-ideia">
+        <div class="historia">
+          <figure class="historia__figura">
+            <img src="../assets/imagens/eco-mascote.png" alt="Macaquinho, mascote do EcoBadge" width="720" height="720" loading="lazy">
+          </figure>
+          <article class="historia__cartao">
+            <span class="hero__rotulo hero__rotulo--claro">Nossa história</span>
+            <h2 id="t-ideia">Como surgiu o EcoBadge</h2>
+            <div class="historia__texto">
+              <p>A ideia do EcoBadge surgiu quando percebemos como é difícil encontrar informações sobre o impacto ambiental dos produtos que compramos. Quem quer mudar seus hábitos de consumo nem sempre sabe por onde começar ou o que considerar na hora de escolher um produto.</p>
+              <p>Começamos, então, a pensar em recursos que poderiam ajudar nessa dificuldade. Buscamos referências em aplicativos que já conhecíamos e discutimos o que faria sentido usar no nosso projeto. A leitura de códigos de barras permitiria consultar informações sobre os produtos, mas também queríamos incentivar o aprendizado sobre questões ambientais. Por isso, incluímos na proposta quizzes e missões, com pontos e recompensas para estimular a participação.</p>
+              <p>Essas ideias foram sendo discutidas e ajustadas pela equipe até chegarmos à proposta do EcoBadge. Queríamos criar um aplicativo que as pessoas pudessem usar tanto para tirar uma dúvida durante uma compra quanto para aprender sobre sustentabilidade e experimentar novos hábitos.</p>
+            </div>
+          </article>
         </div>
       </section>
 
-      <!-- Trajetória: só o que está nos materiais do projeto, sem datas -->
-      <section class="secao secao--dupla contem" aria-labelledby="t-trajetoria">
-        <header class="secao__cabeca">
+      <!-- 4. Trajetória: quatro marcos, sem detalhes técnicos -->
+      <section class="secao contem" aria-labelledby="t-trajetoria">
+        <header class="secao__cabeca secao__cabeca--centro">
           <h2 id="t-trajetoria">Da tela do celular para o navegador</h2>
-          <p>O caminho do EcoBadge até aqui, em ordem.</p>
+          <p>O caminho do EcoBadge até aqui, em quatro passos.</p>
         </header>
-        <ol class="tempo">
-          <li class="tempo__item">
+        <ol class="caminho">
+          <li class="caminho__item">
             <h3>Começou como aplicativo</h3>
-            <p>A primeira versão foi um aplicativo para celular, feito em Flutter. Já tinha scanner, nota de A a E, quiz, missões, cupons e comunidade.</p>
+            <p>A primeira versão foi um aplicativo para celular, com scanner, nota de A a E, quiz, missões, cupons e comunidade.</p>
           </li>
-          <li class="tempo__item">
-            <h3>Foi para a web</h3>
-            <p>A versão web refez o aplicativo em HTML, CSS e JavaScript puros, com servidor e banco de dados próprios. O macaquinho, as cores e as regras de pontuação vieram do app.</p>
+          <li class="caminho__item">
+            <h3>Chegou à web</h3>
+            <p>Virou site e manteve o macaquinho, as cores e as regras de pontuação do aplicativo.</p>
           </li>
-          <li class="tempo__item">
-            <h3>Ganhou o que o app não tinha</h3>
+          <li class="caminho__item">
+            <h3>Ganhou novos recursos</h3>
             <p>Na web entraram o ranking, as conquistas, os pontos de coleta e as dicas.</p>
           </li>
-          <li class="tempo__item">
+          <li class="caminho__item">
             <h3>Ficou mais transparente</h3>
-            <p>Os pontos agora começam em zero e vêm só da atividade real. A tela mostra de onde veio cada pontuação, e cupons e parceiros aparecem como ilustrativos.</p>
+            <p>Os pontos começam em zero e vêm só da atividade real. Cupons e parceiros aparecem como ilustrativos.</p>
           </li>
         </ol>
       </section>
 
-      <!-- Objetivos -->
+      <!-- 5. Objetivos -->
       <section class="secao contem" aria-labelledby="t-objetivos">
-        <header class="secao__cabeca">
+        <header class="secao__cabeca secao__cabeca--centro">
           <h2 id="t-objetivos">O que o projeto quer alcançar</h2>
         </header>
         <ul class="objetivos">
@@ -146,34 +161,39 @@
         </ul>
       </section>
 
-      <!-- Equipe -->
+      <!-- 6. Equipe: três cartões na primeira linha, dois centralizados na segunda -->
       <section class="secao contem" aria-labelledby="t-equipe">
-        <header class="secao__cabeca">
+        <header class="secao__cabeca secao__cabeca--centro">
           <h2 id="t-equipe">Quem faz o EcoBadge</h2>
           <p>O EcoBadge é construído por cinco pessoas que unem desenvolvimento, design e pesquisa em torno de um objetivo: aproximar a sustentabilidade das escolhas do dia a dia. Conheça a contribuição de cada integrante.</p>
         </header>
         <ul class="equipe">
           <li class="membro">
+            <span class="membro__avatar" aria-hidden="true">EF</span>
             <h3>Emanuel Fontes</h3>
             <span class="membro__papel">Desenvolvimento da plataforma e design</span>
             <p>Transforma as ideias da equipe em uma plataforma que as pessoas podem usar. Seu trabalho reúne programação e design para conectar os recursos do EcoBadge a uma experiência clara, organizada e fácil de explorar.</p>
           </li>
           <li class="membro">
+            <span class="membro__avatar" aria-hidden="true">JS</span>
             <h3>João Sousa</h3>
             <span class="membro__papel">Produção científica e pesquisa</span>
             <p>Contribui para a base científica do EcoBadge por meio da pesquisa e da produção de conteúdo. Sua atuação ajuda a dar fundamento às ideias do projeto e a explicar os temas ambientais que orientam a proposta.</p>
           </li>
           <li class="membro">
+            <span class="membro__avatar" aria-hidden="true">AC</span>
             <h3>Ana Clara Teixeira</h3>
             <span class="membro__papel">Design e pesquisa</span>
             <p>Une pesquisa e criação visual para dar forma à proposta do EcoBadge. Sua contribuição aproxima o conteúdo ambiental da maneira como ele é apresentado, ajudando a tornar as informações mais acessíveis e compreensíveis.</p>
           </li>
           <li class="membro">
+            <span class="membro__avatar" aria-hidden="true">CH</span>
             <h3>Caio Henrique</h3>
             <span class="membro__papel">Produção científica e pesquisa</span>
             <p>Participa da investigação dos temas ambientais e da construção científica do projeto. Seu trabalho contribui para desenvolver os argumentos do EcoBadge e estabelecer conexões entre sustentabilidade, consumo e as escolhas que fazemos no cotidiano.</p>
           </li>
           <li class="membro">
+            <span class="membro__avatar" aria-hidden="true">ML</span>
             <h3>Maria Luiza</h3>
             <span class="membro__papel">Design e produção científica</span>
             <p>Contribui tanto para a expressão visual quanto para a produção científica do EcoBadge. Sua atuação conecta forma e conteúdo, ajudando a comunicar as ideias da equipe com clareza e a manter o design alinhado à proposta ambiental.</p>
@@ -181,31 +201,29 @@
         </ul>
       </section>
 
-      <!-- Participações e reconhecimentos: somente o que está confirmado -->
-      <section class="secao contem" aria-labelledby="t-eventos">
-        <header class="secao__cabeca">
-          <h2 id="t-eventos">Olimpíadas e eventos</h2>
-        </header>
-        <!-- PREENCHER: resultados, premiações e outros eventos, somente se confirmados (nome do evento, ano e resultado). -->
-        <ul class="eventos">
-          <li>
-            <strong>Olimpíadas ONDA e OBT</strong>
-            <p>A versão web do EcoBadge foi feita como projeto para essas duas olimpíadas.</p>
-          </li>
-        </ul>
-      </section>
-
-      <!-- Créditos dos dados (o detalhe de cada fonte fica em Como funciona) -->
-      <section class="secao contem" aria-labelledby="t-creditos">
-        <header class="secao__cabeca">
-          <h2 id="t-creditos">Fontes e créditos</h2>
-          <p>O EcoBadge usa dados abertos e colaborativos, que podem estar incompletos. <a href="como-funciona.html#resultado">Veja como isso aparece nas notas.</a></p>
-        </header>
-        <ul class="creditos">
-          <li><strong>Produtos:</strong> Open Food Facts, base colaborativa sob licença ODbL.</li>
-          <li><strong>Pontos de coleta:</strong> © colaboradores do OpenStreetMap, via Overpass API e Nominatim.</li>
-          <li><strong>Cupons:</strong> parceiros ilustrativos, sem desconto real.</li>
-        </ul>
+      <!-- 7. Eventos e créditos lado a lado: somente o que está confirmado -->
+      <section class="secao contem" aria-label="Olimpíadas, eventos, fontes e créditos">
+        <div class="fim-duplo">
+          <div class="fim-duplo__bloco" aria-labelledby="t-eventos" role="group">
+            <h2 id="t-eventos">Olimpíadas e eventos</h2>
+            <!-- PREENCHER: resultados, premiações e outros eventos, somente se confirmados (nome do evento, ano e resultado). -->
+            <ul class="eventos">
+              <li>
+                <strong>Olimpíadas ONDA e OBT</strong>
+                <p>A versão web do EcoBadge foi feita como projeto para essas duas olimpíadas.</p>
+              </li>
+            </ul>
+          </div>
+          <div class="fim-duplo__bloco" aria-labelledby="t-creditos" role="group">
+            <h2 id="t-creditos">Fontes e créditos</h2>
+            <p>O EcoBadge usa dados abertos e colaborativos, que podem estar incompletos. <a href="como-funciona.html#resultado">Veja como isso aparece nas notas.</a></p>
+            <ul class="creditos">
+              <li><strong>Produtos:</strong> Open Food Facts, base colaborativa sob licença ODbL.</li>
+              <li><strong>Pontos de coleta:</strong> © colaboradores do OpenStreetMap, via Overpass API e Nominatim.</li>
+              <li><strong>Cupons:</strong> parceiros ilustrativos, sem desconto real.</li>
+            </ul>
+          </div>
+        </div>
       </section>
 
       <!-- Chamada final -->

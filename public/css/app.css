@@ -55,9 +55,6 @@
   min-height: 7.5rem; padding: var(--espaco-5) var(--espaco-6); margin-bottom: var(--espaco-6); background: var(--fundo);
   border: 3px solid var(--tinta); border-radius: 22px; box-shadow: 0 6px 0 var(--tinta); overflow: hidden;
 }
-.pagina-cabeca--terra { --fundo: var(--faixa-terra); }
-.pagina-cabeca--ambar { --fundo: var(--faixa-ambar); }
-.pagina-cabeca--bege { --fundo: var(--faixa-bege); }
 .pagina-cabeca > div:first-child { flex: 1 1 22rem; min-width: 0; }
 .pagina-cabeca h1 { font-size: var(--t-36); line-height: 1.1; }
 .pagina-cabeca p { color: var(--tinta); margin-top: 0.4rem; max-width: 40rem; }

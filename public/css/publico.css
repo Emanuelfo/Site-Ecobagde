@@ -510,36 +510,12 @@ html { scroll-padding-top: calc(var(--topo-h) + var(--topo-gap) + 1.25rem); }
 .reservado p { margin-top: 0.3rem; color: var(--grafite); max-width: 40rem; }
 
 /* Trajetória */
-.tempo { position: relative; display: grid; gap: var(--espaco-5); max-width: 48rem; padding-left: 3.4rem; counter-reset: tempo; }
-.tempo::before { content: ""; position: absolute; left: 1.15rem; top: 0.6rem; bottom: 0.6rem; width: 4px; border-radius: 2px; background: var(--tinta); }
-.tempo__item { position: relative; display: grid; gap: 0.4rem; padding: var(--espaco-5); background: var(--papel-claro); border: 3px solid var(--tinta); border-radius: var(--cartao-raio); box-shadow: var(--cartao-sombra); counter-increment: tempo; }
-.tempo__item::before { content: counter(tempo); position: absolute; left: -3.4rem; top: 1.1rem; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; background: var(--bege); border: 3px solid var(--tinta); border-radius: 50%; font-family: var(--fonte-titulo); font-weight: 800; color: var(--tinta); }
-.tempo__item h3 { font-size: var(--t-20); }
-.tempo__item p { color: var(--grafite); font-size: var(--t-14); }
-.tempo__item .etiqueta { justify-self: start; }
 
 /* Objetivos */
-.objetivos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espaco-5) var(--espaco-6); }
-.objetivo { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 var(--espaco-4); align-items: start; padding-top: var(--espaco-4); border-top: 4px solid var(--tinta); }
-.objetivo .recurso__icone { grid-row: span 2; }
-.objetivo h3 { font-size: var(--t-20); }
-.objetivo p { color: var(--grafite); font-size: var(--t-14); }
 
 /* Equipe (modelo pronto para receber nome, foto e contribuição) */
-.equipe { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--espaco-6); }
-.membro { display: grid; justify-items: start; gap: var(--espaco-2); padding: var(--espaco-5); background: var(--papel-claro); border: 3px solid var(--tinta); border-radius: var(--cartao-raio); box-shadow: var(--cartao-sombra); }
-.membro__foto { width: 5.5rem; height: 5.5rem; margin-bottom: var(--espaco-2); object-fit: cover; border: 3px solid var(--tinta); border-radius: 50%; background: var(--verde-claro); }
-.membro h3 { font-size: var(--t-20); }
-.membro__papel { font-size: var(--t-12); font-weight: 700; letter-spacing: 0.04em; color: var(--marrom); }
-.membro p { font-size: var(--t-14); color: var(--grafite); }
 
 /* Eventos e créditos */
-.eventos { display: grid; gap: var(--espaco-3); max-width: 40rem; }
-.eventos li { padding: var(--espaco-4) var(--espaco-5); background: var(--papel-claro); border: 3px solid var(--tinta); border-radius: 16px; box-shadow: 0 4px 0 var(--tinta); }
-.eventos strong { font-family: var(--fonte-titulo); font-size: var(--t-20); color: var(--tinta); }
-.eventos p { margin-top: 0.25rem; font-size: var(--t-14); color: var(--grafite); }
-.creditos { display: grid; gap: 0.6rem; max-width: 40rem; font-size: var(--t-14); color: var(--grafite); }
-.creditos li { padding-left: 1rem; border-left: 4px solid var(--verde); }
 
 @media (max-width: 1099px) {
   .previa__trio { grid-template-columns: minmax(0, 1fr); gap: var(--espaco-5); }
@@ -556,7 +532,6 @@ html { scroll-padding-top: calc(var(--topo-h) + var(--topo-gap) + 1.25rem); }
   .etapa--inversa .etapa__cena { order: 0; }
   .secao--dupla { grid-template-columns: minmax(0, 1fr); }
   .secao { padding-block: var(--espaco-6); }
-  .objetivos { grid-template-columns: minmax(0, 1fr); }
   .reservado { grid-template-columns: minmax(0, 1fr); justify-items: start; padding: var(--espaco-5); }
   .reservado img { width: 5rem; }
   .pub-rodape__grupos { max-width: 28rem; }
@@ -571,11 +546,97 @@ html { scroll-padding-top: calc(var(--topo-h) + var(--topo-gap) + 1.25rem); }
   .cena-jogos { grid-template-columns: minmax(0, 1fr); }
   .regras div { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; }
   .conteineres-previa { grid-template-columns: minmax(0, 1fr); }
-  .tempo { padding-left: 2.9rem; }
-  .tempo::before { left: 0.95rem; }
-  .tempo__item { padding: var(--espaco-4); }
-  .tempo__item::before { left: -2.9rem; width: 2.1rem; height: 2.1rem; }
   .pub-rodape__grupos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espaco-4); }
+}
+
+/* ---------- Sobre: blocos refinados ----------
+   Um só ritmo para a página: cabeças centralizadas, cartões com a mesma borda e base,
+   texto de leitura em ~65 caracteres e grades que fecham sem sobras. */
+.hero--pagina .hero__lead { max-width: 36rem; }
+.secao__cabeca--centro { margin-inline: auto; text-align: center; }
+.secao__cabeca--centro p { margin-inline: auto; }
+
+/* O que é: destaque à esquerda, complemento à direita */
+.apresenta { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--espaco-5) var(--espaco-7); align-items: start; max-width: 62rem; margin-inline: auto; }
+.apresenta__destaque { font-size: var(--t-20); line-height: 1.5; color: var(--grafite); }
+.apresenta__destaque strong { color: var(--tinta); }
+.apresenta > p:last-child { padding-left: var(--espaco-5); border-left: 4px solid var(--verde); color: var(--grafite); }
+
+/* Como surgiu: mascote em medalhão ao lado do cartão de leitura */
+.historia { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--espaco-7); align-items: center; }
+.historia__figura { position: relative; margin: 0; justify-self: center; width: min(100%, 21rem); aspect-ratio: 1; }
+.historia__figura::before { content: ""; position: absolute; inset: 4%; border: 3px solid var(--tinta); border-radius: 50%; background: var(--verde-claro); box-shadow: 0 0 0 0.8rem rgb(221 232 176 / 40%); }
+.historia__figura img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.historia__cartao { display: grid; justify-items: start; gap: var(--espaco-4); padding: var(--espaco-6); background: var(--papel-claro); border: 3px solid var(--tinta); border-radius: var(--cartao-raio); box-shadow: var(--cartao-sombra); }
+.historia__cartao h2 { font-size: var(--t-36); line-height: 1.1; text-wrap: balance; }
+.historia__texto { display: grid; gap: var(--espaco-4); max-width: 38rem; color: var(--grafite); }
+
+/* Trajetória: quatro marcos numerados */
+.caminho { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--espaco-5); row-gap: var(--espaco-6); padding-top: 1.25rem; counter-reset: caminho; }
+.caminho__item { position: relative; grid-row: span 2; display: grid; grid-template-rows: subgrid; align-content: start; gap: 0.5rem; padding: var(--espaco-6) var(--espaco-5) var(--espaco-5); background: var(--papel-claro); border: 3px solid var(--tinta); border-radius: var(--cartao-raio); box-shadow: var(--cartao-sombra); counter-increment: caminho; }
+.caminho__item::before { content: counter(caminho); position: absolute; top: -1.35rem; left: var(--espaco-5); display: grid; place-items: center; width: 2.7rem; height: 2.7rem; background: var(--bege); border: 3px solid var(--tinta); border-radius: 50%; font-family: var(--fonte-titulo); font-weight: 800; color: var(--tinta); }
+.caminho__item h3 { font-size: var(--t-20); }
+.caminho__item p { font-size: var(--t-14); color: var(--grafite); }
+
+/* Objetivos */
+.objetivos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--espaco-5); row-gap: var(--espaco-5); }
+.objetivo { grid-row: span 3; display: grid; grid-template-rows: subgrid; justify-items: start; align-content: start; gap: 0.5rem; padding: var(--espaco-5); background: var(--placa); border: 3px solid var(--tinta); border-radius: var(--cartao-raio); box-shadow: var(--cartao-sombra); }
+.objetivo .recurso__icone { margin-bottom: var(--espaco-2); background: var(--papel-claro); }
+.objetivo h3 { font-size: var(--t-20); }
+.objetivo p { font-size: var(--t-14); color: var(--grafite); }
+
+/* Equipe: seis colunas, cada cartão ocupa duas. Três na primeira linha e dois centralizados na segunda.
+   Com subgrade, avatar, nome, função e texto ficam alinhados entre cartões da mesma linha. */
+.equipe { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 0; column-gap: var(--espaco-5); }
+.membro { grid-column: span 2; grid-row: span 4; display: grid; grid-template-rows: subgrid; row-gap: 0; justify-items: start; align-content: start; padding: var(--espaco-5); background: var(--papel-claro); border: 3px solid var(--tinta); border-radius: var(--cartao-raio); box-shadow: var(--cartao-sombra); }
+.membro:nth-child(n + 4) { margin-top: var(--espaco-6); }
+.membro:nth-child(4) { grid-column: 2 / span 2; }
+.membro:nth-child(5) { grid-column: 4 / span 2; }
+.membro__avatar { display: grid; place-items: center; width: 4.5rem; height: 4.5rem; margin-bottom: var(--espaco-3); background: var(--verde-claro); border: 3px solid var(--tinta); border-radius: 50%; font-family: var(--fonte-titulo); font-weight: 800; font-size: var(--t-20); color: var(--tinta); letter-spacing: 0.02em; }
+.membro__foto { width: 4.5rem; height: 4.5rem; margin-bottom: var(--espaco-3); object-fit: cover; border: 3px solid var(--tinta); border-radius: 50%; background: var(--verde-claro); }
+.membro h3 { font-size: var(--t-20); line-height: 1.2; }
+.membro__papel { margin: 0.3rem 0 var(--espaco-3); font-size: var(--t-12); font-weight: 700; letter-spacing: 0.04em; line-height: 1.35; color: var(--marrom); }
+.membro p { font-size: var(--t-14); color: var(--grafite); }
+@supports not (grid-template-rows: subgrid) {
+  .membro { grid-row: auto; grid-template-rows: none; }
+  .membro__papel { min-height: 2.7em; }
+}
+
+@supports not (grid-template-rows: subgrid) {
+  .caminho__item, .objetivo { grid-row: auto; grid-template-rows: none; }
+  .caminho__item h3, .objetivo h3 { min-height: 2.4em; }
+}
+
+/* Eventos e créditos lado a lado */
+.fim-duplo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espaco-6) var(--espaco-7); align-items: start; }
+.fim-duplo__bloco { display: grid; align-content: start; gap: var(--espaco-4); }
+.fim-duplo__bloco h2 { font-size: var(--t-26); line-height: 1.15; }
+.fim-duplo__bloco > p { color: var(--grafite); font-size: var(--t-14); }
+.eventos { display: grid; gap: var(--espaco-3); }
+.eventos li { padding: var(--espaco-4) var(--espaco-5); background: var(--papel-claro); border: 3px solid var(--tinta); border-radius: var(--cartao-raio); box-shadow: var(--cartao-sombra); }
+.eventos strong { font-family: var(--fonte-titulo); font-size: var(--t-20); color: var(--tinta); }
+.eventos p { margin-top: 0.25rem; font-size: var(--t-14); color: var(--grafite); }
+.creditos { display: grid; gap: 0.6rem; font-size: var(--t-14); color: var(--grafite); }
+.creditos li { padding-left: 1rem; border-left: 4px solid var(--verde); }
+
+@media (max-width: 1099px) {
+  .historia { grid-template-columns: minmax(0, 1fr); gap: var(--espaco-6); }
+  .historia__figura { width: min(100%, 15rem); }
+  .caminho, .objetivos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .equipe { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .membro:nth-child(4) { grid-column: span 2; }
+  .membro:nth-child(5) { grid-column: 2 / span 2; }
+  .membro:nth-child(n + 3) { margin-top: var(--espaco-6); }
+}
+@media (max-width: 899px) {
+  .apresenta, .fim-duplo { grid-template-columns: minmax(0, 1fr); }
+  .historia__cartao { padding: var(--espaco-5); }
+}
+@media (max-width: 599px) {
+  .caminho, .objetivos { grid-template-columns: minmax(0, 1fr); }
+  .caminho__item, .objetivo { grid-row: auto; grid-template-rows: none; }
+  .equipe { grid-template-columns: minmax(0, 1fr); row-gap: var(--espaco-5); }
+  .membro, .membro:nth-child(n) { grid-column: auto; grid-row: auto; grid-template-rows: none; margin-top: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
