@@ -110,6 +110,7 @@ app.use(require('./routes/produtoRoutes'));
 app.use(require('./routes/jogoRoutes'));
 app.use(require('./routes/cupomRoutes'));
 app.use(require('./routes/publicacaoRoutes'));
+app.use(require('./routes/socialRoutes'));
 
 app.get(['/health', '/api/health'], (req, res) => res.json({ ok: true }));
 

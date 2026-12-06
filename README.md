@@ -192,3 +192,14 @@ Referências: [CSRF/GET na OWASP](https://cheatsheetseries.owasp.org/cheatsheets
 O perfil permite escolher entre 12 avatares do mascote (6 femininos e 6 masculinos), usar um link HTTPS público ou voltar à inicial. A escolha é salva na conta e aparece no perfil, na navegação, na comunidade e no ranking. Links são carregados pelo navegador, sem encaminhar credenciais; imagens indisponíveis voltam à inicial.
 
 Antes de publicar esta versão, execute `db/migrations/004_profile_avatar.sql` no banco existente, após as migrações anteriores. Ela adiciona `usuarios.avatar_url` e concede atualização dessa coluna à role `ecobadge_api`, quando presente. Para bancos novos, execute também a 004 após criar a role 003. Frontend e backend devem ser publicados juntos. A migração 004 foi aplicada ao banco configurado durante a correção do login: a ausência de `avatar_url` causava erro 500 na autenticação. A consulta do login e a resposta HTTP 401 para credenciais de diagnóstico inválidas foram verificadas após a aplicação. Nenhuma publicação foi executada nessa correção.
+
+
+### Pessoas, amizades e grupos
+
+A Comunidade tem quatro entradas: Comunidade geral, Seguindo, Pessoas e amizades e Grupos. Seguir e amizade são independentes. Uma amizade exige um pedido aceito pela outra pessoa; é possível cancelar, recusar e desfazer. A busca mostra nomes públicos e fotos, sem e-mails, com filtros para amigos e pedidos recebidos.
+
+Os grupos são públicos e têm nome, descrição e um feed próprio. Visitantes podem ler; membros podem publicar e comentar. Quem cria já entra como membro e pode excluir o grupo com confirmação. A exclusão também apaga suas publicações e comentários. O criador permanece no grupo enquanto ele existir. A comunidade geral mostra apenas publicações sem grupo, e Seguindo filtra as publicações gerais dos autores seguidos.
+
+A migração `db/migrations/005_social_groups.sql` é reaplicável, adiciona as tabelas e índices e mantém RLS e acesso pela API. Foi aplicada ao banco configurado nesta implementação. Em outros ambientes, execute antes de publicar backend e frontend juntos. Não houve publicação nesta alteração.
+
+Validação: `npm test` inclui consentimento de amizade, privacidade, participação nos grupos, separação dos feeds e permissões da role restrita. `npm run test:e2e:social` usa PostgreSQL descartável em memória e duas contas no navegador, sem dados de produção. No Windows, usa Edge por padrão; `PLAYWRIGHT_CHANNEL` permite selecionar outro navegador instalado.

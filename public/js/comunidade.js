@@ -12,6 +12,13 @@ EB.ready(function () {
   let filtro = 'Tudo';
   let cursor = null;
   let pedido = 0;
+  let grupoId = /^\d{1,18}$/.test(params.get('grupo') || '') ? params.get('grupo') : null;
+  let seguidos = false;
+  document.addEventListener('eb:espaco', (e) => {
+    grupoId = e.detail.grupoId || null;
+    seguidos = Boolean(e.detail.seguidos);
+    carregar(true);
+  });
 
   const exigirLogin = () => {
     if (EB.user) return true;
@@ -91,7 +98,7 @@ EB.ready(function () {
     const no = el('article', { class: `post${unica ? ' post--destaque' : ''}`, id: `post-${post.id}` },
       EB.avatar(post.autor),
       el('header', { class: 'post__cabeca' },
-        el('span', { class: 'post__autor', text: post.autor.nome }),
+        el('button', { class: 'post__autor social-autor', type: 'button', text: post.autor.nome, on: { click: () => document.dispatchEvent(new CustomEvent('eb:pessoa', { detail: post.autor })) } }),
         el('time', { class: 'post__tempo', datetime: post.criadoEm, text: EB.tempoRelativo(post.criadoEm) }),
         el('span', { class: `etiqueta etiqueta--tag-${slug(post.tag)}`, text: post.tag })),
       el('p', { class: 'post__corpo', text: post.corpo }),
@@ -113,6 +120,8 @@ EB.ready(function () {
     const id = ++pedido;
     if (reiniciar) { cursor = null; limpar(feed).append(EB.carregando()); botaoMais.hidden = true; }
     const q = new URLSearchParams({ limite: '15' });
+    if (grupoId) q.set('grupo', grupoId);
+    if (seguidos) q.set('seguidos', '1');
     if (unica) q.set('publicacao', unica);
     else {
       if (filtro !== 'Tudo') q.set('tag', filtro);
@@ -158,7 +167,7 @@ EB.ready(function () {
       if (!corpo) { EB.erroDoCampo(texto, 'Escreva algo para publicar.'); texto.focus(); return; }
       const botao = qs('button[type="submit"]', form);
       EB.setBusy(botao, true, 'Publicando...');
-      const r = await EB.post('/api/publicacoes', { tag: select.value, corpo });
+      const r = await EB.post('/api/publicacoes', { tag: select.value, corpo, ...(grupoId ? { grupoId } : {}) });
       EB.setBusy(botao, false);
       if (!r.ok) { EB.erroDoFormulario(form, r.data.mensagem || 'Não foi possível publicar.'); return; }
       dialogo.close();
@@ -167,7 +176,7 @@ EB.ready(function () {
       if (unica) { window.location.href = 'comunidade.html'; return; }
       if (filtro !== 'Tudo' && filtro !== r.data.publicacao.tag) { filtro = 'Tudo'; desenharFiltros(); await carregar(true); return; }
       if (feed.querySelector('.vazio')) limpar(feed);
-      feed.prepend(desenharPost(r.data.publicacao));
+      await carregar(true);
     });
     dialogo.addEventListener('close', () => dialogo.remove());
     document.body.append(dialogo);

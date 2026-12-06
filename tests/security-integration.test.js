@@ -29,7 +29,7 @@ before(async () => {
   await db.waitReady;
   await db.exec('CREATE ROLE anon; CREATE ROLE authenticated;');
   await db.exec(fs.readFileSync(path.join(__dirname, '../db/schema.sql'), 'utf8'));
-  for (const nome of ['002_security.sql', '003_api_role.sql', '004_profile_avatar.sql']) {
+  for (const nome of ['002_security.sql', '003_api_role.sql', '004_profile_avatar.sql', '005_social_groups.sql']) {
     const sql = fs.readFileSync(path.join(__dirname, '../db/migrations', nome), 'utf8');
     await db.exec(sql); await db.exec(sql); // Migrações reaplicáveis.
   }
@@ -220,4 +220,59 @@ test('fluxos legítimos funcionam sob a role restrita do banco', async () => {
     assert.equal((await api('/api/cupons/organicos/resgatar', { method: 'POST', cookie, body: { requisicaoId: crypto.randomUUID() } })).status, 200);
     assert.equal((await api('/api/logout', { method: 'POST', cookie, body: {} })).status, 200);
   } finally { await db.exec('RESET ROLE'); }
+});
+
+
+test('seguir e amizade exigem consentimento e nao expõem dados privados', async () => {
+  assert.equal((await api('/api/pessoas')).status, 401);
+  assert.equal((await api(`/api/pessoas/${a.id}/seguir`, { method: 'PUT', cookie: a.cookie })).status, 400);
+  assert.equal((await api(`/api/pessoas/${b.id}/seguir`, { method: 'PUT', cookie: a.cookie })).status, 200);
+  assert.equal((await api(`/api/pessoas/${b.id}/seguir`, { method: 'PUT', cookie: a.cookie })).status, 200);
+  let pessoa = (await api(`/api/pessoas/${b.id}`, { cookie: a.cookie })).data.pessoas[0];
+  assert.equal(pessoa.seguindo, true); assert.equal(pessoa.email, undefined); assert.equal(pessoa.nome, 'Bia T.');
+  assert.equal((await api(`/api/pessoas/${b.id}/amizade`, { method: 'POST', cookie: a.cookie })).status, 200);
+  assert.equal((await api(`/api/pessoas/${b.id}/amizade`, { method: 'PUT', cookie: a.cookie })).status, 404);
+  assert.equal((await api('/api/pessoas?filtro=pedidos', { cookie: b.cookie })).data.pessoas[0].amizade, 'recebido');
+  assert.equal((await api(`/api/pessoas/${a.id}/amizade`, { method: 'PUT', cookie: b.cookie })).status, 200);
+  assert.equal((await api('/api/pessoas?filtro=amigos', { cookie: a.cookie })).data.pessoas[0].amizade, 'amigos');
+  assert.equal((await api(`/api/pessoas/${a.id}/amizade`, { method: 'DELETE', cookie: b.cookie })).status, 200);
+  assert.equal((await api(`/api/pessoas/${b.id}/seguir`, { method: 'DELETE', cookie: a.cookie })).status, 200);
+});
+
+test('grupos separam feed geral e exigem membros para publicar e comentar', async (t) => {
+  const modo = process.env.NODE_ENV;
+  process.env.NODE_ENV = 'production';
+  t.after(() => { process.env.NODE_ENV = modo; });
+  await db.exec('DELETE FROM rate_limit_windows');
+  assert.equal((await api('/api/grupos', { method: 'POST', body: { nome: 'Horta' } })).status, 401);
+  assert.equal((await api('/api/grupos', { method: 'POST', cookie: a.cookie, body: { nome: 'ab' } })).status, 400);
+  await db.exec('SET ROLE ecobadge_api');
+  let gid;
+  try {
+    const r = await api('/api/grupos', { method: 'POST', cookie: a.cookie, body: { nome: 'Horta comunitaria', descricao: 'Cultivo em casa' } });
+    assert.equal(r.status, 201); gid = r.data.grupo.id;
+    const g = (await api(`/api/grupos/${gid}`, { cookie: a.cookie })).data.grupos[0];
+    assert.equal(g.participa, true); assert.equal(g.meu, true); assert.equal(g.membros, 1);
+    assert.equal((await api(`/api/grupos/${gid}/membros`, { method: 'DELETE', cookie: a.cookie })).status, 400);
+    assert.equal((await api('/api/publicacoes', { method: 'POST', cookie: b.cookie, body: { grupoId: gid, corpo: 'Ola', tag: 'Dica' } })).status, 403);
+    assert.equal((await api('/api/publicacoes', { method: 'POST', cookie: b.cookie, body: { grupoId: {}, corpo: 'Ola', tag: 'Dica' } })).status, 400);
+    const p = await api('/api/publicacoes', { method: 'POST', cookie: a.cookie, body: { grupoId: gid, corpo: 'Minha horta', tag: 'Dica' } });
+    assert.equal(p.status, 201); assert.equal(p.data.publicacao.grupoId, gid);
+    assert.equal((await api('/api/publicacoes')).data.publicacoes.some(x=>x.id===p.data.publicacao.id), false);
+    assert.equal((await api(`/api/publicacoes?grupo=${gid}`)).data.publicacoes[0].id, p.data.publicacao.id);
+    const comments = `/api/publicacoes/${p.data.publicacao.id}/comentarios`;
+    assert.equal((await api(comments, { method: 'POST', cookie: b.cookie, body: { corpo: 'Oi' } })).status, 403);
+    assert.equal((await api(`/api/grupos/${gid}/membros`, { method: 'PUT', cookie: b.cookie })).status, 200);
+    assert.equal((await api(comments, { method: 'POST', cookie: b.cookie, body: { corpo: 'Oi' } })).status, 201);
+    assert.equal((await api(`/api/grupos/${gid}`, { method: 'DELETE', cookie: b.cookie })).status, 404);
+    assert.equal((await api(`/api/grupos/${gid}/membros`, { method: 'DELETE', cookie: b.cookie })).status, 200);
+    assert.equal((await api(comments, { method: 'POST', cookie: b.cookie, body: { corpo: 'Sai do grupo' } })).status, 403);
+    assert.equal((await api(`/api/grupos/${gid}`, { method: 'DELETE', cookie: a.cookie })).status, 200);
+    assert.equal((await api(`/api/publicacoes?publicacao=${p.data.publicacao.id}`)).data.publicacoes.length, 0);
+  } finally { await db.exec('RESET ROLE'); }
+  for (const role of ['anon','authenticated']) {
+    await db.exec(`SET ROLE ${role}`);
+    try { await assert.rejects(db.query('SELECT * FROM amizades'), /permission denied/); }
+    finally { await db.exec('RESET ROLE'); }
+  }
 });

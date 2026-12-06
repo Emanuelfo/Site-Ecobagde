@@ -12,7 +12,8 @@
     "start": "node src/app.js",
     "test": "node --test tests/*.test.js",
     "dev:mock": "node tests/mock-server.js",
-    "test:e2e": "node tests/e2e.js"
+    "test:e2e": "node tests/e2e.js",
+    "test:e2e:social": "node tests/social-e2e.js"
   },
   "dependencies": {
     "@vercel/functions": "^3.12.1",

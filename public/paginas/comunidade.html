@@ -32,10 +32,15 @@
           </div>
           <button id="btn-publicar" class="botao botao--grande" type="button"><span data-icone="editar"></span>Publicar</button>
         </header>
+        <nav id="social-nav" class="filtros social-nav" aria-label="Espaços da comunidade"></nav>
+        <section id="social-painel" class="social-painel" aria-label="Pessoas e grupos" hidden></section>
+        <div id="grupo-atual" class="grupo-atual" hidden></div>
+        <div id="linha-tempo">
         <div id="filtros" class="filtros" role="group" aria-label="Filtrar por categoria"></div>
         <div id="aviso-unica" class="aviso" hidden><span data-icone="info"></span><p>Mostrando uma publicação. <a href="comunidade.html">Ver todas</a></p></div>
         <div id="feed" aria-live="polite"></div>
         <div class="feed__mais"><button id="btn-mais" class="botao botao--claro" type="button" hidden>Carregar mais publicações</button></div>
+        </div>
       </main>
       <footer class="rodape" data-component="footer"></footer>
     </div>
@@ -44,5 +49,6 @@
   <script src="../js/functions.js" defer></script>
   <script src="../js/shell.js" defer></script>
   <script src="../js/comunidade.js" defer></script>
+  <script src="../js/social.js" defer></script>
 </body>
 </html>
