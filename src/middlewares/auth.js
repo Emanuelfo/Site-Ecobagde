@@ -4,7 +4,7 @@ const { consultar } = require('../config/database');
 const { NOME_COOKIE, lerCookie, verificarToken, hashDoToken, tokenRevogado } = require('../services/session');
 const { logErro } = require('../utils/logErro');
 
-const COLUNAS_USUARIO = 'id, nome, email, xp, ecopontos, notificacoes, editor, criado_em';
+const COLUNAS_USUARIO = 'id, nome, email, xp, ecopontos, notificacoes, editor, avatar_url, criado_em';
 
 // Retorna { usuario, token, exp } ou null quando não há sessão válida.
 async function identificar(req) {

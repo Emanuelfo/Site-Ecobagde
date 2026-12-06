@@ -23,6 +23,7 @@ CREATE TABLE IF NOT EXISTS usuarios (
   ecopontos     integer      NOT NULL DEFAULT 0 CHECK (ecopontos >= 0),
   notificacoes  boolean      NOT NULL DEFAULT true,
   editor        boolean      NOT NULL DEFAULT false,
+  avatar_url    varchar(2048),
   criado_em     timestamptz  NOT NULL DEFAULT now(),
   atualizado_em timestamptz  NOT NULL DEFAULT now()
 );

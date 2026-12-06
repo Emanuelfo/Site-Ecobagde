@@ -21,7 +21,7 @@ function nomeValido(nome) {
 
 // bcrypt só considera os primeiros 72 bytes: rejeitamos senhas maiores em vez de truncá-las em silêncio.
 function senhaValida(senha) {
-  return typeof senha === 'string' && senha.length >= 15 && Buffer.byteLength(senha, 'utf8') <= 72;
+  return typeof senha === 'string' && senha.length >= 8 && Buffer.byteLength(senha, 'utf8') <= 72;
 }
 
 const camposPermitidos = (corpo, campos) => Object.keys(corpo).every((k) => campos.includes(k));

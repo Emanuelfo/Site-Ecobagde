@@ -13,15 +13,32 @@
 <body data-page="privacidade" data-root="../" data-protected="0">
   <a class="pular" href="#principal">Pular para o conteúdo</a>
   <div class="publico">
-    <header class="pub-topo pub-topo--simples" data-topo>
+    <header class="pub-topo" data-topo>
       <div class="pub-topo__cap">
         <a class="pub-marca" href="../index.html" aria-label="EcoBadge, página inicial"><img class="marca__logo" src="../assets/imagens/logo-ecobadge-horizontal.svg" alt="EcoBadge" width="204" height="44"></a>
+        <nav class="pub-nav" aria-label="Principal">
+          <a href="../index.html">Início</a>
+          <a href="como-funciona.html">Como funciona</a>
+          <a href="sobre.html">Sobre</a>
+        </nav>
         <div class="pub-acoes">
-          <a class="botao botao--contorno botao--pequeno pub-acoes__entrar" href="../index.html">Início</a>
+          <a class="botao botao--contorno botao--pequeno pub-acoes__entrar" href="login.html" data-somente-visitante>Entrar</a>
           <a class="botao botao--pequeno" href="scanner.html"><span data-icone="scanner"></span><span>Escanear</span></a>
+          <details class="pub-menu">
+            <summary aria-label="Abrir menu de navegação"><span data-icone="lista"></span></summary>
+            <div class="pub-menu__painel">
+              <nav aria-label="Páginas do site">
+                <a href="../index.html">Início</a>
+                <a href="como-funciona.html">Como funciona</a>
+                <a href="sobre.html">Sobre</a>
+              </nav>
+              <a class="botao botao--contorno botao--cheio" href="login.html" data-somente-visitante>Entrar</a>
+            </div>
+          </details>
         </div>
       </div>
     </header>
+
     <main id="principal" class="pub-main">
       <article class="texto-longo">
         <h1>Política de privacidade</h1>
@@ -47,22 +64,35 @@
         <p>Você pode alterar seu nome no perfil. Você pode excluir a conta no perfil, em Configurações. A exclusão apaga seus dados, publicações e histórico.</p>
       </article>
     </main>
+
     <footer class="pub-rodape">
       <div class="pub-rodape__marca">
         <a class="pub-marca" href="../index.html"><img class="marca__logo" src="../assets/imagens/logo-ecobadge-horizontal.svg" alt="EcoBadge" width="204" height="44"></a>
         <p>Escaneie. Avalie. Sustente.</p>
       </div>
-      <nav aria-label="Rodapé">
-        <ul class="pub-rodape__links">
-          <li><a href="scanner.html">Scanner</a></li>
-          <li><a href="jogos.html">Missões e quiz</a></li>
-          <li><a href="cupons.html">Cupons</a></li>
-          <li><a href="comunidade.html">Comunidade</a></li>
-          <li><a href="pontos-de-coleta.html">Pontos de coleta</a></li>
-          <li><a href="privacidade.html" aria-current="page">Política de privacidade</a></li>
-        </ul>
-      </nav>
-      <p class="pub-rodape__fim">EcoBadge · versão web 6.0 · feito com consciência</p>
+      <div class="pub-rodape__grupos">
+        <nav aria-label="Rodapé: o site">
+          <p class="pub-rodape__titulo">O site</p>
+          <ul class="pub-rodape__links">
+            <li><a href="../index.html">Início</a></li>
+            <li><a href="como-funciona.html">Como funciona</a></li>
+            <li><a href="sobre.html">Sobre</a></li>
+            <li><a href="privacidade.html" aria-current="page">Política de privacidade</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Rodapé: o aplicativo">
+          <p class="pub-rodape__titulo">Para usar</p>
+          <ul class="pub-rodape__links">
+            <li><a href="scanner.html">Scanner</a></li>
+            <li><a href="jogos.html">Missões e quiz</a></li>
+            <li><a href="cupons.html">Cupons</a></li>
+            <li><a href="comunidade.html">Comunidade</a></li>
+            <li><a href="pontos-de-coleta.html">Pontos de coleta</a></li>
+            <li><a href="dicas.html">Dicas</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="pub-rodape__fim">EcoBadge, versão web 6.0. Feito com consciência.</p>
     </footer>
   </div>
   <script src="../js/functions.js" defer></script>

@@ -75,8 +75,8 @@ Em Render ou outro servidor Node, use `npm install` e `npm start`, com as mesmas
 
 ```
 public/                 frontend estático
-  index.html            página inicial
-  paginas/              scanner, comunidade, jogos, cupons, ranking, pontos-de-coleta, dicas, perfil, login, criar-conta, privacidade
+  index.html            Início (página curta de apresentação)
+  paginas/              como-funciona, sobre (com Início, as três páginas públicas do menu), scanner, comunidade, jogos, cupons, ranking, pontos-de-coleta, dicas, perfil, login, criar-conta, privacidade
   css/                  fontes, base (tokens e componentes), app (shell), publico, auth e um CSS por grupo de páginas
   js/                   functions.js (objeto EB: API, sessão, DOM, ícones), shell.js (navegação) e um JS por página
   assets/               imagens originais do app, ícones e fontes (Bitter e DM Sans, locais)
@@ -141,7 +141,7 @@ O navegador chama a API Express no mesmo domínio. A API verifica o JWT no cooki
 | Média | GET de produto modificava histórico e XP, inclusive por navegação com cookie SameSite=Lax | GET/HEAD apenas consultam; registro exige POST autenticado, JSON e cabeçalho da aplicação. Links compartilhados não pontuam automaticamente. |
 | Média | Reenvio de resgate podia descontar pontos outra vez | Identificador UUID por ação e índice único por usuário; repetição devolve o mesmo código sem novo débito. O bloqueio de saldo/transação foi preservado. |
 | Média | Falha de banco no auth opcional era tratada como visitante, permitindo falso sucesso no logout | Falha de verificação responde 503; o frontend só sai após confirmação da API. |
-| Média | Senhas novas de seis caracteres e limite de login apenas por IP | Novas senhas com mínimo de 15 caracteres, máximo de 72 bytes para bcrypt; limite adicional por conta. Senhas antigas continuam funcionando no login. |
+| Média | Senhas novas de seis caracteres e limite de login apenas por IP | Novas senhas com mínimo de 8 caracteres, máximo de 72 bytes para bcrypt; limite adicional por conta. Senhas antigas continuam funcionando no login. |
 | Média | Tipos JSON inesperados eram convertidos implicitamente; campos extras eram ignorados | Tipos estritos e listas de campos em autenticação, perfil, quiz, comunidade e scanner. Permissões e saldos não são editáveis pelo cliente. |
 | Média, risco condicional | Mensagens de erro do driver podiam incluir entradas privadas | Logs preservam evento, código e request ID sem mensagem bruta, SQL, corpo ou credenciais. Não foi identificado vazamento público de dados pelos endpoints revisados. |
 | Média, defesa adicional | Cabeçalhos de proxy eram aceitos também em acesso direto local | Proxy confiável apenas na Vercel por padrão; outros hosts precisam configurar `TRUST_PROXY_HOPS` e impedir acesso direto à porta do backend. |
@@ -185,3 +185,10 @@ Arquivos alterados nesta revisão:
 Não foram executados ataques, testes de carga nem testes de segurança contra contas reais. Recuperação e verificação de e-mail, MFA, bloqueio de senhas comprometidas e um registro persistente de auditoria de autenticação ainda não existem. O fluxo de cadastro com login imediato ainda permite inferir que um e-mail já possui conta; remover essa inferência exige um fluxo de confirmação de e-mail. A precisão das avaliações ambientais é um tema separado desta revisão.
 
 Referências: [CSRF/GET na OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html), [logs seguros na OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html), [roles no Supabase](https://supabase.com/docs/guides/database/postgres/roles), [aviso de segurança do uuid](https://github.com/advisories/GHSA-w5hq-g745-h8pq).
+
+
+### Fotos de perfil
+
+O perfil permite escolher entre 12 avatares do mascote (6 femininos e 6 masculinos), usar um link HTTPS público ou voltar à inicial. A escolha é salva na conta e aparece no perfil, na navegação, na comunidade e no ranking. Links são carregados pelo navegador, sem encaminhar credenciais; imagens indisponíveis voltam à inicial.
+
+Antes de publicar esta versão, execute `db/migrations/004_profile_avatar.sql` no banco existente, após as migrações anteriores. Ela adiciona `usuarios.avatar_url` e concede atualização dessa coluna à role `ecobadge_api`, quando presente. Para bancos novos, execute também a 004 após criar a role 003. Frontend e backend devem ser publicados juntos. A migração e a publicação de produção não foram executadas nesta alteração local.

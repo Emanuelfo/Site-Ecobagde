@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>EcoBadge | Escaneie, avalie e escolha produtos mais sustentáveis</title>
   <link rel="canonical" href="https://site-ecobagde.vercel.app/">
-  <meta name="description" content="Escaneie o código de barras de um produto e veja a pontuação de sustentabilidade, o impacto ambiental e como descartar a embalagem. Ganhe pontos, suba de nível e troque por cupons.">
+  <meta name="description" content="Escaneie o código de barras de um produto e veja a nota de sustentabilidade, o impacto ambiental e como descartar a embalagem. Ganhe pontos, suba de nível e troque por cupons.">
   <meta name="google-site-verification" content="Ril29TEFIzQoHOhiQesSS-2iFGI30R016eDgY11IR1I">
   <meta name="theme-color" content="#f7f3ec">
   <meta property="og:url" content="https://site-ecobagde.vercel.app/">
@@ -27,10 +27,9 @@
       <div class="pub-topo__cap">
         <a class="pub-marca" href="index.html" aria-label="EcoBadge, página inicial"><img class="marca__logo" src="assets/imagens/logo-ecobadge-horizontal.svg" alt="EcoBadge" width="204" height="44"></a>
         <nav class="pub-nav" aria-label="Principal">
-          <a href="#como-funciona">Como funciona</a>
-          <a href="#nota">A nota</a>
-          <a href="#recursos">Recursos</a>
-          <a href="#sobre">Dados e fontes</a>
+          <a href="index.html" aria-current="page">Início</a>
+          <a href="paginas/como-funciona.html">Como funciona</a>
+          <a href="paginas/sobre.html">Sobre</a>
         </nav>
         <div class="pub-acoes">
           <a class="botao botao--contorno botao--pequeno pub-acoes__entrar" href="paginas/login.html" data-somente-visitante>Entrar</a>
@@ -38,11 +37,10 @@
           <details class="pub-menu">
             <summary aria-label="Abrir menu de navegação"><span data-icone="lista"></span></summary>
             <div class="pub-menu__painel">
-              <nav aria-label="Seções da página">
-                <a href="#como-funciona">Como funciona</a>
-                <a href="#nota">A nota</a>
-                <a href="#recursos">Recursos</a>
-                <a href="#sobre">Dados e fontes</a>
+              <nav aria-label="Páginas do site">
+                <a href="index.html" aria-current="page">Início</a>
+                <a href="paginas/como-funciona.html">Como funciona</a>
+                <a href="paginas/sobre.html">Sobre</a>
               </nav>
               <a class="botao botao--contorno botao--cheio" href="paginas/login.html" data-somente-visitante>Entrar</a>
             </div>
@@ -53,7 +51,7 @@
 
     <main id="principal" class="pub-main">
 
-      <!-- 1. Entender: o que é o EcoBadge. O macaquinho apresenta a análise de um produto -->
+      <!-- 1. Abertura: slogan, macaquinho e uma descrição curta -->
       <section class="hero sobre-oliva" aria-labelledby="titulo-abertura">
         <div class="hero__miolo">
           <div class="hero__texto">
@@ -61,9 +59,9 @@
             <p class="hero__lead">Aponte a câmera para o código de barras de um produto e veja a nota de sustentabilidade, o impacto ambiental e como descartar a embalagem do jeito certo.</p>
             <div class="hero__acoes">
               <a class="botao botao--folha botao--grande" href="paginas/scanner.html"><span data-icone="scanner"></span>Escanear um produto</a>
-              <a class="botao botao--contorno botao--grande" href="paginas/criar-conta.html" data-somente-visitante>Criar conta</a>
+              <a class="botao botao--contorno botao--grande" href="paginas/como-funciona.html">Conhecer a plataforma</a>
             </div>
-            <p class="hero__nota">Escanear não exige conta. Entre para ganhar pontos.</p>
+            <p class="hero__nota">Escanear não exige conta.</p>
           </div>
 
           <figure class="cena">
@@ -100,111 +98,39 @@
         </div>
       </section>
 
-      <!-- Três ideias, como um resumo antes do detalhe -->
-      <section class="resumo contem" aria-label="Em resumo">
+      <!-- 2. Benefícios, em três frases -->
+      <section class="resumo contem" aria-labelledby="t-beneficios">
+        <h2 id="t-beneficios" class="sr-only">O que o EcoBadge oferece</h2>
         <ul class="resumo__lista">
-          <li><span class="resumo__icone"><span data-icone="scanner"></span></span><p><strong>Escaneie.</strong> Com a câmera ou digitando o código.</p></li>
-          <li><span class="resumo__icone"><span data-icone="reciclar"></span></span><p><strong>Descarte certo.</strong> Saiba o que vai em cada contêiner.</p></li>
-          <li><span class="resumo__icone"><span data-icone="medalha"></span></span><p><strong>Ganhe pontos.</strong> XP, níveis e cupons ilustrativos.</p></li>
+          <li><span class="resumo__icone"><span data-icone="folha"></span></span><p><strong>Conheça o produto.</strong> Nota de A a E e dados ambientais, na hora.</p></li>
+          <li><span class="resumo__icone"><span data-icone="reciclar"></span></span><p><strong>Descarte certo.</strong> Saiba para onde vai cada parte da embalagem.</p></li>
+          <li><span class="resumo__icone"><span data-icone="jogos"></span></span><p><strong>Aprenda jogando.</strong> Missões, quiz e conquistas para criar o hábito.</p></li>
         </ul>
       </section>
 
-      <!-- 2. Visualizar o funcionamento -->
-      <section id="como-funciona" class="bloco contem" aria-labelledby="t-como">
+      <!-- 3. Prévia visual da plataforma (o detalhe fica em Como funciona) -->
+      <section class="previa bloco contem" aria-labelledby="t-previa">
         <header class="bloco__cabeca">
-          <h2 id="t-como">Do código de barras ao descarte certo, em três passos</h2>
+          <h2 id="t-previa">Uma espiada no que você encontra por dentro</h2>
+          <p>A nota do produto e os jogos que ajudam a manter o hábito.</p>
         </header>
-        <ol class="passos">
-          <li class="passo">
-            <div class="passo__cena" aria-hidden="true">
-              <div class="mini mini--camera">
-                <span class="mini__canto mini__canto--se"></span><span class="mini__canto mini__canto--sd"></span>
-                <span class="mini__canto mini__canto--ie"></span><span class="mini__canto mini__canto--id"></span>
-                <div class="barras barras--mini"><span class="barras__linha barras__linha--repete"></span></div>
-                <span class="mini__dica">Ou digite os números do código</span>
-              </div>
-            </div>
-            <span class="passo__numero">1</span>
-            <h3>Escaneie o código de barras</h3>
-            <p>Use a câmera do celular ou do computador. Se preferir, digite os números do código.</p>
-          </li>
-          <li class="passo">
-            <div class="passo__cena" aria-hidden="true">
-              <div class="mini mini--analise">
-                <div class="mini__linha"><span class="selo selo--a selo--mini">A</span><div><strong>Arroz Integral Orgânico</strong><span>Impacto baixo</span></div></div>
-                <ul class="mini__lista">
-                  <li><span data-icone="check"></span>Produto orgânico certificado</li>
-                  <li><span data-icone="check"></span>Embalagem biodegradável</li>
-                </ul>
-                <div class="mini__descarte"><span data-icone="lixeira"></span>Lixo orgânico ou compostagem</div>
-              </div>
-            </div>
-            <span class="passo__numero">2</span>
-            <h3>Consulte a análise e o descarte</h3>
-            <p>Nota de A a E, impacto ambiental, o que pode ser reciclado e o contêiner certo para cada parte da embalagem.</p>
-          </li>
-          <li class="passo">
-            <div class="passo__cena" aria-hidden="true">
-              <div class="mini mini--pontos">
-                <p class="mini__ganho"><span data-icone="plus"></span>XP e Ecopontos adicionados</p>
-                <div class="mini__nivel"><span>Nível 2 · Consciente</span><span>40 / 150 XP</span></div>
-                <div class="progresso progresso--27"><span></span></div>
-              </div>
-            </div>
-            <span class="passo__numero">3</span>
-            <h3>Ganhe pontos e acompanhe o progresso</h3>
-            <p>Cada produto analisado, quiz e missão rende XP e Ecopontos. Os Ecopontos podem ser trocados por cupons.</p>
-          </li>
-        </ol>
-      </section>
 
-      <!-- Entender a nota: o macaquinho com a medalha apoia a explicação -->
-      <section id="nota" class="nota contem" aria-labelledby="t-nota">
-        <div class="nota__painel">
-          <img class="nota__mascote" src="assets/imagens/eco-medalha.png" alt="Macaquinho segurando uma medalha" width="720" height="720" loading="lazy">
-          <div class="nota__texto">
-            <h2 id="t-nota">De A a E, com a origem de cada pontuação</h2>
-            <p>A nota resume o que a base de dados informa sobre o produto. Quando a pontuação vem de uma estimativa, o EcoBadge avisa e explica de onde ela veio, em vez de apresentá-la como medição.</p>
+        <div class="nota nota--solta">
+          <div class="nota__painel">
+            <img class="nota__mascote" src="assets/imagens/eco-medalha.png" alt="Macaquinho segurando uma medalha" width="720" height="720" loading="lazy">
+            <div class="nota__texto">
+              <h3>De A a E, em um relance</h3>
+              <p>Cada produto recebe uma nota que resume o que se sabe sobre o impacto ambiental dele.</p>
+            </div>
+            <ol class="escala escala--grande" aria-label="Escala de notas: A é a melhor e E é a pior">
+              <li class="escala__a">A<span>Melhor</span></li><li class="escala__b">B</li><li class="escala__c">C</li><li class="escala__d">D</li><li class="escala__e">E<span>Pior</span></li>
+            </ol>
           </div>
-          <ol class="escala escala--grande" aria-label="Escala de notas: A é a melhor e E é a pior">
-            <li class="escala__a">A<span>Melhor</span></li><li class="escala__b">B</li><li class="escala__c">C</li><li class="escala__d">D</li><li class="escala__e">E<span>Pior</span></li>
-          </ol>
         </div>
-      </section>
 
-      <!-- 3. Conhecer os recursos, na prática -->
-      <section id="recursos" class="bloco contem" aria-labelledby="t-recursos">
-        <header class="bloco__cabeca">
-          <h2 id="t-recursos">O que você encontra dentro do EcoBadge</h2>
-        </header>
-
-        <article class="recurso">
-          <div class="recurso__texto">
-            <span data-icone="scanner" data-classe="recurso__icone"></span>
-            <h3>Análise de produtos</h3>
-            <p>O resultado mostra a nota, os pontos positivos e negativos, o que pode ser reciclado e como descartar. Os dados vêm da base colaborativa Open Food Facts e podem estar incompletos.</p>
-            <a class="recurso__link" href="paginas/scanner.html">Testar com um produto<span data-icone="voltar" data-classe="ico--seta"></span></a>
-          </div>
-          <figure class="recurso__cena">
-            <div class="rotulo-previa" aria-hidden="true">
-              <div class="rotulo-previa__topo"><span class="selo selo--a selo--mini">A</span><div><strong>Arroz Integral Orgânico</strong><span>Camil Orgânico · 1 kg</span></div></div>
-              <div class="rotulo-previa__grade">
-                <div><h4>Pontos positivos</h4><ul><li><span data-icone="folha"></span>Produto orgânico certificado</li><li><span data-icone="reciclar"></span>Embalagem biodegradável</li><li><span data-icone="bandeira"></span>Produção nacional</li></ul></div>
-                <div><h4>Reciclagem</h4><p class="rotulo-previa__estado"><span data-icone="check"></span>Produto reciclável</p><p>Descarte no lixo orgânico ou compostagem.</p></div>
-              </div>
-            </div>
-            <figcaption>Exemplo ilustrativo de resultado.</figcaption>
-          </figure>
-        </article>
-
-        <article class="recurso recurso--inverso">
-          <div class="recurso__texto">
-            <span data-icone="jogos" data-classe="recurso__icone"></span>
-            <h3>Missões e quiz</h3>
-            <p>Missões com três níveis de dificuldade e perguntas sobre meio ambiente. Cada acerto e cada missão concluída rendem XP.</p>
-            <a class="recurso__link" href="paginas/jogos.html">Ver missões e quiz<span data-icone="voltar" data-classe="ico--seta"></span></a>
-          </div>
-          <figure class="recurso__cena recurso__cena--dupla">
+        <div class="previa__trio">
+          <figure class="previa__cartao">
+            <span class="etiqueta etiqueta--marrom">Missões</span>
             <div class="missao-previa" aria-hidden="true">
               <div class="missao-previa__topo"><span class="etiqueta etiqueta--marrom">Dificuldade média</span><span class="missao-previa__xp">+100 XP</span></div>
               <h4>Eco Escolha</h4>
@@ -212,81 +138,39 @@
               <div class="progresso progresso--33"><span></span></div>
               <span class="missao-previa__conta">1 de 3</span>
             </div>
+          </figure>
+          <figure class="previa__cartao">
+            <span class="etiqueta etiqueta--marrom">Quiz</span>
             <div class="quiz-previa" aria-hidden="true">
               <p class="quiz-previa__pergunta">Quanto tempo uma garrafa PET leva para se decompor na natureza?</p>
               <ul>
                 <li>50 anos</li><li>100 anos</li><li class="quiz-previa__certa"><span data-icone="check"></span>400 anos</li><li>1.000 anos</li>
               </ul>
             </div>
-            <figcaption>Exemplos ilustrativos de missão e de pergunta.</figcaption>
           </figure>
-        </article>
-
-        <div class="recursos-trio">
-          <article class="mini-recurso">
-            <figure class="mini-recurso__cena" aria-hidden="true">
+          <figure class="previa__cartao">
+            <span class="etiqueta etiqueta--marrom">Níveis e conquistas</span>
+            <div aria-hidden="true" class="lista-previa">
               <div class="nivel-previa">
                 <span data-icone="medalha" data-classe="nivel-previa__medalha"></span>
                 <div><strong>Primeira leitura</strong><span>Escaneou o primeiro produto</span></div>
               </div>
-              <div class="nivel-previa__barra"><span>Nível 2 · Consciente</span><div class="progresso progresso--27"><span></span></div></div>
-            </figure>
-            <h3>Níveis e medalhas</h3>
-            <p>Acumule XP, suba de nível e desbloqueie conquistas. O ranking mostra quem mais acumulou XP.</p>
-          </article>
-          <article class="mini-recurso">
-            <figure class="mini-recurso__cena" aria-hidden="true">
-              <div class="cupom-previa">
-                <span data-icone="cafe" data-classe="cupom-previa__icone"></span>
-                <div><strong>Café especial grátis</strong><span>EcoCafé</span></div>
-                <span class="cupom-previa__custo">80 Ecopontos</span>
+              <div class="nivel-previa">
+                <span data-icone="folha" data-classe="nivel-previa__medalha"></span>
+                <div><strong>Boa escolha</strong><span>Escaneou um produto com pontuação acima de 80</span></div>
               </div>
-              <span class="etiqueta etiqueta--neutra">Parceiro ilustrativo</span>
-            </figure>
-            <h3>Cupons</h3>
-            <p>Troque Ecopontos por recompensas. Os parceiros são ilustrativos e não oferecem desconto real.</p>
-          </article>
-          <article class="mini-recurso">
-            <figure class="mini-recurso__cena" aria-hidden="true">
-              <ul class="lista-previa">
-                <li><span class="avatar avatar--marrom">A</span><div><strong>Comunidade</strong><span>Dicas e experiências</span></div></li>
-                <li><span data-icone="mapa" data-classe="lista-previa__ico"></span><div><strong>Pontos de coleta</strong><span>Mapa do OpenStreetMap</span></div></li>
-              </ul>
-            </figure>
-            <h3>Comunidade e coleta</h3>
-            <p>Publique dicas e curiosidades e encontre locais de reciclagem perto de você, com dados do OpenStreetMap.</p>
-          </article>
+              <div class="nivel-previa__barra"><span>Nível 2 · Consciente</span><div class="progresso progresso--27"><span></span></div></div>
+            </div>
+          </figure>
+        </div>
+
+        <div class="previa__rodape">
+          <a class="recurso__link" href="paginas/como-funciona.html">Ver como tudo funciona<span data-icone="voltar" data-classe="ico--seta"></span></a>
+          <small>Exemplos ilustrativos de missão, pergunta e conquista.</small>
         </div>
       </section>
 
-      <!-- O que existe hoje no app (números do catálogo, não de usuários) -->
-      <section class="numeros contem" aria-labelledby="t-numeros">
-        <h2 id="t-numeros">Pequenos hábitos viram um jogo</h2>
-        <ul class="numeros__lista">
-          <li><strong>5</strong><span>notas, de A a E</span></li>
-          <li><strong>6</strong><span>missões em três dificuldades</span></li>
-          <li><strong>8</strong><span>conquistas para destravar</span></li>
-          <li><strong>5</strong><span>cupons ilustrativos</span></li>
-        </ul>
-      </section>
-
-      <!-- Transparência sobre os dados -->
-      <section id="sobre" class="bloco bloco--duplo contem" aria-labelledby="t-sobre">
-        <header class="bloco__cabeca">
-          <h2 id="t-sobre">Dados e fontes</h2>
-        </header>
-        <div class="sobre">
-          <p>O EcoBadge nasceu como um aplicativo para incentivar o consumo consciente por meio da análise de produtos e de recursos gamificados. Esta é a versão web, feita como projeto para as olimpíadas ONDA e OBT.</p>
-          <p>Os dados ambientais vêm de fontes abertas. Elas podem estar incompletas, e o EcoBadge avisa quando uma pontuação é estimada.</p>
-          <ul class="sobre__fontes">
-            <li><strong>Produtos:</strong> Open Food Facts, base colaborativa sob licença ODbL.</li>
-            <li><strong>Pontos de coleta:</strong> © colaboradores do OpenStreetMap, via Overpass API e Nominatim.</li>
-            <li><strong>Cupons:</strong> parceiros ilustrativos, sem desconto real.</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- 4. Começar a usar: o macaquinho na árvore fecha a página -->
+      <!-- 4. Chamada final -->
       <section class="chamada sobre-oliva" aria-labelledby="t-chamada">
         <div class="chamada__miolo">
           <div class="chamada__texto">
@@ -307,16 +191,28 @@
         <a class="pub-marca" href="index.html"><img class="marca__logo" src="assets/imagens/logo-ecobadge-horizontal.svg" alt="EcoBadge" width="204" height="44"></a>
         <p>Escaneie. Avalie. Sustente.</p>
       </div>
-      <nav aria-label="Rodapé">
-        <ul class="pub-rodape__links">
-          <li><a href="paginas/scanner.html">Scanner</a></li>
-          <li><a href="paginas/jogos.html">Missões e quiz</a></li>
-          <li><a href="paginas/cupons.html">Cupons</a></li>
-          <li><a href="paginas/comunidade.html">Comunidade</a></li>
-          <li><a href="paginas/pontos-de-coleta.html">Pontos de coleta</a></li>
-          <li><a href="paginas/privacidade.html">Política de privacidade</a></li>
-        </ul>
-      </nav>
+      <div class="pub-rodape__grupos">
+        <nav aria-label="Rodapé: o site">
+          <p class="pub-rodape__titulo">O site</p>
+          <ul class="pub-rodape__links">
+            <li><a href="index.html" aria-current="page">Início</a></li>
+            <li><a href="paginas/como-funciona.html">Como funciona</a></li>
+            <li><a href="paginas/sobre.html">Sobre</a></li>
+            <li><a href="paginas/privacidade.html">Política de privacidade</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Rodapé: o aplicativo">
+          <p class="pub-rodape__titulo">Para usar</p>
+          <ul class="pub-rodape__links">
+            <li><a href="paginas/scanner.html">Scanner</a></li>
+            <li><a href="paginas/jogos.html">Missões e quiz</a></li>
+            <li><a href="paginas/cupons.html">Cupons</a></li>
+            <li><a href="paginas/comunidade.html">Comunidade</a></li>
+            <li><a href="paginas/pontos-de-coleta.html">Pontos de coleta</a></li>
+            <li><a href="paginas/dicas.html">Dicas</a></li>
+          </ul>
+        </nav>
+      </div>
       <p class="pub-rodape__fim">EcoBadge, versão web 6.0. Feito com consciência.</p>
     </footer>
   </div>

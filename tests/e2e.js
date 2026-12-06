@@ -35,9 +35,9 @@ async function semOverflow(p, nome) {
 
   /* --- Visitante --- */
   let p = await novaPagina(browser);
-  await p.goto(`${BASE}/index.html`); await p.waitForSelector('.abertura');
-  await p.waitForTimeout(3400); await shot(p, 'd-landing', true);
-  for (const pg of ['comunidade', 'jogos', 'cupons', 'ranking', 'dicas', 'pontos-de-coleta', 'privacidade', 'login', 'criar-conta']) {
+  await p.goto(`${BASE}/index.html`); await p.waitForSelector('.hero');
+  await shot(p, 'd-landing', true);
+  for (const pg of ['como-funciona', 'sobre', 'comunidade', 'jogos', 'cupons', 'ranking', 'dicas', 'pontos-de-coleta', 'privacidade', 'login', 'criar-conta']) {
     await p.goto(`${BASE}/paginas/${pg}.html`); await p.waitForTimeout(500); await shot(p, `d-${pg}`, true);
   }
   await p.goto(`${BASE}/paginas/perfil.html`); await p.waitForURL(/login\.html\?voltar=perfil/);
@@ -95,6 +95,29 @@ async function semOverflow(p, nome) {
   const saldo = Number(await p.textContent('#saldo-valor')); assert.ok(saldo >= 23, `saldo ${saldo}`);
   await p.goto(`${BASE}/paginas/ranking.html`); await p.waitForSelector('.tabela-ranking .voce'); await shot(p, 'd-ranking', true);
   await p.goto(`${BASE}/paginas/perfil.html`); await p.waitForSelector('.conquista'); await shot(p, 'd-perfil', true);
+  await p.getByRole('button', { name: 'Alterar foto de perfil', exact: true }).click();
+  assert.equal(await p.locator('.foto-opcao').count(), 12);
+  await p.locator('.foto-opcao').nth(1).click();
+  await p.waitForFunction(() => !document.querySelector('.dialogo-foto button[type=submit]').disabled);
+  await p.click('.dialogo-foto button[type=submit]');
+  await p.waitForSelector('.conta .avatar img[src$="eco-02.png"]');
+  await p.reload(); await p.waitForSelector('.conta .avatar img[src$="eco-02.png"]');
+  assert.ok(await p.locator('.nav__usuario .avatar img[src$="eco-02.png"]').count());
+  await p.getByRole('button', { name: 'Alterar foto de perfil', exact: true }).click();
+  await p.fill('#foto-url', 'javascript:alert(1)');
+  assert.ok(await p.locator('.dialogo-foto button[type=submit]').isDisabled());
+  await p.route('https://avatar.example/**', (route) => route.fulfill({ status: 404, body: '' }));
+  await p.fill('#foto-url', 'https://avatar.example/broken.png');
+  await p.waitForFunction(() => document.querySelector('#foto-erro').textContent.includes('Não foi possível carregar'));
+  await p.route('https://avatar.example/valid.png', (route) => route.fulfill({ path: require('path').join(__dirname, '../public/assets/imagens/avatares/eco-07.png'), contentType: 'image/png' }));
+  await p.fill('#foto-url', 'https://avatar.example/valid.png');
+  await p.waitForFunction(() => !document.querySelector('.dialogo-foto button[type=submit]').disabled);
+  await p.click('.dialogo-foto button[type=submit]');
+  await p.waitForSelector('.conta .avatar img[src="https://avatar.example/valid.png"]');
+  await p.getByRole('button', { name: 'Alterar foto de perfil', exact: true }).click();
+  await p.getByRole('button', { name: 'Usar minha inicial', exact: true }).click();
+  await p.click('.dialogo-foto button[type=submit]');
+  await p.waitForFunction(() => !document.querySelector('.conta .avatar img'));
   await p.click('.chave'); await p.waitForFunction(() => document.querySelector('.chave').getAttribute('aria-checked') === 'false');
   await p.click('button:has-text("Editar nome")'); await p.fill('#novo-nome', 'Emanuel Fontes'); await p.click('dialog button[type=submit]');
   await p.waitForFunction(() => document.querySelector('#t-conta').textContent === 'Emanuel Fontes');
@@ -117,10 +140,17 @@ async function semOverflow(p, nome) {
   await m.goto(`${BASE}/paginas/criar-conta.html`);
   await m.fill('#nome', 'Ana Clara Souza'); await m.fill('#email', 'ana@exemplo.com'); await m.fill('#senha', 'frase-teste-ana-2026'); await m.fill('#confirmarSenha', 'frase-teste-ana-2026'); await m.click('button[type=submit]');
   await m.waitForURL(/scanner\.html/); await m.waitForSelector('.nav__inferior');
-  await m.goto(`${BASE}/index.html`); await m.waitForTimeout(3400); await shot(m, 'm-landing', true); await semOverflow(m, 'landing');
+  await m.goto(`${BASE}/index.html`); await m.waitForTimeout(500); await shot(m, 'm-landing', true); await semOverflow(m, 'landing');
   for (const pg of ['scanner', 'comunidade', 'jogos', 'cupons', 'ranking', 'dicas', 'pontos-de-coleta', 'perfil', 'login']) {
     await m.goto(`${BASE}/paginas/${pg}.html`); await m.waitForTimeout(600); await shot(m, `m-${pg}`, true); await semOverflow(m, pg);
   }
+  await m.goto(`${BASE}/paginas/perfil.html`);
+  await m.getByRole('button', { name: 'Alterar foto de perfil', exact: true }).click();
+  await m.locator('.foto-opcao').nth(11).click();
+  await m.waitForFunction(() => !document.querySelector('.dialogo-foto button[type=submit]').disabled);
+  await semOverflow(m, 'galeria de avatares'); await shot(m, 'm-avatares');
+  await m.click('.dialogo-foto button[type=submit]');
+  await m.waitForSelector('.conta .avatar img[src$="eco-12.png"]');
   await m.goto(`${BASE}/paginas/scanner.html?codigo=7896004000014`); await m.waitForSelector('.rotulo'); await shot(m, 'm-scan', true); await semOverflow(m, 'scan');
   await m.click('.nav__inferior button'); await m.waitForSelector('dialog[open]'); await shot(m, 'm-mais');
 

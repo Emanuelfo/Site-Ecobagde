@@ -102,7 +102,7 @@ async function conquistas(req, res) {
 async function ranking(req, res) {
   const limite = limiteDe(req.query.limite, 20, 50);
   const linhas = await consultar(
-    `SELECT id, nome, xp, ROW_NUMBER() OVER (ORDER BY xp DESC, id ASC) AS posicao
+    `SELECT id, nome, avatar_url, xp, ROW_NUMBER() OVER (ORDER BY xp DESC, id ASC) AS posicao
        FROM usuarios WHERE xp > 0 ORDER BY xp DESC, id ASC LIMIT :limite`,
     { limite },
   );
@@ -123,6 +123,7 @@ async function ranking(req, res) {
         posicao: Number(l.posicao),
         nome: nomePublico(l.nome),
         iniciais: iniciais(l.nome),
+        avatarUrl: l.avatar_url || null,
         cor: corDoUsuario(l.id),
         xp: Number(l.xp),
         nivel: nivel.numero,

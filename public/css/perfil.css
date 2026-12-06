@@ -1,5 +1,18 @@
 /* Perfil. */
 
+.conta__foto { display: grid; justify-items: center; gap: 0.4rem; border: 0; background: transparent; padding: 0; color: var(--verde-tinta); cursor: pointer; font: inherit; font-size: var(--t-12); font-weight: 700; }
+.conta__foto:focus-visible, .foto-opcao:focus-visible { outline: 3px solid var(--tinta); outline-offset: 4px; }
+.dialogo-foto { width: min(42rem, calc(100% - 2rem)); max-height: 90dvh; overflow-y: auto; }
+.foto-previa { display: grid; justify-items: center; }
+.foto-previa .avatar { width: 6rem; height: 6rem; border: 3px solid var(--tinta); }
+.foto-grupo { min-width: 0; border: 0; padding: 0; margin: 0; }
+.foto-grupo legend { margin-bottom: 0.75rem; font-weight: 700; }
+.foto-galeria { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+.foto-opcao { display: grid; justify-items: center; gap: 0.4rem; min-width: 0; padding: 0.65rem 0.2rem; border: 2px solid var(--linha-forte); border-radius: 14px; background: var(--superficie); color: var(--tinta); font: inherit; font-size: var(--t-12); cursor: pointer; }
+.foto-opcao img { display: block; width: min(100%, 5rem); height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; }
+.foto-opcao:hover { border-color: var(--verde-tinta); }
+.foto-opcao[aria-pressed="true"] { border-color: var(--verde-tinta); background: var(--faixa-verde); box-shadow: 0 0 0 2px var(--verde-tinta); }
+
 #perfil-raiz { display: grid; gap: var(--espaco-6); }
 .conta { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--espaco-4); align-items: center; padding: var(--espaco-5); background: var(--faixa-bege); border: 3px solid var(--tinta); border-radius: 22px; box-shadow: 0 6px 0 var(--tinta); }
 .conta h2 { overflow-wrap: anywhere; }

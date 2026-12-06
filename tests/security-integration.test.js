@@ -29,7 +29,7 @@ before(async () => {
   await db.waitReady;
   await db.exec('CREATE ROLE anon; CREATE ROLE authenticated;');
   await db.exec(fs.readFileSync(path.join(__dirname, '../db/schema.sql'), 'utf8'));
-  for (const nome of ['002_security.sql', '003_api_role.sql']) {
+  for (const nome of ['002_security.sql', '003_api_role.sql', '004_profile_avatar.sql']) {
     const sql = fs.readFileSync(path.join(__dirname, '../db/migrations', nome), 'utf8');
     await db.exec(sql); await db.exec(sql); // Migrações reaplicáveis.
   }
@@ -94,6 +94,31 @@ test('tipos inválidos, senha fraca e alteração de privilégios são rejeitado
   assert.deepEqual(rows[0], { xp: 0, ecopontos: 0, editor: false });
   const quiz = await api('/api/quiz/responder', { method: 'POST', cookie: a.cookie, body: { perguntaId: 1, opcao: null } });
   assert.equal(quiz.status, 400);
+});
+
+test('foto de perfil persiste, valida URLs e respeita privilégios da API', async () => {
+  const avatarUrl = '/assets/imagens/avatares/eco-02.png';
+  assert.equal((await api('/api/me/perfil', { method: 'PUT', cookie: a.cookie, body: { avatarUrl } })).data.usuario.avatarUrl, avatarUrl);
+  assert.equal((await api('/api/me', { cookie: a.cookie })).data.usuario.avatarUrl, avatarUrl);
+  assert.equal((await api('/api/login', { method: 'POST', body: { email: a.email, senha } })).data.usuario.avatarUrl, avatarUrl);
+  assert.equal((await api('/api/me', { cookie: b.cookie })).data.usuario.avatarUrl, null);
+  for (const valor of ['javascript:alert(1)', 'data:image/png;base64,AA', 'http://example.com/a.png', '//example.com/a.png', '/assets/imagens/avatares/eco-99.png', 'https://user:pass@example.com/a.png', {}, 1, 'https://example.com/' + 'a'.repeat(2048)]) {
+    assert.equal((await api('/api/me/perfil', { method: 'PUT', cookie: a.cookie, body: { avatarUrl: valor } })).status, 400);
+  }
+  assert.equal((await api('/api/me/perfil', { method: 'PUT', body: { avatarUrl } })).status, 401);
+  await db.exec('SET ROLE ecobadge_api');
+  try { await consultar('UPDATE usuarios SET avatar_url=:avatarUrl WHERE id=:id', { avatarUrl, id: a.id }); }
+  finally { await db.exec('RESET ROLE'); }
+  const p = await api('/api/publicacoes', { method: 'POST', cookie: a.cookie, body: { corpo: 'Meu novo avatar', tag: 'Dica' } });
+  assert.equal(p.data.publicacao.autor.avatarUrl, avatarUrl);
+  const c = await api(`/api/publicacoes/${p.data.publicacao.id}/comentarios`, { method: 'POST', cookie: a.cookie, body: { corpo: 'Comentando com avatar' } });
+  assert.equal(c.data.comentario.autor.avatarUrl, avatarUrl);
+  const externos = 'https://example.com/avatar.png';
+  assert.equal((await api('/api/me/perfil', { method: 'PUT', cookie: a.cookie, body: { avatarUrl: externos } })).data.usuario.avatarUrl, externos);
+  assert.equal((await api('/api/me/perfil', { method: 'PUT', cookie: a.cookie, body: { avatarUrl: null } })).data.usuario.avatarUrl, null);
+  // O teste seguinte de pontuação começa com os contadores originais.
+  await consultar('DELETE FROM publicacoes WHERE id=:id', { id: p.data.publicacao.id });
+  await consultar('DELETE FROM usuario_conquistas WHERE usuario_id=:id', { id: a.id });
 });
 
 test('histórico e cupons privados ignoram identificadores de outra pessoa', async () => {

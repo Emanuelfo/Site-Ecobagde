@@ -1,6 +1,7 @@
 'use strict';
 
 const bcrypt = require('bcrypt');
+const { avatarValido } = require('../utils/avatar');
 const { consultar } = require('../config/database');
 const { gerarToken, definirCookie, limparCookie, revogarToken } = require('../services/session');
 const { apresentarUsuario } = require('../services/progresso');
@@ -15,7 +16,7 @@ async function cadastrar(req, res) {
 
   if (!nomeValido(nome)) return erro('nome', 'Informe seu nome (2 a 80 caracteres).');
   if (!emailValido(email)) return erro('email', 'E-mail inválido.');
-  if (!senhaValida(senha)) return erro('senha', 'Use pelo menos 15 caracteres e no máximo 72 bytes na senha.');
+  if (!senhaValida(senha)) return erro('senha', 'Use pelo menos 8 caracteres e no máximo 72 bytes na senha.');
   if (req.body.confirmarSenha !== undefined && req.body.confirmarSenha !== senha) {
     return erro('confirmarSenha', 'As senhas não coincidem.');
   }
@@ -30,7 +31,7 @@ async function cadastrar(req, res) {
   try {
     [linha] = await consultar(
       `INSERT INTO usuarios (nome, email, senha_hash) VALUES (:nome, :email, :senhaHash)
-       RETURNING id, nome, email, xp, ecopontos, notificacoes, editor, criado_em`,
+       RETURNING id, nome, email, xp, ecopontos, notificacoes, editor, avatar_url, criado_em`,
       { nome, email, senhaHash },
     );
   } catch (e) {
@@ -50,7 +51,7 @@ function me(req, res) {
 }
 
 async function atualizarPerfil(req, res) {
-  if (!camposPermitidos(req.body, ['nome', 'notificacoes'])) return res.status(400).json({ mensagem: 'Campos de perfil inválidos.', codigo: 'dados_invalidos' });
+  if (!camposPermitidos(req.body, ['nome', 'notificacoes', 'avatarUrl'])) return res.status(400).json({ mensagem: 'Campos de perfil inválidos.', codigo: 'dados_invalidos' });
   const campos = [];
   const valores = { id: req.usuario.id };
   if (req.body.nome !== undefined) {
@@ -64,10 +65,15 @@ async function atualizarPerfil(req, res) {
     campos.push('notificacoes = :notificacoes');
     valores.notificacoes = req.body.notificacoes;
   }
+  if (req.body.avatarUrl !== undefined) {
+    if (!avatarValido(req.body.avatarUrl)) return res.status(400).json({ mensagem: 'Escolha um avatar ou informe um link HTTPS válido.', campo: 'avatarUrl', codigo: 'dados_invalidos' });
+    campos.push('avatar_url = :avatarUrl');
+    valores.avatarUrl = req.body.avatarUrl;
+  }
   if (!campos.length) return res.status(400).json({ mensagem: 'Nada para atualizar.', codigo: 'dados_invalidos' });
   const [linha] = await consultar(
     `UPDATE usuarios SET ${campos.join(', ')} WHERE id = :id
-     RETURNING id, nome, email, xp, ecopontos, notificacoes, editor, criado_em`,
+     RETURNING id, nome, email, xp, ecopontos, notificacoes, editor, avatar_url, criado_em`,
     valores,
   );
   return res.json({ usuario: apresentarUsuario(linha) });

@@ -36,7 +36,7 @@ test('Express pode ser importado sem abrir porta nem conectar ao banco', () => {
 });
 
 test('home, páginas e arquivos estáticos continuam disponíveis localmente', async () => {
-  for (const caminho of ['/', '/index.html', '/paginas/scanner.html', '/js/functions.js', '/css/base.css']) {
+  for (const caminho of ['/', '/index.html', '/paginas/como-funciona.html', '/paginas/sobre.html', '/paginas/scanner.html', '/js/functions.js', '/css/base.css']) {
     const r = await fetch(base + caminho);
     assert.equal(r.status, 200, caminho);
     assert.ok((await r.text()).length > 0);

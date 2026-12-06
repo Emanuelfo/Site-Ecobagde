@@ -141,7 +141,13 @@
   };
 
   EB.avatar = function avatar(autor, grande) {
-    return EB.el('span', { class: `avatar avatar--${autor.cor || 'verde'}${grande ? ' avatar--grande' : ''}`, aria: { hidden: 'true' } }, autor.iniciais || '?');
+    const no = EB.el('span', { class: `avatar avatar--${autor.cor || 'verde'}${grande ? ' avatar--grande' : ''}`, aria: { hidden: 'true' } }, autor.iniciais || (autor.nome || '?')[0].toUpperCase());
+    if (autor.avatarUrl) {
+      const imagem = EB.el('img', { src: autor.avatarUrl, alt: '', width: grande ? 64 : 40, height: grande ? 64 : 40, referrerpolicy: 'no-referrer' });
+      imagem.addEventListener('error', () => imagem.remove());
+      no.append(imagem);
+    }
+    return no;
   };
 
   /* ---------- API ---------- */

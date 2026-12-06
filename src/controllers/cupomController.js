@@ -48,7 +48,7 @@ async function resgatar(req, res) {
     }
     const atualizados = await consultar(
       `UPDATE usuarios SET ecopontos = ecopontos - :custo WHERE id = :id AND ecopontos >= :custo
-       RETURNING id, nome, email, xp, ecopontos, notificacoes, editor, criado_em`,
+       RETURNING id, nome, email, xp, ecopontos, notificacoes, editor, avatar_url, criado_em`,
       { id: req.usuario.id, custo: cupom.custo },
       t,
     );

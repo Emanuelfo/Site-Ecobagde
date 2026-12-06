@@ -39,7 +39,7 @@ const hoje = () => Date.now();
 const ha24h = () => hoje() - 24 * 3600 * 1000;
 
 function apresentarUsuario(u) {
-  return { id: u.id, nome: u.nome, nomePublico: v.nomePublico(u.nome), email: u.email, xp: u.xp, ecopontos: u.ecopontos, notificacoes: u.notificacoes, editor: u.editor, nivel: calcularNivel(u.xp), criadoEm: u.criadoEm };
+  return { id: u.id, nome: u.nome, nomePublico: v.nomePublico(u.nome), avatarUrl: u.avatarUrl || null, email: u.email, xp: u.xp, ecopontos: u.ecopontos, notificacoes: u.notificacoes, editor: u.editor, nivel: calcularNivel(u.xp), criadoEm: u.criadoEm };
 }
 
 function estatisticas(uid) {
@@ -85,7 +85,7 @@ const expirou = (c) => new Date(`${c.validade}T23:59:59-03:00`).getTime() < hoje
 function publicacaoJson(p, eu) {
   const autor = db.usuarios.find((u) => u.id === p.usuarioId);
   return {
-    id: p.id, autor: { id: autor.id, nome: v.nomePublico(autor.nome), iniciais: v.iniciais(autor.nome), cor: v.corDoUsuario(autor.id) },
+    id: p.id, autor: { id: autor.id, nome: v.nomePublico(autor.nome), iniciais: v.iniciais(autor.nome), avatarUrl: autor.avatarUrl || null, cor: v.corDoUsuario(autor.id) },
     tag: p.tag, corpo: p.corpo, curtidas: db.curtidas.filter((c) => c.pubId === p.id).length,
     comentarios: db.comentarios.filter((c) => c.pubId === p.id).length,
     curtiu: Boolean(eu && db.curtidas.some((c) => c.pubId === p.id && c.usuarioId === eu.id)),
@@ -132,7 +132,7 @@ async function api(req, res, url) {
     const erro = (campo, mensagem) => responder(res, 400, { mensagem, campo, codigo: 'dados_invalidos' });
     if (!v.nomeValido(nome)) return erro('nome', 'Informe seu nome (2 a 80 caracteres).');
     if (!v.emailValido(email)) return erro('email', 'E-mail inválido.');
-    if (!v.senhaValida(body.senha)) return erro('senha', 'Use pelo menos 15 caracteres e no máximo 72 bytes.');
+    if (!v.senhaValida(body.senha)) return erro('senha', 'Use pelo menos 8 caracteres e no máximo 72 bytes.');
     if (body.confirmarSenha !== undefined && body.confirmarSenha !== body.senha) return erro('confirmarSenha', 'As senhas não coincidem.');
     if (db.usuarios.some((u) => u.email === email)) return responder(res, 409, { mensagem: 'Este e-mail já está cadastrado.', campo: 'email', codigo: 'email_em_uso' });
     const u = { id: id(), nome, email, senha: body.senha, xp: 0, ecopontos: 0, notificacoes: true, editor: email === 'editor@ecobadge.test', criadoEm: new Date().toISOString() };
@@ -154,6 +154,7 @@ async function api(req, res, url) {
   if (rota === 'PUT /api/me/perfil') {
     if (!exigir()) return null;
     if (body.nome !== undefined) { const nome = v.normalizarTexto(body.nome); if (!v.nomeValido(nome)) return responder(res, 400, { mensagem: 'Informe um nome de 2 a 80 caracteres.', campo: 'nome', codigo: 'dados_invalidos' }); eu.nome = nome; }
+    if (body.avatarUrl !== undefined) { if (!require('../src/utils/avatar').avatarValido(body.avatarUrl)) return responder(res, 400, { mensagem: 'Link de imagem inválido.' }); eu.avatarUrl = body.avatarUrl; }
     if (typeof body.notificacoes === 'boolean') eu.notificacoes = body.notificacoes;
     return responder(res, 200, { usuario: apresentarUsuario(eu) });
   }
@@ -228,7 +229,7 @@ async function api(req, res, url) {
   }
   if (rota === 'GET /api/ranking') {
     const ordenados = db.usuarios.filter((u) => u.xp > 0).sort((a, b) => b.xp - a.xp || Number(a.id) - Number(b.id));
-    const lista = ordenados.slice(0, 20).map((u, i) => { const n = calcularNivel(u.xp); return { posicao: i + 1, nome: v.nomePublico(u.nome), iniciais: v.iniciais(u.nome), cor: v.corDoUsuario(u.id), xp: u.xp, nivel: n.numero, titulo: n.titulo, voce: Boolean(eu && eu.id === u.id) }; });
+    const lista = ordenados.slice(0, 20).map((u, i) => { const n = calcularNivel(u.xp); return { posicao: i + 1, nome: v.nomePublico(u.nome), iniciais: v.iniciais(u.nome), avatarUrl: u.avatarUrl || null, cor: v.corDoUsuario(u.id), xp: u.xp, nivel: n.numero, titulo: n.titulo, voce: Boolean(eu && eu.id === u.id) }; });
     const pos = eu ? ordenados.findIndex((u) => u.id === eu.id) : -1;
     return responder(res, 200, { ranking: lista, minhaPosicao: pos >= 0 ? pos + 1 : null });
   }
@@ -274,14 +275,14 @@ async function api(req, res, url) {
     const [, metodo, pid, sub] = m;
     const p = db.publicacoes.find((x) => x.id === pid);
     if (!p) return responder(res, 404, { mensagem: 'Publicação não encontrada.', codigo: 'nao_encontrado' });
-    if (sub === '/comentarios' && metodo === 'GET') return responder(res, 200, { comentarios: db.comentarios.filter((c) => c.pubId === pid).map((c) => { const a = db.usuarios.find((u) => u.id === c.usuarioId); return { id: c.id, autor: { id: a.id, nome: v.nomePublico(a.nome), iniciais: v.iniciais(a.nome), cor: v.corDoUsuario(a.id) }, corpo: c.corpo, criadoEm: c.criadoEm }; }) });
+    if (sub === '/comentarios' && metodo === 'GET') return responder(res, 200, { comentarios: db.comentarios.filter((c) => c.pubId === pid).map((c) => { const a = db.usuarios.find((u) => u.id === c.usuarioId); return { id: c.id, autor: { id: a.id, nome: v.nomePublico(a.nome), iniciais: v.iniciais(a.nome), avatarUrl: a.avatarUrl || null, cor: v.corDoUsuario(a.id) }, corpo: c.corpo, criadoEm: c.criadoEm }; }) });
     if (!exigir()) return null;
     if (sub === '/comentarios' && metodo === 'POST') {
       const corpo = v.normalizarTexto(body.corpo);
       if (!corpo) return responder(res, 400, { mensagem: 'Escreva um comentário.', campo: 'corpo', codigo: 'dados_invalidos' });
       const c = { id: id(), pubId: pid, usuarioId: eu.id, corpo, criadoEm: new Date().toISOString() };
       db.comentarios.push(c);
-      return responder(res, 201, { comentario: { id: c.id, autor: { id: eu.id, nome: v.nomePublico(eu.nome), iniciais: v.iniciais(eu.nome), cor: v.corDoUsuario(eu.id) }, corpo, criadoEm: c.criadoEm } });
+      return responder(res, 201, { comentario: { id: c.id, autor: { id: eu.id, nome: v.nomePublico(eu.nome), iniciais: v.iniciais(eu.nome), avatarUrl: eu.avatarUrl || null, cor: v.corDoUsuario(eu.id) }, corpo, criadoEm: c.criadoEm } });
     }
     if (sub === '/curtida') {
       db.curtidas = db.curtidas.filter((c) => !(c.pubId === pid && c.usuarioId === eu.id));

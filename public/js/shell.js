@@ -40,7 +40,7 @@
     }
     return el('div', { class: 'nav__rodape' },
       el('a', { class: 'nav__usuario', href: EB.pagina('perfil') },
-        el('span', { class: 'avatar' }, (u.nome[0] || '?').toUpperCase()),
+        EB.avatar(u),
         el('span', {}, el('strong', { text: u.nome }), el('span', { text: `Nível ${u.nivel.numero} · ${EB.numero(u.xp)} XP` }))),
       el('button', { class: 'botao botao--contorno botao--cheio botao--pequeno', type: 'button', on: { click: sair } }, icone('sair'), 'Sair'));
   }
@@ -94,7 +94,7 @@
     limpar(host);
     host.append(
       el('span', { text: 'EcoBadge · versão web 6.0 · feito com consciência' }),
-      el('span', {}, el('a', { href: EB.pagina('privacidade'), text: 'Política de privacidade' }), ' · ', el('a', { href: `${EB.root()}index.html#sobre`, text: 'Sobre o EcoBadge' })));
+      el('span', {}, el('a', { href: EB.pagina('privacidade'), text: 'Política de privacidade' }), ' · ', el('a', { href: EB.pagina('sobre'), text: 'Sobre o EcoBadge' })));
   }
 
   EB.montarShell = function montarShell() {

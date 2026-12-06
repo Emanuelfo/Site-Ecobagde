@@ -39,7 +39,7 @@ app.use(helmet({
       defaultSrc: ["'self'"],
       scriptSrc: ["'self'"],
       styleSrc: ["'self'"],
-      imgSrc: ["'self'", 'data:', 'blob:', 'https://*.openfoodfacts.org'],
+      imgSrc: ["'self'", 'data:', 'blob:', 'https:'],
       connectSrc: ["'self'", 'https://overpass-api.de', 'https://nominatim.openstreetmap.org'],
       mediaSrc: ["'self'", 'blob:'],
       fontSrc: ["'self'"],

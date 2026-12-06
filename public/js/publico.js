@@ -1,4 +1,5 @@
-/* Páginas públicas: ajuste dos links conforme a sessão, menu em cápsula e destaque da seção atual. */
+/* Páginas públicas (Início, Como funciona, Sobre): links conforme a sessão, menu em cápsula e destaque da etapa na tela.
+   A aba da página atual vem marcada no HTML (aria-current="page"), então funciona sem JavaScript. */
 EB.ready(function (usuario) {
   'use strict';
   EB.qsa('[data-somente-visitante]').forEach((no) => { no.hidden = Boolean(usuario); });
@@ -21,8 +22,8 @@ EB.ready(function (usuario) {
     document.addEventListener('click', (e) => { if (menu.open && !menu.contains(e.target)) fechar(false); });
   }
 
-  // Destaque da seção que está na tela (somente quando há âncoras na página).
-  const links = EB.qsa('.pub-nav a[href^="#"]', topo);
+  // Índice de etapas (Como funciona): destaca a etapa que está na tela.
+  const links = EB.qsa('[data-ancoras] a[href^="#"]');
   if (!links.length || !('IntersectionObserver' in window)) return;
   const porId = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
   const alvos = [...porId.keys()].map((id) => document.getElementById(id)).filter(Boolean);
@@ -34,5 +35,4 @@ EB.ready(function (usuario) {
     if (visivel) marcar(visivel.target.id);
   }, { rootMargin: '-35% 0px -55% 0px' });
   alvos.forEach((a) => obs.observe(a));
-  window.addEventListener('scroll', () => { if (window.scrollY < 200) marcar(''); }, { passive: true });
 });

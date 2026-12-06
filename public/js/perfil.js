@@ -14,7 +14,7 @@ EB.ready(function (usuario) {
     const n = u.nivel;
     return el('section', { class: 'secao', 'aria-labelledby': 't-conta' },
       el('div', { class: 'conta' },
-        el('span', { class: 'avatar avatar--grande' }, (u.nome[0] || '?').toUpperCase()),
+        el('button', { class: 'conta__foto', type: 'button', 'aria-label': 'Alterar foto de perfil', on: { click: editarFoto } }, EB.avatar(u, true), el('span', { text: 'Alterar foto' })),
         el('div', {}, el('h2', { id: 't-conta', text: u.nome }), el('p', { class: 'campo__ajuda', text: u.email }), el('p', { class: 'campo__ajuda', text: `Membro desde ${mesAno(u.criadoEm)}` })),
         el('button', { class: 'botao botao--claro botao--pequeno', type: 'button', on: { click: editarNome } }, icone('editar'), 'Editar nome')),
       el('div', { class: 'faixa-nivel' },
@@ -64,11 +64,115 @@ EB.ready(function (usuario) {
       el('ul', { class: 'config' },
         el('li', {}, icone('sino'), el('div', {}, el('strong', { id: 'rot-notif', text: 'Avisos na tela' }), el('p', { text: 'Mostrar alertas ao ganhar pontos, subir de nível e desbloquear conquistas.' })), chave),
         el('li', {}, icone('escudo'), el('div', {}, el('strong', { text: 'Política de privacidade' }), el('p', { text: 'Veja quais dados guardamos e para quê.' })), el('a', { class: 'botao botao--claro botao--pequeno', href: EB.pagina('privacidade'), text: 'Abrir' })),
-        el('li', {}, icone('info'), el('div', {}, el('strong', { text: 'Sobre o EcoBadge' }), el('p', { text: 'Versão web 6.0. Projeto das olimpíadas ONDA e OBT.' })), el('a', { class: 'botao botao--claro botao--pequeno', href: `${EB.root()}index.html#sobre`, text: 'Abrir' })),
+        el('li', {}, icone('info'), el('div', {}, el('strong', { text: 'Sobre o EcoBadge' }), el('p', { text: 'Versão web 6.0. Projeto das olimpíadas ONDA e OBT.' })), el('a', { class: 'botao botao--claro botao--pequeno', href: EB.pagina('sobre'), text: 'Abrir' })),
         el('li', {}, icone('sair'), el('div', {}, el('strong', { text: 'Sair da conta' }), el('p', { text: 'Seus pontos continuam salvos.' })),
           el('button', { class: 'botao botao--contorno botao--pequeno', type: 'button', on: { click: () => EB.confirmar({ titulo: 'Sair da conta', texto: 'Deseja realmente sair?', rotuloOk: 'Sair', perigo: true }).then((ok) => ok && EB.logout()) } }, 'Sair')),
         el('li', { class: 'config__perigo' }, icone('lixeira'), el('div', {}, el('strong', { text: 'Excluir conta' }), el('p', { text: 'Apaga seus dados, pontos, publicações e histórico. Não dá para desfazer.' })),
           el('button', { class: 'botao botao--perigo botao--pequeno', type: 'button', on: { click: excluirConta } }, 'Excluir'))));
+  }
+
+  function editarFoto() {
+    let selecionado = EB.user.avatarUrl || null;
+    let versao = 0;
+    let carregou = true;
+    let carregando = false;
+    let salvando = false;
+    const previa = el('div', { class: 'foto-previa', 'aria-label': 'Prévia da foto de perfil' }, EB.avatar(EB.user, true));
+    const erro = el('p', { class: 'campo__erro', role: 'alert', id: 'foto-erro' });
+    const status = el('p', { class: 'campo__ajuda', role: 'status' });
+    const campo = el('input', { id: 'foto-url', name: 'avatarUrl', type: 'url', maxlength: 2048, placeholder: 'https://exemplo.com/minha-foto.png', 'aria-describedby': 'foto-ajuda foto-erro', value: selecionado && !selecionado.startsWith('/assets/') ? selecionado : '' });
+    const salvar = el('button', { class: 'botao', type: 'submit', text: 'Salvar foto' });
+    const opcoes = [];
+    function selecionar(valor) {
+      selecionado = valor;
+      const atual = ++versao;
+      erro.textContent = '';
+      campo.removeAttribute('aria-invalid');
+      opcoes.forEach(({ botao, url }) => botao.setAttribute('aria-pressed', String(url === valor)));
+      limpar(previa).append(EB.avatar({ ...EB.user, avatarUrl: null }, true));
+      carregou = !valor;
+      carregando = Boolean(valor);
+      salvar.disabled = carregando || salvando;
+      status.textContent = valor ? 'Carregando prévia...' : 'Sua inicial será usada como foto.';
+      if (!valor) return;
+      const imagem = el('img', { alt: '', referrerpolicy: 'no-referrer' });
+      const tempo = setTimeout(() => finalizar(false), 12000);
+      function finalizar(ok) {
+        clearTimeout(tempo);
+        if (atual !== versao || !dialogo.isConnected || !carregando) return;
+        carregando = false;
+        carregou = ok;
+        salvar.disabled = !ok || salvando;
+        status.textContent = ok ? 'Prévia pronta. Salve para aplicar.' : '';
+        if (ok) qs('.avatar', previa).append(imagem);
+        else erro.textContent = 'Não foi possível carregar a imagem. Confira o link ou escolha outro avatar.';
+      }
+      imagem.addEventListener('load', () => finalizar(true), { once: true });
+      imagem.addEventListener('error', () => finalizar(false), { once: true });
+      imagem.src = valor;
+    }
+    const grupos = [
+      { titulo: 'Avatares femininos', nomes: ['Exploradora', 'Botânica', 'Jardineira', 'Ciclista', 'Ambientalista', 'Pesquisadora'], inicio: 1 },
+      { titulo: 'Avatares masculinos', nomes: ['Jardineiro', 'Botânico', 'Explorador', 'Ciclista', 'Voluntário', 'Pesquisador'], inicio: 7 },
+    ];
+    const galerias = grupos.map((grupo) => el('fieldset', { class: 'foto-grupo' },
+      el('legend', { text: grupo.titulo }),
+      el('div', { class: 'foto-galeria' }, grupo.nomes.map((nome, i) => {
+        const url = `/assets/imagens/avatares/eco-${String(grupo.inicio + i).padStart(2, '0')}.png`;
+        const botao = el('button', { type: 'button', class: 'foto-opcao', 'aria-label': `${grupo.titulo}: ${nome}`, 'aria-pressed': String(selecionado === url), on: { click: () => { campo.value = ''; selecionar(url); } } },
+          el('img', { src: url, alt: '', width: 80, height: 80 }), el('span', { text: nome }));
+        opcoes.push({ botao, url });
+        return botao;
+      }))));
+    campo.addEventListener('input', () => {
+      const valor = campo.value.trim();
+      if (!valor) { selecionar(null); return; }
+      try {
+        const url = new URL(valor);
+        if (url.protocol !== 'https:' || url.username || url.password) throw new Error();
+        selecionar(url.href);
+      } catch (_) {
+        selecionar(null);
+        carregou = false;
+        salvar.disabled = true;
+        campo.setAttribute('aria-invalid', 'true');
+        status.textContent = '';
+        erro.textContent = 'Informe um link HTTPS válido para uma imagem.';
+      }
+    });
+    const form = el('form', { class: 'formulario', novalidate: true },
+      el('p', { text: 'Escolha seu mascote favorito ou use o link de uma imagem.' }), previa, ...galerias,
+      el('div', { class: 'campo' }, el('label', { for: 'foto-url', text: 'Ou use um link de imagem' }), el('div', { class: 'entrada' }, campo),
+        el('p', { id: 'foto-ajuda', class: 'campo__ajuda', text: 'Use um link HTTPS direto e público para a imagem.' }), erro), status,
+      el('button', { class: 'botao botao--contorno botao--pequeno', type: 'button', on: { click: () => { campo.value = ''; selecionar(null); } } }, 'Usar minha inicial'),
+      el('div', { class: 'dialogo__acoes' }, el('button', { class: 'botao botao--claro', type: 'button', on: { click: () => dialogo.close() } }, 'Cancelar'), salvar));
+    const dialogo = el('dialog', { class: 'dialogo-foto', 'aria-labelledby': 'foto-titulo' },
+      el('div', { class: 'dialogo__cabeca' }, el('h3', { id: 'foto-titulo', text: 'Alterar foto de perfil' })), el('div', { class: 'dialogo__corpo' }, form));
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!carregou || carregando || salvando) return;
+      salvando = true;
+      const valor = selecionado;
+      const controles = Array.from(form.querySelectorAll('button, input'));
+      controles.forEach((no) => { no.disabled = true; });
+      EB.setBusy(salvar, true, 'Salvando...');
+      const r = await EB.put('/api/me/perfil', { avatarUrl: valor });
+      salvando = false;
+      if (!r.ok) {
+        controles.forEach((no) => { no.disabled = false; });
+        EB.setBusy(salvar, false);
+        erro.textContent = r.data.mensagem || 'Não foi possível salvar a foto.';
+        return;
+      }
+      dialogo.close();
+      EB.atualizarUsuario(r.data.usuario);
+      desenhar();
+      EB.toast('Foto de perfil atualizada.', 'ok');
+    });
+    dialogo.addEventListener('close', () => { versao++; dialogo.remove(); });
+    document.body.append(dialogo);
+    dialogo.showModal();
+    selecionar(selecionado);
   }
 
   function editarNome() {

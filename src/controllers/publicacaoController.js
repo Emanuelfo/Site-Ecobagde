@@ -8,12 +8,12 @@ const {
 
 const LIMITE_TEXTO = 280;
 
-const autorDe = (id, nome) => ({ id: String(id), nome: nomePublico(nome), iniciais: iniciais(nome), cor: corDoUsuario(id) });
+const autorDe = (id, nome, avatarUrl) => ({ avatarUrl: avatarUrl || null, id: String(id), nome: nomePublico(nome), iniciais: iniciais(nome), cor: corDoUsuario(id) });
 
 function apresentarPublicacao(l, euId) {
   return {
     id: String(l.id),
-    autor: autorDe(l.autor_id, l.autor_nome),
+    autor: autorDe(l.autor_id, l.autor_nome, l.autor_avatar),
     tag: l.tag,
     corpo: l.corpo,
     curtidas: Number(l.curtidas),
@@ -25,7 +25,7 @@ function apresentarPublicacao(l, euId) {
 }
 
 const SELECT_PUBLICACAO = `
-  SELECT p.id, p.tag, p.corpo, p.criado_em, u.id AS autor_id, u.nome AS autor_nome,
+  SELECT p.id, p.tag, p.corpo, p.criado_em, u.id AS autor_id, u.nome AS autor_nome, u.avatar_url AS autor_avatar,
          (SELECT count(*) FROM curtidas c WHERE c.publicacao_id = p.id) AS curtidas,
          (SELECT count(*) FROM comentarios m WHERE m.publicacao_id = p.id) AS comentarios,
          EXISTS (SELECT 1 FROM curtidas c WHERE c.publicacao_id = p.id AND c.usuario_id = :eu) AS curtiu
@@ -113,12 +113,12 @@ async function descurtir(req, res) {
   return res.json({ curtiu: false, curtidas: await contarCurtidas(req.params.id) });
 }
 
-const apresentarComentario = (l) => ({ id: String(l.id), autor: autorDe(l.autor_id, l.autor_nome), corpo: l.corpo, criadoEm: l.criado_em });
+const apresentarComentario = (l) => ({ id: String(l.id), autor: autorDe(l.autor_id, l.autor_nome, l.autor_avatar), corpo: l.corpo, criadoEm: l.criado_em });
 
 async function listarComentarios(req, res) {
   if (!(await existe(req.params.id))) return res.status(404).json({ mensagem: 'Publicação não encontrada.', codigo: 'nao_encontrado' });
   const linhas = await consultar(
-    `SELECT m.id, m.corpo, m.criado_em, u.id AS autor_id, u.nome AS autor_nome
+    `SELECT m.id, m.corpo, m.criado_em, u.id AS autor_id, u.nome AS autor_nome, u.avatar_url AS autor_avatar
        FROM comentarios m JOIN usuarios u ON u.id = m.usuario_id
       WHERE m.publicacao_id = :id ORDER BY m.id ASC LIMIT 200`,
     { id: req.params.id },
@@ -137,7 +137,7 @@ async function comentar(req, res) {
     { id: req.params.id, eu: req.usuario.id, corpo },
   );
   return res.status(201).json({
-    comentario: apresentarComentario({ ...nova, autor_id: req.usuario.id, autor_nome: req.usuario.nome }),
+    comentario: apresentarComentario({ ...nova, autor_id: req.usuario.id, autor_nome: req.usuario.nome, autor_avatar: req.usuario.avatar_url }),
   });
 }
 

@@ -229,10 +229,12 @@ button { cursor: pointer; }
 .etiqueta--alerta { background: var(--alerta-fundo); color: #8a2c1f; }
 
 .avatar {
+  position: relative; overflow: hidden;
   display: inline-grid; place-items: center; flex: none;
   width: 2.5rem; height: 2.5rem; border-radius: 50%;
   background: var(--verde-tinta); color: #fff; font-weight: 700; font-size: var(--t-14);
 }
+.avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .avatar--verde { background: var(--verde-tinta); }
 .avatar--marrom { background: var(--marrom); }
 .avatar--terracota { background: #94563f; }
