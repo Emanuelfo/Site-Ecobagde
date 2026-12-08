@@ -29,7 +29,7 @@ before(async () => {
   await db.waitReady;
   await db.exec('CREATE ROLE anon; CREATE ROLE authenticated;');
   await db.exec(fs.readFileSync(path.join(__dirname, '../db/schema.sql'), 'utf8'));
-  for (const nome of ['002_security.sql', '003_api_role.sql', '004_profile_avatar.sql', '005_social_groups.sql']) {
+  for (const nome of ['002_security.sql', '003_api_role.sql', '004_profile_avatar.sql', '005_social_groups.sql', '006_social_v2.sql']) {
     const sql = fs.readFileSync(path.join(__dirname, '../db/migrations', nome), 'utf8');
     await db.exec(sql); await db.exec(sql); // Migrações reaplicáveis.
   }
@@ -135,7 +135,7 @@ test('conteúdo é tratado como texto, SQL malicioso não executa e autoria é v
   const p = await api('/api/publicacoes', { method: 'POST', cookie: a.cookie, body: { corpo, tag: 'Dica' } });
   assert.equal(p.status, 201); assert.equal(p.data.publicacao.corpo, corpo);
   const id = p.data.publicacao.id;
-  assert.equal((await api(`/api/publicacoes/${id}`, { method: 'DELETE', cookie: b.cookie })).status, 404);
+  assert.equal((await api(`/api/publicacoes/${id}`, { method: 'DELETE', cookie: b.cookie })).status, 403);
   assert.equal((await api('/api/publicacoes', { method: 'POST', cookie: a.cookie, body: { corpo: 'Novidade indevida', tag: 'Novidade' } })).status, 400);
   const lista = await api('/api/publicacoes');
   assert.ok(lista.data.publicacoes.some((p) => p.id === id));
@@ -264,7 +264,7 @@ test('grupos separam feed geral e exigem membros para publicar e comentar', asyn
     assert.equal((await api(comments, { method: 'POST', cookie: b.cookie, body: { corpo: 'Oi' } })).status, 403);
     assert.equal((await api(`/api/grupos/${gid}/membros`, { method: 'PUT', cookie: b.cookie })).status, 200);
     assert.equal((await api(comments, { method: 'POST', cookie: b.cookie, body: { corpo: 'Oi' } })).status, 201);
-    assert.equal((await api(`/api/grupos/${gid}`, { method: 'DELETE', cookie: b.cookie })).status, 404);
+    assert.equal((await api(`/api/grupos/${gid}`, { method: 'DELETE', cookie: b.cookie })).status, 403);
     assert.equal((await api(`/api/grupos/${gid}/membros`, { method: 'DELETE', cookie: b.cookie })).status, 200);
     assert.equal((await api(comments, { method: 'POST', cookie: b.cookie, body: { corpo: 'Sai do grupo' } })).status, 403);
     assert.equal((await api(`/api/grupos/${gid}`, { method: 'DELETE', cookie: a.cookie })).status, 200);

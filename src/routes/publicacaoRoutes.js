@@ -19,7 +19,8 @@ router.post('/api/publicacoes', limiteEscrita, auth.obrigatoria, validarCorpoJso
 router.delete('/api/publicacoes/:id', auth.obrigatoria, publicacaoController.excluir);
 router.put('/api/publicacoes/:id/curtida', auth.obrigatoria, publicacaoController.curtir);
 router.delete('/api/publicacoes/:id/curtida', auth.obrigatoria, publicacaoController.descurtir);
-router.get('/api/publicacoes/:id/comentarios', publicacaoController.listarComentarios);
+router.get('/api/publicacoes/:id/comentarios', auth.opcional, publicacaoController.listarComentarios);
 router.post('/api/publicacoes/:id/comentarios', limiteEscrita, auth.obrigatoria, validarCorpoJson, publicacaoController.comentar);
+router.delete('/api/comentarios/:id', auth.obrigatoria, publicacaoController.excluirComentario);
 
 module.exports = router;

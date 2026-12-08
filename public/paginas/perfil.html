@@ -6,7 +6,7 @@
   <title>Perfil | EcoBadge</title>
   <link rel="canonical" href="https://site-ecobagde.vercel.app/paginas/perfil.html">
   <meta name="robots" content="noindex, follow">
-  <meta name="description" content="Seu progresso, conquistas, histórico e configurações.">
+  <meta name="description" content="Sua apresentação, publicações, conexões, grupos, progresso e configurações.">
   <meta name="theme-color" content="#835646">
   <link rel="icon" type="image/png" href="../assets/icones/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/icones/icon-192.png">
@@ -14,8 +14,10 @@
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/app.css">
   <link rel="stylesheet" href="../css/perfil.css">
+  <link rel="stylesheet" href="../css/comunidade.css">
+  <link rel="stylesheet" href="../css/social.css">
 </head>
-<body data-page="perfil" data-root="../" data-protected="1">
+<body data-page="perfil" data-nav="perfil" data-root="../" data-protected="1">
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
   <div class="app">
     <nav data-component="nav" aria-label="Principal"></nav>
@@ -23,6 +25,7 @@
       <header class="topo" data-component="topo"></header>
       <main id="conteudo" class="conteudo" tabindex="-1">
         <h1 class="sr-only">Perfil</h1>
+        <nav id="social-nav" class="social-nav" aria-label="Espaços da comunidade"></nav>
         <div id="perfil-raiz"></div>
       </main>
       <footer class="rodape" data-component="footer"></footer>
@@ -31,6 +34,8 @@
   <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
   <script src="../js/functions.js" defer></script>
   <script src="../js/shell.js" defer></script>
+  <script src="../js/social-core.js" defer></script>
+  <script src="../js/feed.js" defer></script>
   <script src="../js/perfil.js" defer></script>
 </body>
 </html>

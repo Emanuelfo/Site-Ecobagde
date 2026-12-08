@@ -10,6 +10,7 @@ function apresentarUsuario(linha) {
     id: String(linha.id),
     nome: linha.nome,
     avatarUrl: linha.avatar_url || null,
+    bio: linha.bio || '',
     nomePublico: nomePublico(linha.nome),
     email: linha.email,
     xp: Number(linha.xp),
@@ -51,7 +52,7 @@ async function creditar(usuarioId, ganho, transaction) {
   const [linha] = await consultar(
     `UPDATE usuarios SET xp = xp + :ganho, ecopontos = ecopontos + :ganho
       WHERE id = :id
-  RETURNING id, nome, email, xp, ecopontos, notificacoes, editor, avatar_url, criado_em`,
+  RETURNING id, nome, email, xp, ecopontos, notificacoes, editor, avatar_url, bio, criado_em`,
     { id: usuarioId, ganho },
     transaction,
   );
@@ -119,7 +120,7 @@ async function listarMissoes(usuarioLinha) {
 // Serializa operações simultâneas (dois scans, dois resgates) que alteram XP ou Ecopontos.
 async function bloquearUsuario(usuarioId, transaction) {
   const [linha] = await consultar(
-    `SELECT id, nome, email, xp, ecopontos, notificacoes, editor, avatar_url, criado_em
+    `SELECT id, nome, email, xp, ecopontos, notificacoes, editor, avatar_url, bio, criado_em
        FROM usuarios WHERE id = :id FOR UPDATE`,
     { id: usuarioId },
     transaction,

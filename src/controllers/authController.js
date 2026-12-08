@@ -20,7 +20,7 @@ async function login(req, res) {
     return res.status(400).json({ mensagem: 'Informe e-mail e senha.', codigo: 'dados_invalidos' });
   }
   const [linha] = await consultar(
-    `SELECT id, nome, email, senha_hash, xp, ecopontos, notificacoes, editor, avatar_url, criado_em
+    `SELECT id, nome, email, senha_hash, xp, ecopontos, notificacoes, editor, avatar_url, bio, criado_em
        FROM usuarios WHERE lower(email) = :email`,
     { email },
   );

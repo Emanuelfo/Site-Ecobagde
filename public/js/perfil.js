@@ -3,6 +3,10 @@ EB.ready(function (usuario) {
   'use strict';
   const { el, qs, limpar, icone } = EB;
   const raiz = qs('#perfil-raiz');
+  const S = EB.social;
+  S.montarNav('perfil');
+  const ABAS = [['publicacoes', 'Publicações'], ['conexoes', 'Conexões'], ['grupos', 'Meus grupos'], ['progresso', 'Progresso'], ['conta', 'Conta e privacidade']];
+  let aba = ABAS.some(([k]) => k === location.hash.slice(1)) ? location.hash.slice(1) : 'progresso';
   const mesAno = (iso) => new Date(iso).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
   let conquistas = [];
   let leituras = [];
@@ -15,8 +19,10 @@ EB.ready(function (usuario) {
     return el('section', { class: 'secao', 'aria-labelledby': 't-conta' },
       el('div', { class: 'conta' },
         el('button', { class: 'conta__foto', type: 'button', 'aria-label': 'Alterar foto de perfil', on: { click: editarFoto } }, EB.avatar(u, true), el('span', { text: 'Alterar foto' })),
-        el('div', {}, el('h2', { id: 't-conta', text: u.nome }), el('p', { class: 'campo__ajuda', text: u.email }), el('p', { class: 'campo__ajuda', text: `Membro desde ${mesAno(u.criadoEm)}` })),
-        el('button', { class: 'botao botao--claro botao--pequeno', type: 'button', on: { click: editarNome } }, icone('editar'), 'Editar nome')),
+        el('div', {}, el('h2', { id: 't-conta', text: u.nome }), el('p', { class: 'perfil-publico__bio', text: u.bio || 'Escreva uma apresentação curta para as pessoas saberem quem você é.' }), el('p', { class: 'campo__ajuda', text: `Membro desde ${mesAno(u.criadoEm)}` })),
+        el('div', { class: 'social-acoes' },
+          el('button', { class: 'botao botao--claro botao--pequeno', type: 'button', on: { click: editarNome } }, icone('editar'), 'Editar nome'),
+          el('button', { class: 'botao botao--claro botao--pequeno', type: 'button', on: { click: editarApresentacao } }, icone('editar'), 'Editar apresentação'))),
       el('div', { class: 'faixa-nivel' },
         el('img', { src: EB.mascote('medalha'), alt: '', width: 104, height: 104 }),
         el('div', {}, el('h3', { text: `Nível ${n.numero}: ${n.titulo}` }),
@@ -227,8 +233,88 @@ EB.ready(function (usuario) {
     campo.focus();
   }
 
+  /* ---------- Apresentação (bio) ---------- */
+  function editarApresentacao() {
+    const campo = el('textarea', { id: 'nova-bio', name: 'bio', maxlength: 160, rows: 3, placeholder: 'Ex.: Estudante, começando uma horta em casa.' });
+    campo.value = EB.user.bio || '';
+    const contagem = el('span', { class: 'contagem', text: `${campo.value.length} / 160` });
+    const form = el('form', { class: 'formulario', novalidate: true },
+      el('p', { text: 'Sua apresentação é pública: qualquer pessoa com conta pode ler no seu perfil. Não coloque telefone, endereço ou e-mail.' }),
+      el('div', { class: 'campo' }, el('label', { for: 'nova-bio', text: 'Apresentação' }), el('div', { class: 'entrada' }, campo), contagem, el('span', { class: 'campo__erro', role: 'alert' })),
+      el('div', { class: 'dialogo__acoes', 'data-acoes': '' },
+        el('button', { class: 'botao botao--claro', type: 'button', on: { click: () => dialogo.close() } }, 'Cancelar'),
+        el('button', { class: 'botao', type: 'submit' }, 'Salvar')));
+    const dialogo = el('dialog', { aria: { labelledby: 'bio-titulo' } }, el('div', { class: 'dialogo__cabeca' }, el('h3', { id: 'bio-titulo', text: 'Editar apresentação' })), el('div', { class: 'dialogo__corpo' }, form));
+    campo.addEventListener('input', () => { contagem.textContent = `${campo.value.length} / 160`; });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const botao = qs('button[type="submit"]', form);
+      EB.setBusy(botao, true, 'Salvando...');
+      const r = await EB.put('/api/me/perfil', { bio: campo.value });
+      EB.setBusy(botao, false);
+      if (!r.ok) { EB.erroDoCampo(campo, r.data.mensagem || 'Não foi possível salvar.'); return; }
+      dialogo.close(); EB.atualizarUsuario(r.data.usuario); desenhar(); EB.toast('Apresentação atualizada.', 'ok');
+    });
+    dialogo.addEventListener('close', () => dialogo.remove());
+    document.body.append(dialogo); dialogo.showModal(); campo.focus();
+  }
+
+  /* ---------- Seções sociais do meu perfil ---------- */
+  function secaoPublicacoes() {
+    const area = el('div');
+    EB.criarFeed({ raiz: area, autorId: EB.user.id, podePublicar: false, filtros: false,
+      vazio: { titulo: 'Você ainda não publicou', texto: 'Suas publicações na comunidade geral e nos grupos aparecem aqui.', acaoHref: { href: EB.pagina('comunidade'), rotulo: 'Publicar na comunidade' } } });
+    return el('section', { class: 'secao' }, el('p', { class: 'campo__ajuda social-ajuda' }, icone('olho'), 'Publicações na comunidade geral são públicas. As de grupos ficam visíveis a quem puder ler o grupo.'), area);
+  }
+
+  function secaoConexoes() {
+    const cab = () => el('div', { class: 'secao__titulo' }, el('h2', { text: 'Minhas conexões' }));
+    const caixa = el('section', { class: 'secao' }, cab(), EB.carregando());
+    S.atualizarContadores().then((r) => {
+      const d = r || EB.resumoSocial || {};
+      const itens = [['amigos', 'Amigos', d.amigos], ['recebidos', 'Pedidos recebidos', d.recebidos], ['enviados', 'Pedidos enviados', d.enviados], ['seguindo', 'Seguindo', d.seguindo], ['bloqueados', 'Pessoas bloqueadas', null]];
+      limpar(caixa).append(cab(),
+        el('p', { class: 'campo__ajuda', text: 'Sua lista de amigos e de pedidos é privada: só você vê.' }),
+        el('ul', { class: 'conexoes' }, itens.map(([k, rotulo, n]) => el('li', {}, el('a', { href: S.url('pessoas', { aba: k }) }, el('span', { text: rotulo }), n != null ? el('b', { text: String(n || 0) }) : icone('voltar', 'ico--seta'))))),
+        el('a', { class: 'botao', href: EB.pagina('pessoas') }, icone('usuarios'), 'Abrir Pessoas e amizades'));
+    });
+    return caixa;
+  }
+
+  function secaoGrupos() {
+    const cab = () => el('div', { class: 'secao__titulo' }, el('h2', { text: 'Meus grupos' }), el('a', { href: EB.pagina('grupo-novo'), text: 'Criar grupo' }));
+    const caixa = el('section', { class: 'secao' }, cab(), EB.carregando());
+    EB.get('/api/grupos?escopo=meus&limite=50').then((r) => {
+      limpar(caixa).append(cab());
+      if (!r.ok) { caixa.append(el('p', { text: r.data.mensagem || 'Não foi possível carregar seus grupos.' })); return; }
+      if (!r.data.grupos.length) { caixa.append(EB.estadoVazio({ titulo: 'Você ainda não participa de grupos', texto: 'Entre em um grupo de sustentabilidade ou crie o seu.', mascote: 'arvore', acaoHref: { href: S.url('grupos', { aba: 'descobrir' }), rotulo: 'Descobrir grupos' } })); return; }
+      caixa.append(el('div', { class: 'social-lista' }, r.data.grupos.map((g) => el('a', { class: 'grupo-mini', href: S.linkGrupo(g.id) }, S.capa(g, 'capa--mini'),
+        el('span', {}, el('strong', { text: g.nome }), el('small', { text: `${S.TEMAS[g.tema].nome} · ${S.membros(g.membros)}${g.papel === 'criador' ? ' · você criou' : g.papel === 'admin' ? ' · você administra' : ''}` }))))));
+    });
+    return caixa;
+  }
+
+  function secaoPrivacidade() {
+    return el('section', { class: 'secao' }, el('div', { class: 'secao__titulo' }, el('h2', { text: 'Quem vê o quê' })),
+      el('ul', { class: 'privacidade-lista' },
+        el('li', {}, el('strong', { text: 'Público para quem tem conta: ' }), 'nome abreviado (ex.: "Ana S."), foto, apresentação, nível e grupos.'),
+        el('li', {}, el('strong', { text: 'Público, mesmo sem conta: ' }), 'publicações na comunidade geral e em grupos.'),
+        el('li', {}, el('strong', { text: 'Só você vê: ' }), 'e-mail, lista de amigos, pedidos enviados e recebidos, quem você segue e quem você bloqueou.'),
+        el('li', {}, el('strong', { text: 'Nunca coletamos: ' }), 'localização precisa. Os pontos de coleta usam sua posição só no navegador, quando você pede.')),
+      el('p', { class: 'campo__ajuda', text: `E-mail da conta: ${EB.user.email}. Ele nunca aparece para outras pessoas.` }));
+  }
+
   function desenhar() {
-    limpar(raiz).append(blocoConta(), blocoConquistas(), blocoHistorico(), blocoConfig());
+    const abas = el('div', { class: 'abas social-abas', role: 'tablist', 'aria-label': 'Seções do meu perfil' },
+      ABAS.map(([k, t]) => el('button', { type: 'button', role: 'tab', 'aria-selected': String(k === aba), 'aria-controls': 'perfil-painel',
+        on: { click: () => { aba = k; history.replaceState(null, '', `#${k}`); desenhar(); } } }, t)));
+    const painel = el('div', { role: 'tabpanel', id: 'perfil-painel' });
+    if (aba === 'publicacoes') painel.append(secaoPublicacoes());
+    else if (aba === 'conexoes') painel.append(secaoConexoes());
+    else if (aba === 'grupos') painel.append(secaoGrupos());
+    else if (aba === 'progresso') painel.append(blocoConquistas(), blocoHistorico());
+    else painel.append(secaoPrivacidade(), blocoConfig());
+    limpar(raiz).append(blocoConta(), abas, painel);
   }
 
   (async function iniciar() {

@@ -31,7 +31,7 @@ async function cadastrar(req, res) {
   try {
     [linha] = await consultar(
       `INSERT INTO usuarios (nome, email, senha_hash) VALUES (:nome, :email, :senhaHash)
-       RETURNING id, nome, email, xp, ecopontos, notificacoes, editor, avatar_url, criado_em`,
+       RETURNING id, nome, email, xp, ecopontos, notificacoes, editor, avatar_url, bio, criado_em`,
       { nome, email, senhaHash },
     );
   } catch (e) {
@@ -51,7 +51,7 @@ function me(req, res) {
 }
 
 async function atualizarPerfil(req, res) {
-  if (!camposPermitidos(req.body, ['nome', 'notificacoes', 'avatarUrl'])) return res.status(400).json({ mensagem: 'Campos de perfil inválidos.', codigo: 'dados_invalidos' });
+  if (!camposPermitidos(req.body, ['nome', 'notificacoes', 'avatarUrl', 'bio'])) return res.status(400).json({ mensagem: 'Campos de perfil inválidos.', codigo: 'dados_invalidos' });
   const campos = [];
   const valores = { id: req.usuario.id };
   if (req.body.nome !== undefined) {
@@ -70,10 +70,17 @@ async function atualizarPerfil(req, res) {
     campos.push('avatar_url = :avatarUrl');
     valores.avatarUrl = req.body.avatarUrl;
   }
+  if (req.body.bio !== undefined) {
+    if (typeof req.body.bio !== 'string') return res.status(400).json({ mensagem: 'Apresentação inválida.', campo: 'bio', codigo: 'dados_invalidos' });
+    const bio = normalizarTexto(req.body.bio);
+    if (bio.length > 160) return res.status(400).json({ mensagem: 'A apresentação pode ter até 160 caracteres.', campo: 'bio', codigo: 'dados_invalidos' });
+    campos.push('bio = :bio');
+    valores.bio = bio;
+  }
   if (!campos.length) return res.status(400).json({ mensagem: 'Nada para atualizar.', codigo: 'dados_invalidos' });
   const [linha] = await consultar(
     `UPDATE usuarios SET ${campos.join(', ')} WHERE id = :id
-     RETURNING id, nome, email, xp, ecopontos, notificacoes, editor, avatar_url, criado_em`,
+     RETURNING id, nome, email, xp, ecopontos, notificacoes, editor, avatar_url, bio, criado_em`,
     valores,
   );
   return res.json({ usuario: apresentarUsuario(linha) });
